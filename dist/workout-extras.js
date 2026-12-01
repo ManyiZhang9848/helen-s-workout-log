@@ -254,7 +254,8 @@
       const zh = zhNameOf(ex, customZhNames());
       const key = app().findVaultKey(vault, zh, ex.id);
       const prevTips = vault[key]?.tips || '';
-      const item={...app().blankExercise(),name:zh,catalogId:ex.id,muscleGroup:'',tips:prevTips};
+      const timed = app().isTimedDefault ? (app().isTimedDefault(zh) || app().isTimedDefault(ex.name)) : false;
+      const item={...app().blankExercise(),name:zh,catalogId:ex.id,muscleGroup:'',tips:prevTips,metricType:timed?'seconds':''};
       app().getState().current.exercises.push(item);saveState();library.close();render();
       showToast(prevTips ? L('已添加 ' + zh + '，已自动带出教学要领', 'Added ' + ex.name + ' with your saved cues') : L('已添加 ' + zh, 'Added ' + ex.name));
       const cards=document.querySelectorAll('[data-exercise]');cards[cards.length-1]?.scrollIntoView({block:'center',behavior:'smooth'});
@@ -469,11 +470,17 @@
     rows.forEach(({ex,title,english,setRows})=>{
       title.forEach(line=>{text(line,76,y,32,'#f2f5f1',true);y+=42;});
       if(english){text(english,76,y-8,22,'#8f9993');y+=30;}
+      const timed=app().isTimedEx?app().isTimedEx(ex):false;
       (ex.sets||[]).forEach((set,index)=>{
         const x=76+(index%3)*274,sy=y+Math.floor(index/3)*55;
         text(index+1,x,sy,18,'#8f9993');
-        const weight=set.weight!==''&&set.weight!==undefined&&set.weight!==null?set.weight+'kg × ':'';
-        const value=weight+(set.reps!==''&&set.reps!==undefined?set.reps+L('次',' reps'):L('次数未填','no reps'));
+        let value='';
+        if(timed){
+          value=(set.seconds!==''&&set.seconds!==undefined&&set.seconds!==null)?set.seconds+' s':L('秒数未填','no sec');
+        }else{
+          const weight=set.weight!==''&&set.weight!==undefined&&set.weight!==null?set.weight+'kg × ':'';
+          value=weight+(set.reps!==''&&set.reps!==undefined?set.reps+L('次',' reps'):L('次数未填','no reps'));
+        }
         text(value,x+28,sy,23);
         if(set.done)text('✓',x+238,sy,20,'#548362');
       });
@@ -585,10 +592,19 @@
       (s.exercises || []).forEach(ex => {
         const rawName = (ex.name || '').trim();
         if (!rawName) return;
+        const timed = app().isTimedEx ? app().isTimedEx(ex) : false;
         const key = clean(rawName);
         if (ex.catalogId && !prKeyByCatalog[ex.catalogId]) prKeyByCatalog[ex.catalogId] = key;
-        if (!prMap[key]) prMap[key] = { maxW: 0, reps: 0, sets: 0, lastDate: s.date || '' };
+        if (!prMap[key]) prMap[key] = { maxW: 0, reps: 0, maxSec: 0, sets: 0, lastDate: s.date || '' };
         (ex.sets || []).forEach(set => {
+          if (timed) {
+            const sec = parseInt(set.seconds, 10) || 0;
+            if (sec > 0) {
+              prMap[key].sets += 1;
+              if (sec > prMap[key].maxSec) prMap[key].maxSec = sec;
+            }
+            return;
+          }
           const w = parseFloat(set.weight) || 0;
           const r = parseInt(set.reps, 10) || 0;
           if (w > 0 || r > 0) {
@@ -715,7 +731,7 @@
           '</div>' +
         '</div>' +
         '<div class="vault-card-footer">' +
-          '<span>' + (item.pr ? L('最佳', 'Best') + ' <strong>' + item.pr.maxW + 'kg</strong> × ' + item.pr.reps + L('次', '') : L('记录已同步', 'Synced')) + '</span>' +
+          '<span>' + (item.pr && item.pr.maxW > 0 ? L('最佳', 'Best') + ' <strong>' + item.pr.maxW + 'kg</strong> × ' + item.pr.reps + L('次', '') : (item.pr && item.pr.maxSec > 0 ? L('最佳计时', 'Best') + ' <strong>' + item.pr.maxSec + 's</strong>' : L('记录已同步', 'Synced'))) + '</span>' +
           '<span>' + (item.updatedAt ? L('更新于 ', 'Updated ') + escapeHtml(item.updatedAt) : '') + '</span>' +
         '</div>' +
       '</article>';

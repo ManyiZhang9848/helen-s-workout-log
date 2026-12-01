@@ -333,7 +333,7 @@
       </section>
 
       <section aria-labelledby="exercise-heading" data-page-node-id="BnwLPxh3lsK1dr4BLiFvFt">
-        <div class="section-head" data-page-node-id="VjOOpH89jVbkhYAETsNUTS"><h2 id="exercise-heading" data-en="Exercises" data-page-node-id="ItPEvZOcUxvwO4MeKHLwdx">动作记录</h2><button class="add-button" id="addExercise" data-en="＋ Add exercise" data-page-node-id="M6HBW0pcgKtzkHxsxbe9ki">＋ 添加动作</button></div>
+        <div class="section-head exercise-section-head" data-page-node-id="VjOOpH89jVbkhYAETsNUTS"><h2 id="exercise-heading" data-en="Exercises" data-page-node-id="ItPEvZOcUxvwO4MeKHLwdx">动作记录</h2><div class="section-head-actions"><button type="button" class="rec-button" id="recommendToday" data-en="✨ Today's picks">✨ 今日推荐</button><button type="button" class="shuffle-button" id="shuffleRecommend" data-en="↻ Shuffle" hidden>↻ 换一批</button><button class="add-button" id="addExercise" data-en="＋ Add exercise" data-page-node-id="M6HBW0pcgKtzkHxsxbe9ki">＋ 添加动作</button></div></div>
         <div id="exerciseList" data-page-node-id="gGRnPLxF3cruie8sV6rq8D"></div>
       </section>
 
@@ -351,7 +351,7 @@
           <div class="report-toolbar" data-page-node-id="iqBcVNBPmYXuHlFKWfwTlx"><div class="report-month-nav" data-page-node-id="mvSck66Lp5WXA3zO6RKJqB"><button type="button" id="reportPrevMonth" aria-label="上个月" data-en-aria="Previous month" data-page-node-id="SUK47j8M8lBm446SA7wX6t">‹</button><strong id="reportMonthLabel" data-page-node-id="xJZCOCEHz6ZNNGN2gnWjkC"></strong><button type="button" id="reportNextMonth" aria-label="下个月" data-en-aria="Next month" data-page-node-id="LxrlZbCv49FqDPhYSLdbcw">›</button></div><button type="button" class="report-today" id="reportTodayMonth" data-en="This month" data-page-node-id="9VpWBD6RLyIxCZLEMi5qeE">回到本月</button></div>
           <div class="report-weekdays" aria-hidden="true" data-page-node-id="ovl8qDACopU2Dit40vtUlw"><span data-en="Mon" data-page-node-id="XSfQMBpj8yLJdzIpB0qn8H">一</span><span data-en="Tue" data-page-node-id="I8GulXxbiA14QHkifvjq2E">二</span><span data-en="Wed" data-page-node-id="VqWYdb2KMGklRqNXzPM9bB">三</span><span data-en="Thu" data-page-node-id="8ywK8EfEwJjC2tXjHMV7ov">四</span><span data-en="Fri" data-page-node-id="7nsBEmxvC9FBuWzgy9NdBu">五</span><span data-en="Sat" data-page-node-id="BglXxxnqNkQA8qt1eAUHuB">六</span><span data-en="Sun" data-page-node-id="fqh8kinDvrRZbEGfx4ZlcA">日</span></div>
           <div class="report-calendar" id="reportCalendar" data-page-node-id="JSDvFq9BFnUryJsEHsCSlQ"></div>
-          <p class="report-footnote" data-en="The calendar shows saved sessions with their total volume and count. Tap a highlighted day to view and share that session." data-page-node-id="tHcqCLkxkoCqhbRKN3TnFt">日历只显示已保存训练的日期、总容量和次数；点击有记录的日期，可查看并分享当天的训练内容。</p>
+          <p class="report-footnote" data-en="The calendar shows trained dates, muscle groups, total volume, and count. Tap a highlighted day to view and share that session." data-page-node-id="tHcqCLkxkoCqhbRKN3TnFt">日历显示已保存训练的日期、训练部位、总容量和次数；点击有记录的日期，可查看并分享当天的训练内容。</p>
         </div>
         <div id="reportStatsView" hidden data-page-node-id="DwzOih18Jvzv7hJ8y57eG2"></div>
       </section>
@@ -478,9 +478,10 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261027_custom" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261201_v27" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js"></script>
     <script src="vault-presets.js"></script>
+    <script src="seed-data.js?v=20261201_v27"></script>
     <script>
       const ICON_PATHS = {
         book: '<path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5Zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
@@ -561,6 +562,57 @@
         if (vault[key] || !catalogId) return key;
         return Object.keys(vault).find(k => vault[k].catalogId === catalogId) || key;
       }
+      // 内置个人历史备份（首次或尚未写入时非破坏性合并，只执行一次）
+      const BUILTIN_SEED_KEY = 'workout-builtin-seed-2026-12-01';
+      function applyBuiltinSeed() {
+        const seed = window.WORKOUT_BUILTIN_SEED;
+        if (!seed || typeof seed !== 'object') return;
+        const version = String(seed.version || '2026-12-01');
+        try { if (localStorage.getItem(BUILTIN_SEED_KEY) === version) return; } catch (e) { return; }
+        let stateChanged = false;
+        const incomingSessions = Array.isArray(seed.sessions) ? seed.sessions.map(sanitizeSession).filter(Boolean) : [];
+        const existing = new Set(state.sessions.map(sessionSignature));
+        const added = incomingSessions.filter(session => {
+          const sig = sessionSignature(session);
+          if (existing.has(sig)) return false;
+          existing.add(sig);
+          return true;
+        });
+        if (added.length) {
+          state.sessions = sortSessions(state.sessions.concat(added));
+          stateChanged = true;
+        }
+        if (!state.profile.weight && seed.profile?.weight) {
+          state.profile.weight = String(seed.profile.weight);
+          stateChanged = true;
+        }
+        const vault = loadVault();
+        let vaultChanged = false;
+        Object.entries(seed.vault || {}).forEach(([key, item]) => {
+          if (!item || typeof item !== 'object' || !item.name) return;
+          const cur = vault[key];
+          if (!cur || cur.preset || (item.tips && (!cur.tips || String(item.updatedAt || '') > String(cur.updatedAt || '')))) {
+            vault[key] = {
+              name: String(item.name),
+              tips: String(item.tips || ''),
+              catalogId: String(item.catalogId || ''),
+              muscleGroup: String(item.muscleGroup || ''),
+              updatedAt: String(item.updatedAt || ''),
+              ...(item.preset ? { preset: true } : {}),
+              ...(item.videoUrl ? { videoUrl: String(item.videoUrl) } : {})
+            };
+            vaultChanged = true;
+          }
+        });
+        if (vaultChanged) {
+          try { localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(vault)); } catch (e) {}
+          updateVaultBadge();
+        }
+        if (stateChanged) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+        try { localStorage.setItem(BUILTIN_SEED_KEY, version); } catch (e) {}
+      }
       // 预设口诀只写入一次：已有的动作不覆盖，用户删掉的预设也不会再加回来
       const VAULT_PRESETS_KEY = 'workout-vault-presets';
       const VAULT_PRESETS_VERSION = 'v1';
@@ -585,7 +637,29 @@
         const countSub = $('vaultCountSub');
         if (countSub) countSub.textContent = L('已沉淀 ' + count + ' 个动作教学要领', count + ' exercise cues saved');
       }
-      const blankExercise = () => ({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), name: '', tips: '', sets: [{ weight: '', reps: '', done: false }] });
+      const TIMED_RE_ZH = /平板支撑|侧平板|靠墙静蹲|悬垂|吊杠|拉伸|热身|有氧|跑步|椭圆机|单车|跳绳|死虫|仰卧起坐|臀桥保持|静蹲|支撑|战绳|波比|开合跳/;
+      const TIMED_RE_EN = /\b(plank|wall sit|dead hang|hold|stretch|cardio|treadmill|elliptical|cycling|jump rope|sit-up|situp|dead bug|battle rope|jumping jack)\b/i;
+      function isTimedDefault(name) {
+        const text = String(name || '').trim();
+        return text ? (TIMED_RE_ZH.test(text) || TIMED_RE_EN.test(text)) : false;
+      }
+      function metricOf(ex) {
+        if (!ex) return 'reps';
+        if (ex.metricType === 'seconds' || ex.metricType === 'reps') return ex.metricType;
+        const sets = Array.isArray(ex.sets) ? ex.sets : [];
+        if (sets.some(s => String(s?.seconds ?? '').trim() !== '')) return 'seconds';
+        if (sets.some(s => String(s?.reps ?? '').trim() !== '' || String(s?.weight ?? '').trim() !== '')) return 'reps';
+        return isTimedDefault(ex.name) ? 'seconds' : 'reps';
+      }
+      function isTimedEx(ex) { return metricOf(ex) === 'seconds'; }
+      function exerciseSeconds(ex) {
+        if (!isTimedEx(ex)) return 0;
+        return (ex.sets || []).reduce((sum, s) => sum + (s.done ? (Number(s.seconds) || 0) : 0), 0);
+      }
+      function sessionSeconds(session) {
+        return (session?.exercises || []).reduce((sum, ex) => sum + exerciseSeconds(ex), 0);
+      }
+      const blankExercise = () => ({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), name: '', tips: '', metricType: '', sets: [{ weight: '', reps: '', seconds: '', done: false }] });
       const blankState = () => ({ profile: { weight: '' }, current: { date: localDateStr(), duration: '', calories: '', notes: '', exercises: [] }, sessions: [], aiSummary: '' });
       let state = loadState();
       let aiConfig = loadAiConfig();
@@ -604,7 +678,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
       }
-      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey };
+      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, render: () => render() };
       // 已保存的训练按训练日期从新到旧排。补录前几天的训练时，它会落到正确的位置，
       // 日历、「第 N 次」编号和默认分享的"最新一次"都不会错。同一天的按保存先后（sort 是稳定排序）。
       function sortSessions(list) { return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
@@ -676,6 +750,10 @@
       function setVolume(set) { return set.done ? (Number(set.weight) || 0) * (Number(set.reps) || 0) : 0; }
       function totalVolume() { return state.current.exercises.reduce((sum, exercise) => sum + exerciseVolume(exercise), 0); }
       function volumeLabel(volume) { return L('容量', 'Volume') + ' ' + volume.toLocaleString() + ' kg'; }
+      function exerciseMetricLabel(exercise) {
+        if (isTimedEx(exercise)) return L('计时 ', 'Duration ') + exerciseSeconds(exercise) + ' s';
+        return volumeLabel(exerciseVolume(exercise));
+      }
       // 动作库里能对上的动作，在非纯中文模式下显示英文名作为对照
       let catalogByName = null;
       function catalogEnglishName(exercise) {
@@ -694,6 +772,7 @@
         renderTypeSwitch();
         $('dateInput').value = state.current.date || ''; $('durationInput').value = state.current.duration || ''; $('weightInput').value = state.profile.weight || ''; $('caloriesInput').value = estimatedCalories(); $('notesInput').value = state.current.notes || ''; $('volumeDisplay').value = totalVolume() ? totalVolume().toLocaleString() + ' kg' : '—';
         renderExercises(); renderHistory(); renderAi(); renderReport(); renderDraftStatus(); updateVaultBadge(); renderBackupCaption(); renderWeightField(); tickDuration();
+        if (typeof updateRecommendButtons === 'function') updateRecommendButtons();
       }
       // 体重比较私密：填过一次就收起输入框，只用来估算热量；需要时点「修改体重」再展开
       let editingWeight = false;
@@ -716,6 +795,38 @@
         $('reportStatsView').hidden = reportView !== 'stats';
         if (reportView === 'history') renderReportHistory(); else renderReportStats();
       }
+      const SHORT_GROUP_LABELS = {
+        chest: ['胸', 'Chest'],
+        back: ['背', 'Back'],
+        legs: ['腿', 'Legs'],
+        glutes: ['臀', 'Glutes'],
+        shoulders: ['肩', 'Shoulders'],
+        biceps: ['二头', 'Bi'],
+        triceps: ['三头', 'Tri'],
+        core: ['核心', 'Core'],
+        forearms: ['前臂', 'Arm'],
+        calves: ['小腿', 'Calves']
+      };
+      function fallbackExerciseGroups(ex) {
+        if (window.workoutMuscles?.exerciseGroups) return window.workoutMuscles.exerciseGroups(ex);
+        const out = [];
+        const catalog = window.WORKOUT_CATALOG || [];
+        const match = (ex.catalogId && catalog.find(item => item.id === ex.catalogId)) || catalog.find(item => cleanName(item.zh) === cleanName(ex.name) || cleanName(item.name) === cleanName(ex.name));
+        if (match?.group) out.push(match.group);
+        if (!out.length && ex.muscleGroup) String(ex.muscleGroup).split(/[,，、\s]+/).filter(Boolean).forEach(k => out.push(k));
+        return out;
+      }
+      function dayMuscleLabels(sessions) {
+        const counts = new Map();
+        (sessions || []).forEach(session => (session.exercises || []).forEach(ex => {
+          if (!String(ex?.name || '').trim()) return;
+          fallbackExerciseGroups(ex).forEach(g => counts.set(g, (counts.get(g) || 0) + 1));
+        }));
+        const keys = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([g]) => g);
+        const full = keys.map(k => SHORT_GROUP_LABELS[k] ? L(SHORT_GROUP_LABELS[k][0], SHORT_GROUP_LABELS[k][1]) : (window.workoutMuscles?.groupLabel ? window.workoutMuscles.groupLabel(k) : k)).filter(Boolean);
+        if (!full.length) return { shortText: '', fullText: '' };
+        return { shortText: full.slice(0, 2).join('·') + (full.length > 2 ? '+' : ''), fullText: full.join('、') };
+      }
       function renderReportHistory() {
         $('reportMonthLabel').textContent = reportMonthLabel(reportMonth);
         const year = reportMonth.getFullYear();
@@ -724,10 +835,28 @@
         const leading = (new Date(year, month, 1).getDay() + 6) % 7;
         const monthly = reportSessionsForMonth();
         const byDate = {};
-        monthly.forEach(session => { const key = session.date; if (!key) return; if (!byDate[key]) byDate[key] = { sessions:[], volume:0 }; byDate[key].sessions.push(session); byDate[key].volume += Number(session.volume) || 0; });
+        monthly.forEach(session => {
+          const key = session.date;
+          if (!key) return;
+          if (!byDate[key]) byDate[key] = { sessions:[], volume:0, seconds:0 };
+          byDate[key].sessions.push(session);
+          byDate[key].volume += Number(session.volume) || 0;
+          byDate[key].seconds += sessionSeconds(session);
+        });
         let html = '';
         for (let index = 0; index < leading; index += 1) html += '<span class="report-day empty" aria-hidden="true"></span>';
-        for (let day = 1; day <= days; day += 1) { const key = reportDateKey(year, month, day); const entry = byDate[key]; const hasWorkout = Boolean(entry); html += '<button type="button" class="report-day ' + (hasWorkout ? 'has-workout' + (entry.sessions.every(isSelf) ? ' self-day' : '') : '') + '" ' + (hasWorkout ? 'data-report-date="' + key + '" aria-label="' + L(key + ' 有 ' + entry.sessions.length + ' 次训练，容量 ' + entry.volume + ' 千克', key + ': ' + entry.sessions.length + ' session(s), volume ' + entry.volume + ' kg') + '"' : 'disabled aria-label="' + L(key + ' 无训练记录', key + ': no session') + '"') + '><span class="report-day-number">' + day + '</span>' + (hasWorkout ? '<span class="report-day-volume">' + reportVolumeLabel(entry.volume) + '</span><span class="report-day-count">' + entry.sessions.length + L('次', '×') + '</span>' : '') + '</button>'; }
+        for (let day = 1; day <= days; day += 1) {
+          const key = reportDateKey(year, month, day);
+          const entry = byDate[key];
+          const hasWorkout = Boolean(entry);
+          const muscles = hasWorkout ? dayMuscleLabels(entry.sessions) : { shortText: '', fullText: '' };
+          const metricStr = hasWorkout ? (entry.volume > 0 ? reportVolumeLabel(entry.volume) : (entry.seconds > 0 ? entry.seconds + 's' : reportVolumeLabel(0))) : '';
+          html += '<button type="button" class="report-day ' + (hasWorkout ? 'has-workout' + (entry.sessions.every(isSelf) ? ' self-day' : '') : '') + '" ' +
+            (hasWorkout ? 'data-report-date="' + key + '" title="' + escapeHtml((muscles.fullText ? muscles.fullText + ' · ' : '') + metricStr) + '" aria-label="' + escapeHtml(L(key + ' 练了 ' + (muscles.fullText || '未标注部位') + '，共 ' + entry.sessions.length + ' 次训练，容量 ' + entry.volume + ' 千克', key + ' trained ' + (muscles.fullText || 'untagged muscles') + ': ' + entry.sessions.length + ' session(s), volume ' + entry.volume + ' kg')) + '"' : 'disabled aria-label="' + L(key + ' 无训练记录', key + ': no session') + '"') + '>' +
+            '<span class="report-day-number">' + day + '</span>' +
+            (hasWorkout ? (muscles.shortText ? '<span class="report-day-muscles">' + escapeHtml(muscles.shortText) + '</span>' : '') + '<span class="report-day-volume">' + metricStr + '</span><span class="report-day-count">' + entry.sessions.length + L('次', '×') + '</span>' : '') +
+            '</button>';
+        }
         const trailing = (7 - ((leading + days) % 7)) % 7;
         for (let index = 0; index < trailing; index += 1) html += '<span class="report-day empty" aria-hidden="true"></span>';
         $('reportCalendar').innerHTML = html;
@@ -741,20 +870,154 @@
         if (!state.sessions.length) { $('reportStatsView').innerHTML = '<div class="report-empty">' + L('完成并保存真实训练后，这里会自动汇总你的出勤、容量、时长、热量和动作最佳重量。', 'Once you finish and save real sessions, your attendance, volume, time, calories and best lifts are summarized here.') + '</div>'; return; }
         const stat = (zh, en, value, green) => '<div class="report-stat"><span class="report-stat-label">' + L(zh, en) + '</span><strong class="report-stat-value' + (green ? ' green' : '') + '">' + value + '</strong></div>';
         if (!filtered.length) { $('reportStatsView').innerHTML = filterBar + '<div class="report-empty">' + L('这一类还没有记录。', 'Nothing here yet.') + '</div>'; bindStatsFilter(); return; }
-        let html = filterBar + '<div class="report-stats-grid">' + stat('训练次数', 'Sessions', stats.totalSessions + L(' 次', ''), true) + stat('累计容量', 'Total volume', stats.totalVol ? stats.totalVol.toLocaleString() + ' kg' : '—') + stat('累计时长', 'Total time', formatDuration(stats.totalDur)) + stat('热量（估算）', 'Calories (est.)', stats.totalCal ? stats.totalCal.toLocaleString() + ' kcal' : '—') + stat('场均容量', 'Avg volume', stats.avgVol ? stats.avgVol.toLocaleString() + ' kg' : '—') + stat('完成组数', 'Sets done', stats.totalCompletedSets ? stats.totalCompletedSets + L(' 组', '') : '—') + '</div>';
-        if (stats.prs.length) { html += '<div class="report-pr-list">' + stats.prs.map(pr => '<div class="report-pr"><strong>' + escapeHtml(pr.name) + '</strong><span>' + pr.maxWeight + ' kg × ' + (pr.repsAtMaxWeight || '—') + '</span></div>').join('') + '</div>'; }
+        let html = filterBar + '<div class="report-stats-grid">' + stat('训练次数', 'Sessions', stats.totalSessions + L(' 次', ''), true) + stat('累计容量', 'Total volume', stats.totalVol ? stats.totalVol.toLocaleString() + ' kg' : '—') + stat('累计时长', 'Total time', formatDuration(stats.totalDur)) + stat('热量（估算）', 'Calories (est.)', stats.totalCal ? stats.totalCal.toLocaleString() + ' kcal' : '—') + stat('场均容量', 'Avg volume', stats.avgVol ? stats.avgVol.toLocaleString() + ' kg' : '—') + stat('完成组数', 'Sets done', stats.totalCompletedSets ? stats.totalCompletedSets + L(' 组', '') : '—') + (stats.totalTimedSec ? stat('累计计时', 'Timed total', stats.totalTimedSec + ' s') : '') + '</div>';
+        if (stats.prs.length) { html += '<div class="report-pr-list">' + stats.prs.map(pr => '<div class="report-pr"><strong>' + escapeHtml(pr.name) + '</strong><span>' + (pr.maxWeight > 0 ? pr.maxWeight + ' kg × ' + (pr.repsAtMaxWeight || '—') : L('最佳 ', 'Best ') + pr.maxSec + ' s') + '</span></div>').join('') + '</div>'; }
         $('reportStatsView').innerHTML = html;
         bindStatsFilter();
       }
       function bindStatsFilter() { $('reportStatsView').querySelectorAll('[data-stats-filter]').forEach(button => button.addEventListener('click', () => { statsFilter = button.dataset.statsFilter; renderReportStats(); })); }
+      let lastMovedId = '';
+      function moveExercise(exerciseId, delta) {
+        const list = state.current.exercises;
+        const idx = list.findIndex(item => item.id === exerciseId);
+        const nextIdx = idx + delta;
+        if (idx < 0 || nextIdx < 0 || nextIdx >= list.length) return;
+        const temp = list[idx];
+        list[idx] = list[nextIdx];
+        list[nextIdx] = temp;
+        temp.userEdited = true;
+        lastMovedId = exerciseId;
+        saveState();
+        render();
+        setTimeout(() => {
+          const movedCard = document.querySelector('[data-exercise="' + exerciseId + '"]');
+          if (!movedCard) return;
+          movedCard.classList.add('just-moved');
+          movedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          setTimeout(() => movedCard.classList.remove('just-moved'), 750);
+        }, 16);
+      }
+      function isUntouchedRecommended(ex) { return Boolean(ex && ex.isRecommended && !ex.userEdited); }
+      function updateRecommendButtons() {
+        const recBtn = $('recommendToday');
+        const shuffleBtn = $('shuffleRecommend');
+        if (!recBtn || !shuffleBtn) return;
+        const hasRec = (state.current.exercises || []).some(ex => ex.isRecommended);
+        const hasUntouched = (state.current.exercises || []).some(isUntouchedRecommended);
+        shuffleBtn.hidden = !(hasRec && hasUntouched);
+      }
+      const REC_PLANS = [
+        { key: 'lower', zh: '下肢 + 核心', en: 'Lower body & core', ids: ['0043', '0085', '0054', '3665'] },
+        { key: 'push', zh: '上肢推 + 核心', en: 'Upper push & core', ids: ['0025', '0314', '0405', '0735'] },
+        { key: 'pull', zh: '上肢拉 + 手臂', en: 'Upper pull & arms', ids: ['0150', '0292', '0294', '3665'] },
+        { key: 'full', zh: '全身综合激活', en: 'Full body mix', ids: ['1760', '0289', '0150', '0735'] }
+      ];
+      let recCursor = -1;
+      function pickInitialPlanIndex() {
+        const last = state.sessions[0];
+        if (!last || !Array.isArray(last.exercises)) return 0;
+        const counts = new Map();
+        last.exercises.forEach(ex => fallbackExerciseGroups(ex).forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
+        const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+        if (top === 'legs' || top === 'glutes') return 1; // 刚练完腿臀，推荐上肢推
+        if (top === 'chest' || top === 'shoulders') return 2; // 刚练完推，推荐拉
+        return 0; // 刚练完背或无记录，推荐下肢 + 核心
+      }
+      function catalogNamesMap() {
+        const map = {};
+        Object.values(loadVault()).forEach(item => { if (item && item.catalogId && item.name) map[item.catalogId] = item.name; });
+        return map;
+      }
+      function generateRecommendedWorkout(isShuffle) {
+        const catalog = window.WORKOUT_CATALOG || [];
+        if (!catalog.length) { addCustomExercise(); return; }
+        if (recCursor < 0 || !isShuffle) {
+          recCursor = pickInitialPlanIndex();
+        } else {
+          recCursor = (recCursor + 1) % REC_PLANS.length;
+        }
+        const plan = REC_PLANS[recCursor];
+        const kept = state.current.exercises.filter(ex => !isUntouchedRecommended(ex));
+        const usedIds = new Set(kept.map(ex => ex.catalogId).filter(Boolean));
+        const usedNames = new Set(kept.map(ex => cleanName(ex.name)).filter(Boolean));
+        const vault = loadVault();
+        const namesById = catalogNamesMap();
+        const generated = [];
+        plan.ids.forEach(id => {
+          const item = catalog.find(entry => entry.id === id);
+          if (!item) return;
+          const displayName = namesById[item.id] || item.zh || item.name;
+          if (usedIds.has(item.id) || usedNames.has(cleanName(displayName))) return;
+          const vKey = findVaultKey(vault, displayName, item.id);
+          const timed = isTimedDefault(displayName) || isTimedDefault(item.name);
+          generated.push({
+            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+            name: displayName,
+            catalogId: item.id,
+            muscleGroup: item.group || '',
+            tips: vault[vKey]?.tips || '',
+            metricType: timed ? 'seconds' : 'reps',
+            isRecommended: true,
+            userEdited: false,
+            sets: Array.from({ length: 3 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
+          });
+        });
+        state.current.exercises = kept.concat(generated);
+        saveState();
+        render();
+        showToast(L('已生成「' + plan.zh + '」今日推荐（' + generated.length + ' 个动作），可直接修改、调整顺序或换一批', 'Generated “' + plan.en + '” (' + generated.length + ' exercises) — edit, reorder, or shuffle'));
+        const listEl = $('exerciseList');
+        if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       function renderExercises() {
-        if (!state.current.exercises.length) { $('exerciseList').innerHTML = '<div class="empty"><div class="empty-mark">＋</div><strong>' + L('还没有动作记录', 'No exercises yet') + '</strong><p>' + L('添加你今天实际完成的第一个动作，重量和次数都可以之后再补。', 'Add the first exercise you actually did today — weights and reps can be filled in later.') + '</p><button class="add-button" id="emptyAdd">' + L('添加第一个动作', 'Add first exercise') + '</button></div>'; $('emptyAdd').addEventListener('click', addExercise); return; }
-        $('exerciseList').innerHTML = '<div class="exercise-list">' + state.current.exercises.map((exercise, exerciseIndex) => '<article class="exercise" data-exercise="' + exercise.id + '"><div class="exercise-head"><div class="exercise-index">' + String(exerciseIndex + 1).padStart(2,'0') + '</div><div class="exercise-name-wrap"><input class="exercise-name" data-field="name" value="' + escapeHtml(exercise.name) + '" placeholder="' + L('动作名称', 'Exercise name') + '" aria-label="' + L('动作名称', 'Exercise name') + '" /><span class="exercise-en">' + escapeHtml(exerciseEnglishHint(exercise)) + '</span></div><button class="remove" data-action="remove-exercise" aria-label="' + L('删除动作', 'Delete exercise') + '">×</button></div><div class="set-header"><span>' + L('组', 'Set') + '</span><span>' + L('重量（kg）', 'Weight (kg)') + '</span><span></span><span>' + L('次数', 'Reps') + '</span><span>' + L('完成', 'Done') + '</span></div>' + exercise.sets.map((set, setIndex) => '<div class="set-row" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><input class="set-input" data-field="weight" inputmode="decimal" value="' + escapeHtml(set.weight) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组重量', 'Set ' + (setIndex + 1) + ' weight') + '" /><span class="times">×</span><input class="set-input" data-field="reps" inputmode="numeric" value="' + escapeHtml(set.reps) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组次数', 'Set ' + (setIndex + 1) + ' reps') + '" /><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>').join('') + '<div class="set-actions"><button class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button><span class="volume">' + volumeLabel(exerciseVolume(exercise)) + '</span></div><div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div></article>').join('') + '</div>';
+        updateRecommendButtons();
+        if (!state.current.exercises.length) {
+          $('exerciseList').innerHTML = '<div class="empty"><div class="empty-mark">＋</div><strong>' + L('还没有动作记录', 'No exercises yet') + '</strong><p>' + L('点上方「✨ 今日推荐」一键生成今天动作，或自己添加第一个动作。', 'Tap “✨ Today’s picks” above for an instant set, or add your first exercise.') + '</p><div class="empty-actions"><button type="button" class="rec-button" id="emptyRecommend">' + L('✨ 一键生成今日推荐', '✨ Generate today’s picks') + '</button><button type="button" class="add-button" id="emptyAdd">' + L('添加第一个动作', 'Add first exercise') + '</button></div></div>';
+          $('emptyRecommend').addEventListener('click', () => generateRecommendedWorkout(false));
+          $('emptyAdd').addEventListener('click', addExercise);
+          return;
+        }
+        const totalCards = state.current.exercises.length;
+        $('exerciseList').innerHTML = '<div class="exercise-list">' + state.current.exercises.map((exercise, exerciseIndex) => {
+          const timed = isTimedEx(exercise);
+          const setsHead = timed
+            ? '<div class="set-header timed"><span>' + L('组', 'Set') + '</span><span>' + L('持续时间（秒 s）', 'Duration (s)') + '</span><span>' + L('完成', 'Done') + '</span></div>'
+            : '<div class="set-header"><span>' + L('组', 'Set') + '</span><span>' + L('重量（kg）', 'Weight (kg)') + '</span><span></span><span>' + L('次数', 'Reps') + '</span><span>' + L('完成', 'Done') + '</span></div>';
+          const setsRows = (exercise.sets || []).map((set, setIndex) => timed
+            ? '<div class="set-row timed" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><div class="set-seconds-wrap"><input class="set-input" data-field="seconds" inputmode="numeric" value="' + escapeHtml(set.seconds) + '" placeholder="' + L('秒数 如 45', 'sec e.g. 45') + '" aria-label="' + L('第 ' + (setIndex + 1) + ' 组秒数', 'Set ' + (setIndex + 1) + ' seconds') + '" /><span class="set-unit">s</span></div><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>'
+            : '<div class="set-row" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><input class="set-input" data-field="weight" inputmode="decimal" value="' + escapeHtml(set.weight) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组重量', 'Set ' + (setIndex + 1) + ' weight') + '" /><span class="times">×</span><input class="set-input" data-field="reps" inputmode="numeric" value="' + escapeHtml(set.reps) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组次数', 'Set ' + (setIndex + 1) + ' reps') + '" /><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>'
+          ).join('');
+          return '<article class="exercise" data-exercise="' + exercise.id + '">' +
+            '<div class="exercise-head">' +
+              '<div class="exercise-index">' + String(exerciseIndex + 1).padStart(2,'0') + '</div>' +
+              '<div class="exercise-name-wrap"><input class="exercise-name" data-field="name" value="' + escapeHtml(exercise.name) + '" placeholder="' + L('动作名称', 'Exercise name') + '" aria-label="' + L('动作名称', 'Exercise name') + '" /><span class="exercise-en">' + escapeHtml(exerciseEnglishHint(exercise)) + '</span></div>' +
+              '<div class="exercise-head-actions">' +
+                '<div class="exercise-order" role="group" aria-label="' + L('调整动作顺序', 'Reorder exercise') + '">' +
+                  '<button type="button" class="order-btn" data-action="move-up" title="' + L('上移', 'Move up') + '" aria-label="' + L('上移该动作', 'Move exercise up') + '"' + (exerciseIndex === 0 ? ' disabled' : '') + '>↑</button>' +
+                  '<button type="button" class="order-btn" data-action="move-down" title="' + L('下移', 'Move down') + '" aria-label="' + L('下移该动作', 'Move exercise down') + '"' + (exerciseIndex === totalCards - 1 ? ' disabled' : '') + '>↓</button>' +
+                '</div>' +
+                '<button class="remove" data-action="remove-exercise" aria-label="' + L('删除动作', 'Delete exercise') + '">×</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="exercise-mode-row">' +
+              '<div class="metric-toggle" role="group" aria-label="' + L('计量方式', 'Tracking mode') + '">' +
+                '<button type="button" class="metric-btn' + (timed ? '' : ' active') + '" data-action="metric" data-metric="reps">' + L('按次数', 'Reps') + '</button>' +
+                '<button type="button" class="metric-btn' + (timed ? ' active' : '') + '" data-action="metric" data-metric="seconds">' + L('按秒数 (s)', 'Seconds (s)') + '</button>' +
+              '</div>' +
+            '</div>' +
+            setsHead + setsRows +
+            '<div class="set-actions"><button class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
+            '<div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div>' +
+          '</article>';
+        }).join('') + '</div>';
         $('exerciseList').querySelectorAll('[data-exercise]').forEach(card => {
           const exercise = state.current.exercises.find(item => item.id === card.dataset.exercise);
           if (!exercise) return;
-          card.querySelector('[data-field="name"]').addEventListener('input', event => {
+          const markEdited = () => { if (!exercise.userEdited) { exercise.userEdited = true; updateRecommendButtons(); } };
+          const nameInput = card.querySelector('[data-field="name"]');
+          nameInput.addEventListener('input', event => {
             exercise.name = event.target.value;
+            markEdited();
             const hint = card.querySelector('.exercise-en');
             if (hint) hint.textContent = exerciseEnglishHint({ name: exercise.name });
             const key = cleanName(exercise.name);
@@ -770,36 +1033,82 @@
             }
             saveState();
           });
+          nameInput.addEventListener('change', () => {
+            const hasNumbers = (exercise.sets || []).some(s => String(s.weight || '').trim() || String(s.reps || '').trim() || String(s.seconds || '').trim());
+            if (!exercise.metricManual && !hasNumbers) {
+              const wantTimed = isTimedDefault(exercise.name);
+              if ((wantTimed ? 'seconds' : 'reps') !== metricOf(exercise)) {
+                exercise.metricType = wantTimed ? 'seconds' : '';
+                saveState();
+                render();
+              }
+            }
+          });
           const tipsInput = card.querySelector('[data-field="tips"]');
           if (tipsInput) {
             tipsInput.addEventListener('input', event => {
               exercise.tips = event.target.value;
+              markEdited();
               saveState();
             });
           }
+          card.querySelector('[data-action="move-up"]')?.addEventListener('click', () => moveExercise(exercise.id, -1));
+          card.querySelector('[data-action="move-down"]')?.addEventListener('click', () => moveExercise(exercise.id, 1));
+          card.querySelectorAll('[data-action="metric"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const nextMetric = btn.dataset.metric === 'seconds' ? 'seconds' : 'reps';
+              if (metricOf(exercise) === nextMetric && exercise.metricType === nextMetric) return;
+              exercise.metricType = nextMetric;
+              exercise.metricManual = true;
+              (exercise.sets || []).forEach(set => {
+                if (nextMetric === 'seconds' && !String(set.seconds || '').trim() && String(set.reps || '').trim()) {
+                  set.seconds = set.reps;
+                  set.reps = '';
+                } else if (nextMetric === 'reps' && !String(set.reps || '').trim() && String(set.seconds || '').trim()) {
+                  set.reps = set.seconds;
+                  set.seconds = '';
+                }
+              });
+              markEdited();
+              saveState();
+              render();
+            });
+          });
           card.querySelector('[data-action="remove-exercise"]').addEventListener('click', () => { state.current.exercises = state.current.exercises.filter(item => item.id !== exercise.id); saveState(); render(); });
           card.querySelector('[data-action="add-set"]').addEventListener('click', () => {
             const lastSet = exercise.sets[exercise.sets.length - 1];
-            const prevW = lastSet ? lastSet.weight : '';
-            const prevR = lastSet ? lastSet.reps : '';
-            exercise.sets.push({ weight: prevW, reps: prevR, done: false });
+            const prevW = lastSet ? (lastSet.weight || '') : '';
+            const prevR = lastSet ? (lastSet.reps || '') : '';
+            const prevS = lastSet ? (lastSet.seconds || '') : '';
+            exercise.sets.push({ weight: prevW, reps: prevR, seconds: prevS, done: false });
+            markEdited();
             saveState();
             render();
           });
           card.querySelectorAll('.set-row').forEach(row => {
             const set = exercise.sets[Number(row.dataset.set)];
-            row.querySelector('[data-field="weight"]').addEventListener('input', event => { set.weight = event.target.value; saveState(); updateVolumeOnly(); });
-            row.querySelector('[data-field="reps"]').addEventListener('input', event => { set.reps = event.target.value; saveState(); updateVolumeOnly(); });
-            row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; saveState(); render(); });
+            const weightEl = row.querySelector('[data-field="weight"]');
+            const repsEl = row.querySelector('[data-field="reps"]');
+            const secEl = row.querySelector('[data-field="seconds"]');
+            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); saveState(); updateVolumeOnly(); });
+            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); saveState(); updateVolumeOnly(); });
+            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); saveState(); updateVolumeOnly(); });
+            row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); saveState(); render(); });
           });
         });
       }
-      function exerciseVolume(exercise) { return (exercise.sets || []).reduce((sum, set) => sum + setVolume(set), 0); }
-      function updateVolumeOnly() { const volume = totalVolume(); $('volumeDisplay').value = volume ? volume.toLocaleString() + ' kg' : '—'; document.querySelectorAll('.volume').forEach((node, index) => { node.textContent = volumeLabel(exerciseVolume(state.current.exercises[index])); }); }
+      function exerciseVolume(exercise) { if (isTimedEx(exercise)) return 0; return (exercise.sets || []).reduce((sum, set) => sum + setVolume(set), 0); }
+      function updateVolumeOnly() { const volume = totalVolume(); $('volumeDisplay').value = volume ? volume.toLocaleString() + ' kg' : '—'; document.querySelectorAll('.volume').forEach((node, index) => { const ex = state.current.exercises[index]; if (ex) node.textContent = exerciseMetricLabel(ex); }); }
       function updateCaloriesOnly() { const value = estimatedCalories(); state.current.calories = String(value); $('caloriesInput').value = value; saveState(); }
       function renderHistory() {
         $('historyCaption').textContent = state.sessions.length ? L('共 ' + state.sessions.length + ' 次', state.sessions.length + ' total') : L('还没有记录', 'No sessions yet');
-        $('historyList').innerHTML = state.sessions.length ? state.sessions.map((session, index) => '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + (session.volume ? Number(session.volume).toLocaleString() + ' kg' : L('容量未填', 'No volume')) + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p><div class="history-card-actions"><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>').join('') : '<div class="history-empty">' + L('完成并保存一次训练后，真实记录会显示在这里。', 'Your real sessions appear here once you finish and save one.') + '</div>';
+        $('historyList').innerHTML = state.sessions.length ? state.sessions.map((session, index) => {
+          const sec = sessionSeconds(session);
+          const statText = session.volume
+            ? Number(session.volume).toLocaleString() + ' kg' + (sec ? L(' · 计时 ' + sec + 's', ' · ' + sec + 's') : '')
+            : (sec ? L('计时 ' + sec + 's', sec + 's timed') : L('容量未填', 'No volume'));
+          return '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + statText + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p><div class="history-card-actions"><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>';
+        }).join('') : '<div class="history-empty">' + L('完成并保存一次训练后，真实记录会显示在这里。', 'Your real sessions appear here once you finish and save one.') + '</div>';
         $('historyList').querySelectorAll('[data-share-index]').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.shareIndex);
@@ -824,7 +1133,11 @@
       function addExercise() { if (window.openExerciseLibrary) { window.openExerciseLibrary(); return; } addCustomExercise(); }
       function addCustomExercise(name) {
         // 从动作库搜索框带过来的名字直接填上，不用再输一遍
-        const exercise = blankExercise(); if (typeof name === 'string') exercise.name = name.trim();
+        const exercise = blankExercise();
+        if (typeof name === 'string') {
+          exercise.name = name.trim();
+          if (isTimedDefault(exercise.name)) exercise.metricType = 'seconds';
+        }
         state.current.exercises.push(exercise); saveState(); render();
         setTimeout(() => { const names = document.querySelectorAll('.exercise-name'); const input = names[names.length - 1]; if (!input) return; input.focus(); input.setSelectionRange?.(input.value.length, input.value.length); }, 0);
       }
@@ -832,7 +1145,7 @@
       function draftHasContent() {
         const current = state.current || {};
         const hasMeta = Boolean(String(current.duration || '').trim()) || Boolean(String(current.notes || '').trim()) || Boolean(current.date && current.date !== blankState().current.date);
-        const hasExercises = (current.exercises || []).some(exercise => String(exercise.name || '').trim() || (exercise.sets || []).some(set => String(set.weight || '').trim() || String(set.reps || '').trim() || set.done));
+        const hasExercises = (current.exercises || []).some(exercise => String(exercise.name || '').trim() || (exercise.sets || []).some(set => String(set.weight || '').trim() || String(set.reps || '').trim() || String(set.seconds || '').trim() || set.done));
         return hasMeta || hasExercises;
       }
       function draftSummaryText() {
@@ -899,13 +1212,13 @@
       function finishWorkout() {
         tickDuration(); // 结束时间就是点「完成本次训练」的这一刻
         syncMeta();
-        const validExercises = state.current.exercises.filter(exercise => exercise.name.trim() || exercise.sets.some(set => set.weight || set.reps));
+        const validExercises = state.current.exercises.filter(exercise => exercise.name.trim() || exercise.sets.some(set => set.weight || set.reps || set.seconds));
         if (!validExercises.length) { showToast(L('先添加至少一个真实动作', 'Add at least one real exercise first')); return; }
         if (validExercises.some(exercise => !exercise.name.trim())) { showToast(L('请给每个动作填写名称', 'Please name every exercise')); return; }
-        // 容量只算打 ✓ 的组。保存前提醒一次"填了数却没打勾"的组，免得忘了点完成、整次容量被算成 0。
-        const unticked = validExercises.reduce((sum, exercise) => sum + exercise.sets.filter(set => !set.done && (String(set.weight || '').trim() || String(set.reps || '').trim())).length, 0);
-        if (unticked && window.confirm(L('有 ' + unticked + ' 组填了重量/次数但没打 ✓。\n\n「确定」= 全部标记为完成，计入容量\n「取消」= 保持原样，只统计已打 ✓ 的组', unticked + ' set(s) have weight/reps but are not ticked ✓.\n\nOK = mark them done and count their volume\nCancel = keep as is; only ticked sets count'))) {
-          validExercises.forEach(exercise => exercise.sets.forEach(set => { if (String(set.weight || '').trim() || String(set.reps || '').trim()) set.done = true; }));
+        // 容量和计时只算打 ✓ 的组。保存前提醒一次"填了数却没打勾"的组，免得忘了点完成、整次容量被算成 0。
+        const unticked = validExercises.reduce((sum, exercise) => sum + exercise.sets.filter(set => !set.done && (String(set.weight || '').trim() || String(set.reps || '').trim() || String(set.seconds || '').trim())).length, 0);
+        if (unticked && window.confirm(L('有 ' + unticked + ' 组填了重量/次数/秒数但没打 ✓。\n\n「确定」= 全部标记为完成，计入统计\n「取消」= 保持原样，只统计已打 ✓ 的组', unticked + ' set(s) have values entered but are not ticked ✓.\n\nOK = mark them done and count them\nCancel = keep as is; only ticked sets count'))) {
+          validExercises.forEach(exercise => exercise.sets.forEach(set => { if (String(set.weight || '').trim() || String(set.reps || '').trim() || String(set.seconds || '').trim()) set.done = true; }));
         }
         const savedSession = {
           date: state.current.date,
@@ -913,14 +1226,21 @@
           calories: state.current.calories,
           notes: state.current.notes,
           volume: totalVolume(),
+          timedSeconds: validExercises.reduce((sum, ex) => sum + exerciseSeconds(ex), 0),
           completedSets: completedSets(),
           type: currentType(),
-          exercises: validExercises.map(exercise => ({
-            ...exercise,
-            name: exercise.name,
-            tips: (exercise.tips || '').trim(),
-            sets: exercise.sets.map(set => ({...set}))
-          })),
+          exercises: validExercises.map(exercise => {
+            const copy = {
+              ...exercise,
+              name: exercise.name,
+              tips: (exercise.tips || '').trim(),
+              metricType: metricOf(exercise),
+              sets: exercise.sets.map(set => ({ weight: String(set.weight ?? ''), reps: String(set.reps ?? ''), seconds: String(set.seconds ?? ''), done: Boolean(set.done) }))
+            };
+            delete copy.isRecommended;
+            delete copy.userEdited;
+            return copy;
+          }),
           aiSummary: state.aiSummary
         };
         state.sessions.unshift(savedSession);
@@ -1042,6 +1362,7 @@
         let totalDur = 0;
         let totalCal = 0;
         let totalCompletedSets = 0;
+        let totalTimedSec = 0;
         const prMap = {};
 
         list.forEach(s => {
@@ -1049,10 +1370,12 @@
           totalDur += parseInt(s.duration, 10) || 0;
           totalCal += parseInt(s.calories, 10) || 0;
           totalCompletedSets += Number(s.completedSets) || 0;
+          totalTimedSec += sessionSeconds(s);
 
           (s.exercises || []).forEach(ex => {
             const rawName = (ex.name || '').trim();
             if (!rawName) return;
+            const timed = isTimedEx(ex);
             const key = cleanName(rawName);
             if (!prMap[key]) {
               prMap[key] = {
@@ -1060,10 +1383,19 @@
                 maxWeight: 0,
                 repsAtMaxWeight: 0,
                 maxSetVol: 0,
+                maxSec: 0,
                 totalSets: 0
               };
             }
             (ex.sets || []).forEach(set => {
+              if (timed) {
+                const sec = parseInt(set.seconds, 10) || 0;
+                if (sec > 0) {
+                  prMap[key].totalSets += 1;
+                  if (sec > prMap[key].maxSec) prMap[key].maxSec = sec;
+                }
+                return;
+              }
               const w = parseFloat(set.weight) || 0;
               const r = parseInt(set.reps, 10) || 0;
               if (w > 0 || r > 0) {
@@ -1084,8 +1416,8 @@
         });
 
         const prList = Object.values(prMap)
-          .filter(p => p.maxWeight > 0 || p.maxSetVol > 0)
-          .sort((a, b) => b.maxWeight - a.maxWeight || b.totalSets - a.totalSets)
+          .filter(p => p.maxWeight > 0 || p.maxSetVol > 0 || p.maxSec > 0)
+          .sort((a, b) => b.maxWeight - a.maxWeight || b.maxSec - a.maxSec || b.totalSets - a.totalSets)
           .slice(0, 6);
 
         return {
@@ -1094,6 +1426,7 @@
           totalDur,
           totalCal,
           totalCompletedSets,
+          totalTimedSec,
           avgVol: total ? Math.round(totalVol / total) : 0,
           avgDur: total ? Math.round(totalDur / total) : 0,
           prs: prList
@@ -1127,9 +1460,11 @@
           ex: (session.exercises || []).map(e => ({
             n: e.name || '',
             tips: e.tips || '',
+            ...(isTimedEx(e) ? { m: 's' } : {}),
             s: (e.sets || []).map(s => ({
               w: s.weight || '',
               r: s.reps || '',
+              ...(s.seconds ? { sec: s.seconds } : {}),
               d: Boolean(s.done)
             }))
           }))
@@ -1150,11 +1485,13 @@
             avgVol: stats.avgVol,
             avgDur: stats.avgDur,
             sets: stats.totalCompletedSets,
+            ...(stats.totalTimedSec ? { totSec: stats.totalTimedSec } : {}),
             prs: stats.prs.map(p => ({
               n: p.name,
               mw: p.maxWeight,
               mr: p.repsAtMaxWeight,
               mv: p.maxSetVol,
+              ...(p.maxSec ? { ms: p.maxSec } : {}),
               ts: p.totalSets
             }))
           },
@@ -1167,7 +1504,7 @@
             exCount: (s.exercises || []).length,
             topEx: (s.exercises || []).map(e => e.name || '').filter(Boolean),
             ...(isSelf(s) ? { k: 1 } : {}),
-            ...(full ? { ex: (s.exercises || []).map(e => ({ n: e.name || '', s: (e.sets || []).map(set => ({ w: set.weight || '', r: set.reps || '', d: Boolean(set.done) })) })) } : {})
+            ...(full ? { ex: (s.exercises || []).map(e => ({ n: e.name || '', ...(isTimedEx(e) ? { m: 's' } : {}), s: (e.sets || []).map(set => ({ w: set.weight || '', r: set.reps || '', ...(set.seconds ? { sec: set.seconds } : {}), d: Boolean(set.done) })) })) } : {})
           }))
         };
       }
@@ -1185,8 +1522,10 @@
 
       // 分享链接里的数字字段来自链接本身，统一先转成数字再显示
       const num = value => Number(value) || 0;
-      // 链接里组的数据是 {w, r, d}：容量同样只算打 ✓ 的组
-      const payloadExVolume = ex => (ex.s || []).reduce((sum, s) => sum + (s.d ? num(s.w) * num(s.r) : 0), 0);
+      const isPayloadTimed = ex => ex && (ex.m === 's' || (ex.s || []).some(s => String(s.sec ?? '').trim() !== ''));
+      const payloadExSeconds = ex => isPayloadTimed(ex) ? (ex.s || []).reduce((sum, s) => sum + (s.d ? num(s.sec) : 0), 0) : 0;
+      // 链接里组的数据是 {w, r, d} 或 {sec, d}：容量同样只算打 ✓ 的组
+      const payloadExVolume = ex => isPayloadTimed(ex) ? 0 : (ex.s || []).reduce((sum, s) => sum + (s.d ? num(s.w) * num(s.r) : 0), 0);
       function generateWeChatText(payload, shareUrl) {
         if (!payload) return L('暂无可分享的训练数据，请先录入或完成一次训练。', 'Nothing to share yet — log or finish a session first.');
         const W = (zh, en) => L(zh, en);
@@ -1206,9 +1545,13 @@
             t += '📊 ' + W('场均负荷', 'Avg volume') + '：' + num(stats.avgVol).toLocaleString() + ' kg\n';
           }
           if (stats.prs && stats.prs.length) {
-            t += '\n🏆【' + W('核心动作最佳重量 (PR)', 'Best lifts (PR)') + '】\n';
+            t += '\n🏆【' + W('核心动作最佳记录 (PR)', 'Personal records (PR)') + '】\n';
             stats.prs.forEach(p => {
-              t += '· ' + p.n + '：' + num(p.mw) + 'kg' + (num(p.mr) ? ' × ' + num(p.mr) + L('次', '') : '') + (num(p.mv) ? ' (' + L('单组峰值 ', 'best set ') + num(p.mv) + 'kg)' : '') + '\n';
+              if (num(p.mw) > 0) {
+                t += '· ' + p.n + '：' + num(p.mw) + 'kg' + (num(p.mr) ? ' × ' + num(p.mr) + L('次', '') : '') + (num(p.mv) ? ' (' + L('单组峰值 ', 'best set ') + num(p.mv) + 'kg)' : '') + '\n';
+              } else if (num(p.ms) > 0) {
+                t += '· ' + p.n + '：' + L('最佳计时 ', 'Best ') + num(p.ms) + 's\n';
+              }
             });
           }
           t += '\n📅【' + W('近期训练记录', 'Recent sessions') + '】\n';
@@ -1241,14 +1584,20 @@
         if (payload.ex && payload.ex.length) {
           t += '\n【' + W('动作明细', 'Exercises') + '】\n';
           payload.ex.forEach((ex, idx) => {
+            const timed = isPayloadTimed(ex);
             const exVol = payloadExVolume(ex);
+            const exSec = payloadExSeconds(ex);
             const english = I18N.mode === 'en' ? catalogEnglishName({ name: ex.n || '' }) : '';
-            t += (idx + 1) + '. ' + (ex.n || L('未命名动作', 'Unnamed exercise')) + (english ? ' (' + english + ')' : '') + (exVol ? L('（容量 ', ' (volume ') + exVol.toLocaleString() + L('kg）', ' kg)') : '') + '\n';
+            const metricTag = timed
+              ? (exSec ? L('（累计计时 ', ' (total ') + exSec + ' s' + L('）', ')') : '')
+              : (exVol ? L('（容量 ', ' (volume ') + exVol.toLocaleString() + L('kg）', ' kg)') : '');
+            t += (idx + 1) + '. ' + (ex.n || L('未命名动作', 'Unnamed exercise')) + (english ? ' (' + english + ')' : '') + metricTag + '\n';
             if (ex.tips) {
               t += '   💡 ' + W('要领', 'Cues') + '：' + ex.tips + '\n';
             }
             (ex.s || []).forEach((set, sIdx) => {
-              t += '   · ' + L('第 ' + (sIdx + 1) + ' 组', 'Set ' + (sIdx + 1)) + '：' + (set.w || '—') + 'kg × ' + (set.r || '—') + L('次', '') + ' ' + (set.d ? '✓' : '') + '\n';
+              const valStr = timed ? ((set.sec || '—') + 's') : ((set.w || '—') + 'kg × ' + (set.r || '—') + L('次', ''));
+              t += '   · ' + L('第 ' + (sIdx + 1) + ' 组', 'Set ' + (sIdx + 1)) + '：' + valStr + ' ' + (set.d ? '✓' : '') + '\n';
             });
           });
         }
@@ -1380,7 +1729,9 @@
         const head = (tag, zh, en, aside) => '<div class="viewer-card-head"><' + tag + '>' + L(zh, en) + '</' + tag + '>' + (aside || '') + '</div>';
         const coachCard = (zh, en, reply) => '<section class="viewer-coach-card"><div style="font-size:15px; font-weight:850; color:var(--green); margin-bottom:4px;">' + L(zh, en) + '</div><div style="font-size:13px; color:var(--muted);">' + L('可直接复制发给学员：', 'Copy and send to your trainee:') + '</div><div class="viewer-reply-box" id="coachReplyText">' + escapeHtml(reply) + '</div><button type="button" class="copy-coach-reply-btn" id="copyCoachReplyBtn">' + icon('copy') + ' ' + L('一键复制评语', 'Copy reply') + '</button></section>';
         const actions = (zh, en) => '<div class="viewer-actions"><button type="button" class="viewer-btn viewer-btn-primary" id="viewerCopyReportBtn">' + icon('copy') + ' ' + L(zh, en) + '</button><button type="button" class="viewer-btn viewer-btn-secondary" id="viewerLongImageBtn">' + icon('image') + ' ' + L('生成长图', 'Save as image') + '</button><button type="button" class="viewer-btn viewer-btn-secondary" id="viewerBackBtn">' + L('返回我的打卡', 'Back to my log') + '</button></div>';
-        const setRow = (set, sIdx, compact) => '<div class="viewer-set-row ' + (set.d ? 'done' : '') + '"' + (compact ? ' style="padding:6px 8px; font-size:13px;"' : '') + '><span class="set-number">' + (sIdx + 1) + '</span><span style="font-weight:750;">' + (set.w ? escapeHtml(set.w) + ' kg' : '—') + '</span><span class="times">×</span><span style="font-weight:750;">' + (set.r ? escapeHtml(set.r) + L(' 次', '') : '—') + '</span><span class="viewer-check-badge">' + (set.d ? '✓' : '○') + '</span></div>';
+        const setRow = (set, sIdx, compact, timed) => timed
+          ? '<div class="viewer-set-row timed ' + (set.d ? 'done' : '') + '"' + (compact ? ' style="padding:6px 8px; font-size:13px;"' : '') + '><span class="set-number">' + (sIdx + 1) + '</span><span style="font-weight:750;">' + (set.sec ? escapeHtml(set.sec) + ' s' : '—') + '</span><span class="viewer-check-badge">' + (set.d ? '✓' : '○') + '</span></div>'
+          : '<div class="viewer-set-row ' + (set.d ? 'done' : '') + '"' + (compact ? ' style="padding:6px 8px; font-size:13px;"' : '') + '><span class="set-number">' + (sIdx + 1) + '</span><span style="font-weight:750;">' + (set.w ? escapeHtml(set.w) + ' kg' : '—') + '</span><span class="times">×</span><span style="font-weight:750;">' + (set.r ? escapeHtml(set.r) + L(' 次', '') : '—') + '</span><span class="viewer-check-badge">' + (set.d ? '✓' : '○') + '</span></div>';
         const bindCommon = (reply, toastZh, toastEn) => {
           $('copyCoachReplyBtn')?.addEventListener('click', async () => {
             const ok = await copyToClipboard(reply);
@@ -1424,9 +1775,14 @@
           html += '</div></section>';
 
           if (prs.length) {
-            html += '<section class="viewer-card">' + head('h3', '动作最佳重量', 'Best lifts (PR)') + '<div class="viewer-pr-grid">';
+            html += '<section class="viewer-card">' + head('h3', '动作最佳记录', 'Best lifts & holds (PR)') + '<div class="viewer-pr-grid">';
             prs.forEach(p => {
-              html += '<div class="viewer-pr-card"><div class="viewer-pr-title"><span>' + escapeHtml(p.n) + '</span><span class="viewer-pr-badge">PR</span></div><div class="viewer-pr-num">' + num(p.mw) + ' kg</div><div class="viewer-pr-sub">' + (num(p.mr) ? '× ' + num(p.mr) + L(' 次', ' reps') + ' · ' : '') + L('单组负荷 ', 'best set ') + num(p.mv).toLocaleString() + 'kg<br>' + L('累计 ' + num(p.ts) + ' 组', num(p.ts) + ' sets total') + '</div></div>';
+              const isWeightPr = num(p.mw) > 0;
+              const prNum = isWeightPr ? num(p.mw) + ' kg' : num(p.ms) + ' s';
+              const prSub = isWeightPr
+                ? ((num(p.mr) ? '× ' + num(p.mr) + L(' 次', ' reps') + ' · ' : '') + L('单组负荷 ', 'best set ') + num(p.mv).toLocaleString() + 'kg<br>' + L('累计 ' + num(p.ts) + ' 组', num(p.ts) + ' sets total'))
+                : (L('最佳单组计时', 'Best hold') + '<br>' + L('累计 ' + num(p.ts) + ' 组', num(p.ts) + ' sets total'));
+              html += '<div class="viewer-pr-card"><div class="viewer-pr-title"><span>' + escapeHtml(p.n) + '</span><span class="viewer-pr-badge">PR</span></div><div class="viewer-pr-num">' + prNum + '</div><div class="viewer-pr-sub">' + prSub + '</div></div>';
             });
             html += '</div></section>';
           }
@@ -1447,8 +1803,11 @@
               if (s.notes) html += '<div style="margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#141416; font-size:13px; color:#c7c7cc; border:1px solid #2a2a2e;"><strong style="color:var(--green);">' + L('学员心得', 'Notes') + '：</strong>' + escapeHtml(s.notes) + '</div>';
               if (exList.length) {
                 exList.forEach((ex, exIdx) => {
+                  const timed = isPayloadTimed(ex);
                   const exVol = payloadExVolume(ex);
-                  html += '<div style="margin-bottom:10px; padding:10px 12px; border-radius:12px; background:#222226;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:14px; color:#f0f0f5;">' + String(exIdx + 1).padStart(2, '0') + '. ' + escapeHtml(ex.n || L('动作', 'Exercise')) + '</strong><span style="font-size:12px; color:var(--muted);">' + (exVol ? exVol.toLocaleString() + 'kg' : '') + '</span></div><div class="viewer-sets-grid">' + (Array.isArray(ex.s) ? ex.s : []).map((set, sIdx) => setRow(set, sIdx, true)).join('') + '</div></div>';
+                  const exSec = payloadExSeconds(ex);
+                  const metricBadge = timed ? (exSec ? exSec + ' s' : '') : (exVol ? exVol.toLocaleString() + 'kg' : '');
+                  html += '<div style="margin-bottom:10px; padding:10px 12px; border-radius:12px; background:#222226;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:14px; color:#f0f0f5;">' + String(exIdx + 1).padStart(2, '0') + '. ' + escapeHtml(ex.n || L('动作', 'Exercise')) + '</strong><span style="font-size:12px; color:var(--muted);">' + metricBadge + '</span></div><div class="viewer-sets-grid">' + (Array.isArray(ex.s) ? ex.s : []).map((set, sIdx) => setRow(set, sIdx, true, timed)).join('') + '</div></div>';
                 });
               } else if (topEx.length) {
                 html += '<div style="font-size:13px; color:#b5c4b8;">' + L('动作', 'Exercises') + '：' + escapeHtml(topEx.join('、')) + '</div>';
@@ -1493,9 +1852,15 @@
         html += '<div class="viewer-meta-grid">' + meta('训练日期', 'Date', formatDate(payload.date)) + meta('训练时长', 'Duration', payload.dur ? escapeHtml(payload.dur) + L(' 分', ' min') : '—') + meta('热量消耗', 'Calories', payload.cal ? escapeHtml(payload.cal) + ' kcal' : '—') + meta('本次总容量', 'Volume', vol ? vol.toLocaleString() + ' kg' : '—', true) + '</div></section>';
         html += '<section class="viewer-card">' + head('h3', '动作明细 (' + exercises.length + ' 个动作 · 完成 ' + completedSetsCount + '/' + totalSetsCount + ' 组)', 'Exercises (' + exercises.length + ' · ' + completedSetsCount + '/' + totalSetsCount + ' sets done)') + '<div>';
         html += exercises.map((ex, exIdx) => {
+          const timed = isPayloadTimed(ex);
           const exVol = payloadExVolume(ex);
+          const exSec = payloadExSeconds(ex);
+          const metricBadge = timed ? (exSec ? exSec + ' s' : '') : (exVol ? exVol.toLocaleString() + ' kg' : '');
           const english = I18N.mode === 'zh' ? '' : catalogEnglishName({ name: ex.n || '' });
-          return '<div class="viewer-exercise-item"><div class="viewer-ex-head"><div class="viewer-ex-title"><span class="viewer-ex-badge">' + String(exIdx + 1).padStart(2, '0') + '</span><span>' + escapeHtml(ex.n || L('未命名动作', 'Unnamed exercise')) + (english ? '<span class="exercise-en" style="margin-top:2px;">' + escapeHtml(english) + '</span>' : '') + '</span></div><span class="viewer-ex-vol">' + (exVol ? exVol.toLocaleString() + ' kg' : '') + '</span></div>' + (ex.tips ? '<div style="margin:4px 0 10px; padding:6px 10px; border-radius:8px; background:#18251c; border:1px solid #2d4c36; font-size:12px; color:#c7e3cb; line-height:1.5;"><strong>' + L('动作要领', 'Cues') + '：</strong>' + escapeHtml(ex.tips) + '</div>' : '') + '<div class="set-header"><span>' + L('组', 'Set') + '</span><span>' + L('重量（kg）', 'Weight (kg)') + '</span><span></span><span>' + L('次数', 'Reps') + '</span><span style="text-align:center;">' + L('完成', 'Done') + '</span></div><div class="viewer-sets-grid">' + (Array.isArray(ex.s) ? ex.s : []).map((s, sIdx) => setRow(s, sIdx, false)).join('') + '</div></div>';
+          const headerHtml = timed
+            ? '<div class="set-header timed"><span>' + L('组', 'Set') + '</span><span>' + L('持续时间（秒 s）', 'Duration (s)') + '</span><span style="text-align:center;">' + L('完成', 'Done') + '</span></div>'
+            : '<div class="set-header"><span>' + L('组', 'Set') + '</span><span>' + L('重量（kg）', 'Weight (kg)') + '</span><span></span><span>' + L('次数', 'Reps') + '</span><span style="text-align:center;">' + L('完成', 'Done') + '</span></div>';
+          return '<div class="viewer-exercise-item"><div class="viewer-ex-head"><div class="viewer-ex-title"><span class="viewer-ex-badge">' + String(exIdx + 1).padStart(2, '0') + '</span><span>' + escapeHtml(ex.n || L('未命名动作', 'Unnamed exercise')) + (english ? '<span class="exercise-en" style="margin-top:2px;">' + escapeHtml(english) + '</span>' : '') + '</span></div><span class="viewer-ex-vol">' + metricBadge + '</span></div>' + (ex.tips ? '<div style="margin:4px 0 10px; padding:6px 10px; border-radius:8px; background:#18251c; border:1px solid #2d4c36; font-size:12px; color:#c7e3cb; line-height:1.5;"><strong>' + L('动作要领', 'Cues') + '：</strong>' + escapeHtml(ex.tips) + '</div>' : '') + headerHtml + '<div class="viewer-sets-grid">' + (Array.isArray(ex.s) ? ex.s : []).map((s, sIdx) => setRow(s, sIdx, false, timed)).join('') + '</div></div>';
         }).join('') || '<div class="empty"><p>' + L('未填写动作记录', 'No exercises recorded') + '</p></div>';
         html += '</div></section>';
         if (payload.notes) html += '<section class="viewer-card">' + head('h3', '学员训练心得 / 备注', 'Notes') + '<p style="margin:0; font-size:14px; line-height:1.6; color:#e0e0e3;">' + escapeHtml(payload.notes) + '</p></section>';
@@ -1621,7 +1986,7 @@
           ...session,
           date: String(session.date || ''), duration: String(session.duration || ''), calories: String(session.calories || ''), notes: String(session.notes || ''),
           volume: Number(session.volume) || 0, completedSets: Number(session.completedSets) || 0, aiSummary: String(session.aiSummary || ''),
-          exercises: session.exercises.filter(exercise => exercise && typeof exercise === 'object').map(exercise => ({ ...exercise, name: String(exercise.name || ''), tips: String(exercise.tips || ''), sets: (Array.isArray(exercise.sets) ? exercise.sets : []).map(set => ({ weight: String(set?.weight ?? ''), reps: String(set?.reps ?? ''), done: Boolean(set?.done) })) }))
+          exercises: session.exercises.filter(exercise => exercise && typeof exercise === 'object').map(exercise => ({ ...exercise, name: String(exercise.name || ''), tips: String(exercise.tips || ''), metricType: exercise.metricType ? String(exercise.metricType) : '', metricManual: Boolean(exercise.metricManual), sets: (Array.isArray(exercise.sets) ? exercise.sets : []).map(set => ({ weight: String(set?.weight ?? ''), reps: String(set?.reps ?? ''), seconds: String(set?.seconds ?? ''), done: Boolean(set?.done) })) }))
         };
       }
       async function importBackup(file) {
@@ -1655,15 +2020,16 @@
         try { localStorage.setItem(SESSION_TYPE_KEY, state.current.type); } catch (e) {}
         saveState(); renderTypeSwitch();
       }));
-      $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
+      $('recommendToday')?.addEventListener('click', () => generateRecommendedWorkout(false)); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
       if (typeof document.modelContext?.registerTool === 'function') { document.modelContext.registerTool({ name:'read_workout_log', title:'读取训练日志', description:'读取当前训练草稿和已保存的真实训练记录。', inputSchema:{type:'object',properties:{},additionalProperties:false}, annotations:{readOnlyHint:true,untrustedContentHint:true}, execute(){ return { completedCount:state.sessions.length, current:state.current, sessions:state.sessions.slice(0,10) }; } }); document.modelContext.registerTool({ name:'save_workout_session', title:'保存训练记录', description:'保存一条由用户提供的真实训练记录。不会创建预设动作或虚构数据。', inputSchema:{type:'object',properties:{date:{type:'string'},duration:{type:'string'},calories:{type:'string'},notes:{type:'string'},exercises:{type:'array'}},required:['exercises'],additionalProperties:false}, annotations:{readOnlyHint:false,untrustedContentHint:false}, execute(input){ if(!Array.isArray(input.exercises)||!input.exercises.length) throw new Error('至少需要一个真实动作'); const session={date:String(input.date||''),duration:String(input.duration||''),calories:String(input.calories||''),notes:String(input.notes||''),volume:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).reduce((a,set)=>a+(Number(set.weight)||0)*(Number(set.reps)||0),0),0),completedSets:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).filter(set=>set.done).length,0),exercises:input.exercises}; state.sessions.unshift(session); sortSessions(state.sessions); saveState(); render(); return {status:'saved',completedCount:state.sessions.length}; } }); }
+      applyBuiltinSeed();
       seedVaultPresets();
       renderAiConfig(); render(); checkAndRenderViewer();
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261027_custom"></script>
-    <script src="workout-videos.js?v=20261027_custom"></script>
-    <script src="workout-history.js?v=20261027_custom"></script>
+    <script src="workout-extras.js?v=20261201_v27"></script>
+    <script src="workout-videos.js?v=20261201_v27"></script>
+    <script src="workout-history.js?v=20261201_v27"></script>
     <script>
       if ('serviceWorker' in navigator) {
         // 首次访问时 controller 是空的（这一次装完不用刷新）；之后换成新版才自动刷新一次，

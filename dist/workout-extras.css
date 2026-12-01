@@ -203,3 +203,46 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .exercise-count { padding:1px 8px; border-radius:999px; background:var(--green-dark); color:var(--green); font-weight:800; }
 .exercise-prefilled { color:#95c99f; }
 .vault-count { color:#a8d5b1; font-weight:750; }
+.repeat-more-btn { width:100%; margin-top:8px; padding:8px 12px; border:1px dashed #3c5442; border-radius:10px; background:transparent; color:#95c99f; font-size:12px; font-weight:800; cursor:pointer; }
+.repeat-more-btn:hover { border-color:var(--green); color:var(--green); }
+
+/* 今日推荐 / 换一批 & 空状态按钮 */
+.exercise-section-head { flex-wrap:wrap; gap:10px 12px; }
+.section-head-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.rec-button { border:1px solid var(--green); border-radius:999px; padding:9px 13px; background:var(--green-dark); color:var(--green); font-size:13px; font-weight:850; white-space:nowrap; }
+.rec-button:hover { background:#1d3b25; }
+.shuffle-button { border:1px solid #4d7858; border-radius:999px; padding:9px 12px; background:transparent; color:#cfe9d5; font-size:13px; font-weight:800; white-space:nowrap; }
+.shuffle-button[hidden] { display:none; }
+
+/* 动作上移/下移排序按钮 */
+.exercise-head-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.exercise-order { display:flex; align-items:center; gap:4px; }
+.order-btn { width:34px; height:34px; border:1px solid var(--line); border-radius:10px; background:#1c1c20; color:#d2d2d8; font-size:15px; font-weight:900; line-height:1; display:grid; place-items:center; }
+.order-btn:hover:not(:disabled) { border-color:var(--green); color:var(--green); }
+.order-btn:disabled { opacity:.3; cursor:not-allowed; }
+.exercise.just-moved { border-color:var(--green); box-shadow:0 0 0 2px rgba(74,222,128,.2); }
+
+/* 计量方式切换：按次数 / 按秒数 (s) */
+.exercise-mode-row { display:flex; justify-content:flex-start; margin:-4px 0 10px; }
+.metric-toggle { display:inline-flex; padding:2px; border:1px solid var(--line); border-radius:999px; background:#17171a; }
+.metric-btn { border:0; border-radius:999px; padding:5px 11px; background:transparent; color:var(--muted); font-size:12px; font-weight:800; }
+.metric-btn.active { background:var(--green-dark); color:var(--green); }
+.set-header.timed,.set-row.timed { grid-template-columns:32px minmax(0,1fr) 44px; }
+.set-seconds-wrap { position:relative; display:flex; align-items:center; min-width:0; }
+.set-seconds-wrap .set-input { width:100%; padding-right:30px; }
+.set-unit { position:absolute; right:12px; color:var(--muted); font-size:13px; font-weight:800; pointer-events:none; }
+.viewer-set-row.timed { grid-template-columns:32px 1fr 34px; }
+
+/* 训练日历单元格内显示当天训练部位 */
+.report-day { min-height:60px; padding:5px 3px 6px; justify-content:flex-start; gap:2px; overflow:hidden; }
+.report-day-muscles { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; line-height:1.2; font-weight:800; color:#bfe8c7; letter-spacing:-.02em; }
+.report-day.self-day .report-day-muscles { color:#a8d5b1; }
+
+@media (max-width:560px) {
+  .rec-button,.shuffle-button,.exercise-section-head .add-button { padding:8px 11px; font-size:12px; }
+  .order-btn { width:32px; height:32px; border-radius:9px; font-size:14px; }
+  .set-header.timed,.set-row.timed { grid-template-columns:25px minmax(0,1fr) 44px; }
+  .report-day { min-height:62px; padding:4px 2px 5px; }
+  .report-day-muscles { font-size:9px; }
+}

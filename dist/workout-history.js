@@ -11,10 +11,14 @@
   // 同一个动作：动作库 id 相同，或名字相同
   const same = (a, b) => Boolean((a.catalogId && b.catalogId && a.catalogId === b.catalogId) || (named(a) && clean(a.name) === clean(b.name)));
   const shortDate = date => date ? String(date).slice(5).replace('-', '/') : '';
-  const filledSets = sets => (sets || []).filter(set => String(set.weight || '').trim() || String(set.reps || '').trim());
-  const setsText = sets => filledSets(sets).map(set => (set.weight || '—') + '×' + (set.reps || '—')).join('、');
-  const copySets = sets => { const list = filledSets(sets).map(set => ({ weight: String(set.weight || ''), reps: String(set.reps || ''), done: false })); return list.length ? list : [{ weight: '', reps: '', done: false }]; };
-  const isBlank = ex => (ex.sets || []).every(set => !String(set.weight || '').trim() && !String(set.reps || '').trim() && !set.done);
+  const isTimed = ex => Boolean(app().isTimedEx?.(ex));
+  const filledSets = (sets, timed) => (sets || []).filter(set => timed ? String(set.seconds || '').trim() : (String(set.weight || '').trim() || String(set.reps || '').trim()));
+  const setsText = (sets, timed) => filledSets(sets, timed).map(set => timed ? (set.seconds || '—') + 's' : (set.weight || '—') + '×' + (set.reps || '—')).join('、');
+  const copySets = (sets, timed) => {
+    const list = filledSets(sets, timed).map(set => ({ weight: String(set.weight || ''), reps: String(set.reps || ''), seconds: String(set.seconds || ''), done: false }));
+    return list.length ? list : [{ weight: '', reps: '', seconds: '', done: false }];
+  };
+  const isBlank = ex => (ex.sets || []).every(set => !String(set.weight || '').trim() && !String(set.reps || '').trim() && !String(set.seconds || '').trim() && !set.done);
 
   // 这个动作在已保存训练里出现过的记录，从新到旧（训练本来就按日期从新到旧排）
   function history(ex) {
@@ -33,14 +37,17 @@
   }
   const groupsText = groups => groups.map(muscles().groupLabel).join(' · ') || L('训练', 'Session');
 
-  // 刚加进来、组数还空着的动作：按上一次的重量次数填好（不打勾）。每个动作只自动填一次，之后你清空了也不会再填。
+  // 刚加进来、组数还空着的动作：按上一次的重量次数或秒数填好（不打勾）。每个动作只自动填一次，之后你清空了也不会再填。
   function prefill() {
     let changed = false;
     app().getState().current.exercises.forEach(ex => {
       if (ex.prefillDone || !isBlank(ex)) return;
       const last = history(ex)[0];
-      if (!last || !filledSets(last.ex.sets).length) return;
-      ex.sets = copySets(last.ex.sets);
+      if (!last) return;
+      const timed = isTimed(last.ex);
+      if (!filledSets(last.ex.sets, timed).length) return;
+      ex.sets = copySets(last.ex.sets, timed);
+      if (!ex.metricManual && timed) ex.metricType = 'seconds';
       ex.prefillDone = true;
       ex.prefilledFrom = last.session.date || '';
       changed = true;
@@ -56,7 +63,8 @@
     list.forEach(item => {
       if (!named(item) || state.current.exercises.some(ex => same(ex, item))) return;
       const key = app().findVaultKey(vault, item.name, item.catalogId);
-      const ex = { ...app().blankExercise(), name: item.name, tips: vault[key]?.tips || item.tips || '', muscles: item.muscles || '', muscleGroup: item.muscleGroup || '', sets: copySets(item.sets), prefillDone: true, prefilledFrom: date || '' };
+      const timed = isTimed(item);
+      const ex = { ...app().blankExercise(), name: item.name, tips: vault[key]?.tips || item.tips || '', muscles: item.muscles || '', muscleGroup: item.muscleGroup || '', metricType: item.metricType || (timed ? 'seconds' : ''), sets: copySets(item.sets, timed), prefillDone: true, prefilledFrom: date || '' };
       if (item.catalogId) ex.catalogId = item.catalogId;
       state.current.exercises.push(ex);
       added++;
@@ -64,10 +72,12 @@
     if (!added) return;
     saveState();
     render();
-    showToast(L('已带入 ' + added + ' 个动作，重量次数照上次填好，改一下就能开练', 'Added ' + added + ' exercise(s) with last time’s weights and reps'));
+    showToast(L('已带入 ' + added + ' 个动作，重量/次数/秒数照上次填好，改一下就能开练', 'Added ' + added + ' exercise(s) with last time’s values'));
   }
 
   // ---------- 动作记录上方的提示条 ----------
+  const REPEAT_DEFAULT_LIMIT = 6;
+  let repeatExpanded = false;
   function paintRepeat() {
     let box = $('repeatSuggest');
     if (!box) {
@@ -83,18 +93,22 @@
     if (!sessions.length || state.current.repeatDismissed) return hide();
     const head = text => '<div class="repeat-head"><span>' + text + '</span><button type="button" class="repeat-close" aria-label="' + L('不用了', 'Dismiss') + '">×</button></div>';
     if (!current.length) {
-      // 草稿是空的：列出最近几次「不同部位组合」的训练，点一下整套带入
-      const seen = new Set(), picks = [];
+      // 草稿是空的：列出最近练过的训练（突破 3 条限制，默认展示最多 6 条，超出可展开全部）
+      const picks = [];
       for (const session of sessions) {
-        const groups = groupsOf(session.exercises || []);
-        const id = groups.slice().sort().join(',');
-        if (!groups.length || seen.has(id)) continue;
-        seen.add(id); picks.push({ session, groups });
-        if (picks.length === 3) break;
+        const exercises = (session.exercises || []).filter(named);
+        if (!exercises.length) continue;
+        const groups = groupsOf(exercises);
+        picks.push({ session, groups });
       }
       if (!picks.length) return hide();
-      box.innerHTML = head(L('照上次练，一键带入：', 'Repeat a past session:')) + '<div class="repeat-list">' + picks.map((pick, index) => '<button type="button" class="repeat-item" data-pick="' + index + '"><strong>' + escapeHtml(groupsText(pick.groups)) + '</strong><span>' + escapeHtml(shortDate(pick.session.date) + ' · ' + (pick.session.exercises || []).filter(named).map(ex => ex.name).join('、')) + '</span></button>').join('') + '</div>';
-      box.querySelectorAll('[data-pick]').forEach(button => button.onclick = () => { const pick = picks[Number(button.dataset.pick)]; addFromHistory(pick.session.exercises || [], pick.session.date); });
+      const shown = repeatExpanded ? picks : picks.slice(0, REPEAT_DEFAULT_LIMIT);
+      const hasMore = picks.length > REPEAT_DEFAULT_LIMIT;
+      box.innerHTML = head(L('最近练过，一键带入（共 ' + picks.length + ' 次）：', 'Repeat a recent session (' + picks.length + ' total):')) +
+        '<div class="repeat-list">' + shown.map((pick, index) => '<button type="button" class="repeat-item" data-pick="' + index + '"><strong>' + escapeHtml(pick.groups.length ? groupsText(pick.groups) : L('上次训练', 'Past workout')) + '</strong><span>' + escapeHtml(shortDate(pick.session.date) + ' · ' + (pick.session.exercises || []).filter(named).map(ex => ex.name).join('、')) + '</span></button>').join('') + '</div>' +
+        (hasMore ? '<button type="button" class="repeat-more-btn" id="repeatToggleMore">' + (repeatExpanded ? L('收起，只看最近 ' + REPEAT_DEFAULT_LIMIT + ' 次', 'Show fewer') : L('展开全部（共 ' + picks.length + ' 次）', 'Show all (' + picks.length + ')')) + '</button>' : '');
+      box.querySelectorAll('[data-pick]').forEach(button => button.onclick = () => { const pick = shown[Number(button.dataset.pick)]; if (pick) addFromHistory(pick.session.exercises || [], pick.session.date); });
+      box.querySelector('#repeatToggleMore')?.addEventListener('click', () => { repeatExpanded = !repeatExpanded; paintRepeat(); });
     } else {
       // 已经开始练了：找上次练同样部位的那次训练，提示还做过哪些动作
       const groups = groupsOf(current);
@@ -119,9 +133,11 @@
       const past = history(ex);
       if (!past.length) return;
       const last = past[0];
+      const timed = isTimed(last.ex);
+      const lastSets = setsText(last.ex.sets, timed);
       const line = document.createElement('div');
       line.className = 'exercise-last';
-      line.innerHTML = '<span class="exercise-count">' + L('已练 ' + past.length + ' 次', past.length + (past.length === 1 ? ' time' : ' times')) + '</span><span>' + escapeHtml(L('上次 ' + shortDate(last.session.date), 'Last ' + shortDate(last.session.date)) + (setsText(last.ex.sets) ? '：' + setsText(last.ex.sets) : '')) + '</span>' + (ex.prefilledFrom ? '<span class="exercise-prefilled">' + L('已按上次填好', 'Prefilled') + '</span>' : '');
+      line.innerHTML = '<span class="exercise-count">' + L('已练 ' + past.length + ' 次', past.length + (past.length === 1 ? ' time' : ' times')) + '</span><span>' + escapeHtml(L('上次 ' + shortDate(last.session.date), 'Last ' + shortDate(last.session.date)) + (lastSets ? '：' + lastSets : '')) + '</span>' + (ex.prefilledFrom ? '<span class="exercise-prefilled">' + L('已按上次填好', 'Prefilled') + '</span>' : '');
       card.querySelector('.exercise-head').after(line);
     });
   }
