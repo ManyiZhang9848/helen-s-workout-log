@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="vPb3EIFzCOF70tT1j9B2TL" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-page-node-id="YgAa0Up4spskCwolsEtlth" />
     <meta name="apple-mobile-web-app-title" content="健身打卡" data-page-node-id="PH8VGNWD0rgGnnUGcjoGI2" />
-    <script src="i18n.js?v=20261202_v29"></script>
+    <script src="i18n.js?v=20261202_v33"></script>
     <style>
       :root { --bg:#121214; --panel:#242427; --panel-2:#303034; --line:#3b3b40; --text:#f5f5f2; --muted:#a9a9ad; --green:#58bd70; --green-dark:#1d4f2b; --radius:22px; color-scheme:dark; font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
       * { box-sizing:border-box; }
@@ -479,11 +479,22 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261202_v29" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <dialog class="extra-dialog rec-dialog" id="recommendModal" aria-labelledby="recommendModalTitle">
+      <header class="extra-header">
+        <h2 id="recommendModalTitle" data-en="What are you training today?">今天想练什么部位？</h2>
+        <button class="extra-close" id="closeRecommendModal" aria-label="关闭今日推荐选择" data-en-aria="Close">×</button>
+      </header>
+      <div class="rec-dialog-body">
+        <p class="rec-context-note" id="recommendContextNote"></p>
+        <div class="rec-options-grid" id="recommendOptions"></div>
+      </div>
+    </dialog>
+
+    <link rel="stylesheet" href="workout-extras.css?v=20261202_v34" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js"></script>
     <script src="vault-presets.js"></script>
-    <script src="seed-data.js?v=20261202_v29"></script>
-    <script src="machines-data.js?v=20261202_v29"></script>
+    <script src="seed-data.js?v=20261202_v33"></script>
+    <script src="machines-data.js?v=20261202_v33"></script>
     <script>
       const ICON_PATHS = {
         book: '<path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5Zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
@@ -703,11 +714,16 @@
       // 日历、「第 N 次」编号和默认分享的"最新一次"都不会错。同一天的按保存先后（sort 是稳定排序）。
       function sortSessions(list) { return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
       function loadState() { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (!saved || !saved.current || !Array.isArray(saved.sessions)) return blankState(); saved.aiSummary = saved.aiSummary || ''; saved.profile = saved.profile || { weight: '' }; sortSessions(saved.sessions); return saved; } catch { return blankState(); } }
-      function saveState() { startTimerIfNeeded(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderDraftStatus(); }
-      // 训练时长自动计时：从开始记录的那一刻算起，点「完成本次训练」时结束。
-      // 手动改过时长就以手动为准；把时长清空即恢复自动计时。
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderDraftStatus(); }
+      // 训练时长自动计时：仅当真正开始填写重量/次数/秒数、加组或打 ✓ 完成时才开始记，
+      // 提前预设动作、使用今日推荐或调整顺序时不开始计时；手动改过时长则以手动为准。
       const AUTO_DURATION_MAX = 360; // 超过 6 小时多半是忘了点完成，不再自动累加
-      function startTimerIfNeeded() { if (state.current && !state.current.startedAt && draftHasContent()) state.current.startedAt = Date.now(); }
+      function startTimerOnSetLog() {
+        if (state.current && !state.current.startedAt) {
+          state.current.startedAt = Date.now();
+          tickDuration();
+        }
+      }
       function elapsedMinutes() { return state.current.startedAt ? Math.max(1, Math.round((Date.now() - state.current.startedAt) / 60000)) : 0; }
       function tickDuration() {
         const minutes = elapsedMinutes();
@@ -724,7 +740,7 @@
         const start = state.current.startedAt ? new Date(state.current.startedAt) : null;
         const clock = start ? String(start.getHours()).padStart(2, '0') + ':' + String(start.getMinutes()).padStart(2, '0') : '';
         node.textContent = state.current.durationManual ? L('手动填写 · 清空后恢复自动计时', 'Manual · clear it to auto-time')
-          : !start ? L('开始记录后自动计时', 'Starts timing when you begin logging')
+          : !start ? L('开始填重量或组数后计时', 'Starts timing when you log a set')
           : elapsedMinutes() > AUTO_DURATION_MAX ? L('已超过 6 小时，请手动填写', 'Over 6 hours — enter it manually')
           : L(clock + ' 开始 · 自动计时', 'Auto · started ' + clock);
       }
@@ -926,22 +942,94 @@
         const hasUntouched = (state.current.exercises || []).some(isUntouchedRecommended);
         shuffleBtn.hidden = !(hasRec && hasUntouched);
       }
+      const REC_NAME_OVERRIDES = {
+        '0180': '绳索低位坐姿划船',
+        '0155': '龙门架绳索夹胸',
+        '0154': '绳索面拉 / 反向飞鸟',
+        '0584': '器械侧平举',
+        '0756': '史密斯臀推',
+        '0598': '器械坐姿髋内收',
+        '0593': '固定器械后蹬/山羊挺身',
+        '0600': '器械坐姿抬腿卷腹'
+      };
       const REC_PLANS = [
-        { key: 'lower', zh: '下肢 + 核心', en: 'Lower body & core', ids: ['0043', '0085', '0054', '3665'] },
-        { key: 'push', zh: '上肢推 + 核心', en: 'Upper push & core', ids: ['0025', '0314', '0405', '0735'] },
-        { key: 'pull', zh: '上肢拉 + 手臂', en: 'Upper pull & arms', ids: ['0150', '0292', '0294', '3665'] },
-        { key: 'full', zh: '全身综合激活', en: 'Full body mix', ids: ['1760', '0289', '0150', '0735'] }
+        {
+          key: 'legs_glutes', zh: '臀腿塑形', en: 'Glutes & Legs', descZh: '深蹲 + 后链 + 稳定核心', descEn: 'Squats, hinges & core',
+          batches: [['0043', '0085', '0054', '3665'], ['1760', '0739', '1409', '0597']]
+        },
+        {
+          key: 'back', zh: '背部 + 手臂', en: 'Back & Biceps', descZh: '背阔下拉 + 水平划船 + 二头', descEn: 'Pulldowns, rows & curls',
+          batches: [['0150', '0292', '0861', '0294'], ['0673', '1350', '0602', '0180']]
+        },
+        {
+          key: 'chest', zh: '胸部 + 三头', en: 'Chest & Triceps', descZh: '卧推 + 夹胸 + 三头下压', descEn: 'Presses, flyes & triceps',
+          batches: [['0025', '0314', '0596', '0201'], ['0289', '0576', '0155', '0607']]
+        },
+        {
+          key: 'shoulders', zh: '肩部 + 核心', en: 'Shoulders & Core', descZh: '推举 + 侧平举 + 后束 + 核心', descEn: 'Presses, lateral, rear delt & core',
+          batches: [['0405', '0178', '0154', '3665'], ['0765', '0584', '0602', '0735']]
+        },
+        {
+          key: 'glutes', zh: '专攻翘臀 + 髋部', en: 'Glutes Focus', descZh: '臀推 + 外展 + 后链强化', descEn: 'Hip thrusts, abductors & hinges',
+          batches: [['1409', '0597', '0085', '0598'], ['0756', '0054', '0593', '3665']]
+        },
+        {
+          key: 'core', zh: '核心腹肌（含计时）', en: 'Core & Conditioning', descZh: '支撑计时 + 卷腹雕塑', descEn: 'Timed holds & weighted crunches',
+          batches: [['3665', '0735', '0001', '0595'], ['0495', '0600', '0212', '3665']]
+        },
+        {
+          key: 'full', zh: '全身综合激活', en: 'Full Body Mix', descZh: '下肢 + 推 + 拉 + 核心均衡一遍', descEn: 'Squat, push, pull & core',
+          batches: [['1760', '0289', '0150', '0735'], ['0043', '0576', '1350', '3665']]
+        }
       ];
-      let recCursor = -1;
-      function pickInitialPlanIndex() {
+      let lastRecPlanKey = '';
+      let recBatchIndex = 0;
+      function pickInitialPlanKey() {
         const last = state.sessions[0];
-        if (!last || !Array.isArray(last.exercises)) return 0;
+        if (!last || !Array.isArray(last.exercises)) return 'legs_glutes';
         const counts = new Map();
         last.exercises.forEach(ex => fallbackExerciseGroups(ex).forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
         const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
-        if (top === 'legs' || top === 'glutes') return 1; // 刚练完腿臀，推荐上肢推
-        if (top === 'chest' || top === 'shoulders') return 2; // 刚练完推，推荐拉
-        return 0; // 刚练完背或无记录，推荐下肢 + 核心
+        if (top === 'legs' || top === 'glutes') return 'chest'; // 刚练完腿臀，优先建议上肢推
+        if (top === 'chest' || top === 'shoulders') return 'back'; // 刚练完推，优先建议拉
+        return 'legs_glutes'; // 刚练完背，优先建议臀腿
+      }
+      function resolvePlanExerciseName(item, namesById) {
+        if (!item) return '';
+        if (I18N.mode === 'en') return item.name;
+        return namesById[item.id] || REC_NAME_OVERRIDES[item.id] || item.zh || item.name;
+      }
+      function openRecommendModal() {
+        const dialog = $('recommendModal');
+        const grid = $('recommendOptions');
+        const note = $('recommendContextNote');
+        if (!dialog || !grid) { generateRecommendedWorkout(false); return; }
+        const suggestedKey = pickInitialPlanKey();
+        const last = state.sessions[0];
+        const lastMuscles = last ? dayMuscleLabels([last]).fullText : '';
+        if (note) {
+          note.textContent = last
+            ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已为你标出优先建议；也可以按今天状态自选部位：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
+            : L('选一个今天想练的方向，马上为你配好 4 个动作（之后还能点「换一批」微调）：', 'Choose what you want to train today and we’ll queue 4 exercises:');
+        }
+        const catalog = window.WORKOUT_CATALOG || [];
+        const namesById = catalogNamesMap();
+        grid.innerHTML = REC_PLANS.map(plan => {
+          const isSug = plan.key === suggestedKey;
+          const preview = (plan.batches[0] || []).map(id => resolvePlanExerciseName(catalog.find(c => c.id === id), namesById)).filter(Boolean);
+          return '<button type="button" class="rec-option-card' + (isSug ? ' suggested' : '') + '" data-rec-plan="' + plan.key + '">' +
+            '<div class="rec-option-head"><strong>' + escapeHtml(L(plan.zh, plan.en)) + '</strong>' + (isSug ? '<span class="rec-option-badge">' + L('推荐', 'Suggested') + '</span>' : '') + '</div>' +
+            '<div class="rec-option-desc">' + escapeHtml(L(plan.descZh, plan.descEn)) + '</div>' +
+            '<div class="rec-option-preview">' + escapeHtml(preview.join(' · ')) + '</div>' +
+          '</button>';
+        }).join('');
+        grid.querySelectorAll('[data-rec-plan]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            dialog.close();
+            generateRecommendedWorkout(false, btn.dataset.recPlan);
+          });
+        });
+        if (!dialog.open) dialog.showModal();
       }
       function catalogNamesMap() {
         const map = {};
@@ -951,26 +1039,28 @@
       function generateRecommendedWorkout(isShuffle, forcedPlanKey) {
         const catalog = window.WORKOUT_CATALOG || [];
         if (!catalog.length) { addCustomExercise(); return; }
-        if (forcedPlanKey) {
-          const idx = REC_PLANS.findIndex(p => p.key === forcedPlanKey);
-          recCursor = idx >= 0 ? idx : 0;
-        } else if (recCursor < 0 || !isShuffle) {
-          recCursor = pickInitialPlanIndex();
+        const chosenKey = forcedPlanKey || (isShuffle && lastRecPlanKey ? lastRecPlanKey : pickInitialPlanKey());
+        const plan = REC_PLANS.find(p => p.key === chosenKey) || REC_PLANS[0];
+        if (isShuffle && lastRecPlanKey === plan.key) {
+          recBatchIndex = (recBatchIndex + 1) % plan.batches.length;
         } else {
-          recCursor = (recCursor + 1) % REC_PLANS.length;
+          recBatchIndex = 0;
         }
-        const plan = REC_PLANS[recCursor];
+        lastRecPlanKey = plan.key;
+        const batchIds = plan.batches[recBatchIndex] || plan.batches[0];
         const kept = state.current.exercises.filter(ex => !isUntouchedRecommended(ex));
         const usedIds = new Set(kept.map(ex => ex.catalogId).filter(Boolean));
         const usedNames = new Set(kept.map(ex => cleanName(ex.name)).filter(Boolean));
         const vault = loadVault();
         const namesById = catalogNamesMap();
         const generated = [];
-        plan.ids.forEach(id => {
+        batchIds.forEach(id => {
           const item = catalog.find(entry => entry.id === id);
           if (!item) return;
-          const displayName = namesById[item.id] || item.zh || item.name;
+          const displayName = resolvePlanExerciseName(item, namesById);
           if (usedIds.has(item.id) || usedNames.has(cleanName(displayName))) return;
+          usedIds.add(item.id);
+          usedNames.add(cleanName(displayName));
           const vKey = findVaultKey(vault, displayName, item.id);
           const timed = isTimedDefault(displayName) || isTimedDefault(item.name);
           generated.push({
@@ -988,15 +1078,15 @@
         state.current.exercises = kept.concat(generated);
         saveState();
         render();
-        showToast(L('已生成「' + plan.zh + '」今日推荐（' + generated.length + ' 个动作），可直接修改、调整顺序或换一批', 'Generated “' + plan.en + '” (' + generated.length + ' exercises) — edit, reorder, or shuffle'));
+        showToast(L('已生成「' + plan.zh + '」推荐（' + generated.length + ' 个动作），可直接修改、滑删组或换一批', 'Generated “' + plan.en + '” (' + generated.length + ' exercises) — edit, swipe sets, or shuffle'));
         const listEl = $('exerciseList');
-        if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (listEl) listEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
       }
       function renderExercises() {
         updateRecommendButtons();
         if (!state.current.exercises.length) {
-          $('exerciseList').innerHTML = '<div class="empty"><div class="empty-mark">＋</div><strong>' + L('还没有动作记录', 'No exercises yet') + '</strong><p>' + L('点上方「✨ 今日推荐」一键生成今天动作，或自己添加第一个动作。', 'Tap “✨ Today’s picks” above for an instant set, or add your first exercise.') + '</p><div class="empty-actions"><button type="button" class="rec-button" id="emptyRecommend">' + L('✨ 一键生成今日推荐', '✨ Generate today’s picks') + '</button><button type="button" class="add-button" id="emptyAdd">' + L('添加第一个动作', 'Add first exercise') + '</button></div></div>';
-          $('emptyRecommend').addEventListener('click', () => generateRecommendedWorkout(false));
+          $('exerciseList').innerHTML = '<div class="empty"><div class="empty-mark">＋</div><strong>' + L('还没有动作记录', 'No exercises yet') + '</strong><p>' + L('点上方「✨ 今日推荐」先选今天练什么部位再生成，或自己添加动作。', 'Tap “✨ Today’s picks” to choose your muscle focus first, or add an exercise.') + '</p><div class="empty-actions"><button type="button" class="rec-button" id="emptyRecommend">' + L('✨ 选部位生成推荐', '✨ Pick focus & generate') + '</button><button type="button" class="add-button" id="emptyAdd">' + L('添加第一个动作', 'Add first exercise') + '</button></div></div>';
+          $('emptyRecommend').addEventListener('click', openRecommendModal);
           $('emptyAdd').addEventListener('click', addExercise);
           return;
         }
@@ -1036,7 +1126,7 @@
               '</div>' +
             '</div>' +
             setsHead + setsRows +
-            '<div class="set-actions"><div class="set-actions-left"><button class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button>' + (canSwipeHint ? '<span class="swipe-hint">' + L('左右滑可删组', 'Swipe set to delete') + '</span>' : '') + '</div><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
+            '<div class="set-actions"><div class="set-actions-left"><button type="button" class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button>' + (canSwipeHint ? '<span class="swipe-hint">' + L('左右滑可删组', 'Swipe set to delete') + '</span>' : '') + '</div><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
             '<div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div>' +
           '</article>';
         }).join('') + '</div>';
@@ -1112,6 +1202,7 @@
             const prevS = lastSet ? (lastSet.seconds || '') : '';
             exercise.sets.push({ weight: prevW, reps: prevR, seconds: prevS, done: false });
             markEdited();
+            startTimerOnSetLog();
             saveState();
             render();
           });
@@ -1122,10 +1213,10 @@
             const weightEl = row.querySelector('[data-field="weight"]');
             const repsEl = row.querySelector('[data-field="reps"]');
             const secEl = row.querySelector('[data-field="seconds"]');
-            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); saveState(); updateVolumeOnly(); renderReview(); });
-            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); saveState(); updateVolumeOnly(); renderReview(); });
-            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); saveState(); updateVolumeOnly(); renderReview(); });
-            row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); saveState(); render(); });
+            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); renderReview(); });
+            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); renderReview(); });
+            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); renderReview(); });
+            row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); if (set.done) startTimerOnSetLog(); saveState(); render(); });
             wrap.querySelectorAll('[data-action="delete-set"]').forEach(delBtn => delBtn.addEventListener('click', () => deleteSetAt(exercise, setIndex)));
             bindSetSwipe(wrap, exercise, setIndex);
           });
@@ -1330,7 +1421,7 @@
         const leastAreas = areaOrder.filter(([k]) => areaCounts[k] === minCount && !sourceGroups.includes(k));
         const fallbackLeast = areaOrder.filter(([k]) => areaCounts[k] === minCount);
         const pickArea = (leastAreas[0] || fallbackLeast[0] || ['chest'])[0];
-        const planForArea = { chest: 'push', shoulders: 'push', back: 'pull', legs: 'lower', glutes: 'lower', core: 'full' }[pickArea] || 'lower';
+        const planForArea = { chest: 'chest', shoulders: 'shoulders', back: 'back', legs: 'legs_glutes', glutes: 'glutes', core: 'core' }[pickArea] || 'full';
         const nextPlan = REC_PLANS.find(p => p.key === planForArea) || REC_PLANS[0];
 
         if (!source || !(source.exercises || []).some(ex => String(ex?.name || '').trim())) {
@@ -2346,7 +2437,14 @@
         try { localStorage.setItem(SESSION_TYPE_KEY, state.current.type); } catch (e) {}
         saveState(); renderTypeSwitch();
       }));
-      $('recommendToday')?.addEventListener('click', () => generateRecommendedWorkout(false)); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
+      $('closeRecommendModal')?.addEventListener('click', () => $('recommendModal')?.close());
+      $('recommendModal')?.addEventListener('click', event => {
+        if (event.target === $('recommendModal')) {
+          const box = $('recommendModal').getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $('recommendModal').close();
+        }
+      });
+      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
       if (typeof document.modelContext?.registerTool === 'function') { document.modelContext.registerTool({ name:'read_workout_log', title:'读取训练日志', description:'读取当前训练草稿和已保存的真实训练记录。', inputSchema:{type:'object',properties:{},additionalProperties:false}, annotations:{readOnlyHint:true,untrustedContentHint:true}, execute(){ return { completedCount:state.sessions.length, current:state.current, sessions:state.sessions.slice(0,10) }; } }); document.modelContext.registerTool({ name:'save_workout_session', title:'保存训练记录', description:'保存一条由用户提供的真实训练记录。不会创建预设动作或虚构数据。', inputSchema:{type:'object',properties:{date:{type:'string'},duration:{type:'string'},calories:{type:'string'},notes:{type:'string'},exercises:{type:'array'}},required:['exercises'],additionalProperties:false}, annotations:{readOnlyHint:false,untrustedContentHint:false}, execute(input){ if(!Array.isArray(input.exercises)||!input.exercises.length) throw new Error('至少需要一个真实动作'); const session={date:String(input.date||''),duration:String(input.duration||''),calories:String(input.calories||''),notes:String(input.notes||''),volume:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).reduce((a,set)=>a+(Number(set.weight)||0)*(Number(set.reps)||0),0),0),completedSets:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).filter(set=>set.done).length,0),exercises:input.exercises}; state.sessions.unshift(session); sortSessions(state.sessions); saveState(); render(); return {status:'saved',completedCount:state.sessions.length}; } }); }
       applyBuiltinSeed();
       seedVaultPresets();
@@ -2354,13 +2452,14 @@
       window.addEventListener('workout-lang-change', () => {
         renderAiConfig();
         render();
+        if ($('recommendModal')?.open) openRecommendModal();
         if ($('coachViewer') && !$('coachViewer').hidden) checkAndRenderViewer();
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261202_v29"></script>
-    <script src="workout-videos.js?v=20261202_v29"></script>
-    <script src="workout-history.js?v=20261202_v29"></script>
+    <script src="workout-extras.js?v=20261202_v33"></script>
+    <script src="workout-videos.js?v=20261202_v33"></script>
+    <script src="workout-history.js?v=20261202_v33"></script>
     <script>
       if ('serviceWorker' in navigator) {
         // 首次访问时 controller 是空的（这一次装完不用刷新）；之后换成新版才自动刷新一次，

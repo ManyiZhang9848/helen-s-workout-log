@@ -270,6 +270,21 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .blue-edition-link { display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:6px 11px; border:1px solid #385f84; border-radius:999px; background:#142436; color:#70baff; font-size:12px; font-weight:800; text-decoration:none; white-space:nowrap; }
 .blue-edition-link:hover { border-color:#70baff; background:#18334e; }
 
+/* 今日练什么选择弹窗 */
+.rec-dialog { width:min(520px,calc(100% - 24px)); }
+.rec-dialog-body { padding:14px 16px 20px; display:grid; gap:12px; }
+.rec-context-note { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+.rec-options-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.extra-dialog .rec-option-card { display:flex; flex-direction:column; align-items:stretch; gap:5px; margin:0; width:100%; text-align:left; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:#19191d; color:var(--text); cursor:pointer; font:inherit; min-height:0; }
+.extra-dialog .rec-option-card:active { border-color:var(--green); background:#17251c; }
+@media (hover:hover) { .extra-dialog .rec-option-card:hover { border-color:var(--green); background:#17251c; } }
+.extra-dialog .rec-option-card.suggested { border-color:#447652; background:linear-gradient(135deg,#18271d,#1a1c20); }
+.rec-option-head { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; }
+.rec-option-head strong { font-size:15px; font-weight:850; color:var(--text); }
+.rec-option-badge { flex-shrink:0; padding:2px 9px; border-radius:999px; background:var(--green); color:#102015; font-size:11px; font-weight:850; line-height:1.4; }
+.rec-option-desc { color:#9fb5a4; font-size:12px; line-height:1.4; }
+.rec-option-preview { color:var(--muted); font-size:11px; line-height:1.45; }
+
 /* 零配置智能训练复盘面板 */
 .review-head-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
 .review-panel { margin-top:14px; display:grid; gap:12px; }
