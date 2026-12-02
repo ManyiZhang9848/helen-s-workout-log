@@ -5,8 +5,13 @@
   const body = window.WORKOUT_BODY || {};
   const groupsZh = {chest:'胸',back:'背',legs:'腿',glutes:'臀',shoulders:'肩',biceps:'二头',triceps:'三头',core:'腹部',calves:'小腿',forearms:'前臂'};
   const groupsEn = {chest:'Chest',back:'Back',legs:'Legs',glutes:'Glutes',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',core:'Core',calves:'Calves',forearms:'Forearms'};
-  // 肌群名称按当前语言模式显示（对照模式「胸 Chest」）
-  const groups = Object.fromEntries(Object.keys(groupsZh).map(key => [key, I18N.term(groupsZh[key], groupsEn[key])]));
+  // 肌群与器械名称随语言模式动态更新
+  let groups = {};
+  let equipment = {};
+  function refreshLocaleMaps() {
+    groups = Object.fromEntries(Object.keys(groupsZh).map(key => [key, I18N.term(groupsZh[key], groupsEn[key])]));
+    equipment = Object.fromEntries(Object.keys(equipmentZh).map(key => [key, I18N.term(equipmentZh[key], equipmentEn[key])]));
+  }
   const muscleGroups = {
     'chest':'chest','pectorals':'chest','serratus anterior':'chest',
     'back':'back','lats':'back','upper back':'back','middle back':'back','lower back':'back','traps':'back','spine':'back',
@@ -20,7 +25,7 @@
   };
   const equipmentZh = {'barbell':'杠铃','dumbbell':'哑铃','cable':'绳索','leverage machine':'器械','smith machine':'史密斯机','body weight':'自重','kettlebell':'壶铃','band':'弹力带','ez barbell':'曲杆','wheel roller':'健腹轮','trap bar':'六角杠铃','rope':'战绳/绳索','assisted':'辅助器械','medicine ball':'药球/健身球'};
   const equipmentEn = {'barbell':'Barbell','dumbbell':'Dumbbell','cable':'Cable','leverage machine':'Machine','smith machine':'Smith machine','body weight':'Body weight','kettlebell':'Kettlebell','band':'Band','ez barbell':'EZ bar','wheel roller':'Ab wheel','trap bar':'Trap bar','rope':'Rope','assisted':'Assisted','medicine ball':'Medicine ball'};
-  const equipment = Object.fromEntries(Object.keys(equipmentZh).map(key => [key, I18N.term(equipmentZh[key], equipmentEn[key])]));
+  refreshLocaleMaps();
   const aliases = {'高位下拉':'0150','宽握高位下拉':'0200','坐姿划船':'0861','坐姿绳索划船':'0861','杠铃卧推':'0025','杠铃深蹲':'0043','杠铃硬拉':'0032','引体向上':'0652','俯卧撑':'0662','罗马尼亚硬拉':'0085'};
   const clean = text => String(text || '').trim().toLowerCase().replace(/\s+/g,'');
   const CDN_BASE = 'https://testingcf.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/';
@@ -134,14 +139,67 @@
     });
   }
   const optionList = (values, label) => '<option value="">'+label+'</option>'+Object.entries(values).map(([key,value])=>'<option value="'+key+'">'+value+'</option>').join('');
-  document.body.insertAdjacentHTML('beforeend', '<dialog class="extra-dialog" id="exerciseLibrary"><header class="extra-header"><h2>'+L('3D动作库','3D Exercise Library')+'</h2><button class="extra-close" id="closeLibrary" aria-label="'+L('关闭动作库','Close library')+'">×</button></header><div class="library-controls"><input id="librarySearch" type="search" placeholder="'+L('搜索动作，例如：卧推、深蹲、bench press','Search, e.g. bench press, squat, 卧推')+'" aria-label="'+L('搜索动作','Search exercises')+'"><div class="library-filters"><select id="libraryMuscle" aria-label="'+L('按肌群筛选','Filter by muscle')+'">'+optionList(groups,L('全部肌群','All muscles'))+'</select><select id="libraryEquipment" aria-label="'+L('按器械筛选','Filter by equipment')+'">'+optionList(equipment,L('全部器械','All equipment'))+'</select></div><p class="library-status" id="libraryStatus"></p><button class="extra-secondary" id="libraryCustom">'+L('＋ 自己填写动作','＋ Enter my own exercise')+'</button></div><div id="libraryList" class="library-list"></div><footer class="library-footer">'+L('动作库由 ','Exercise data from ')+'<a href="https://github.com/hasaneyldrm/exercises-dataset" target="_blank" rel="noopener">ExerciseDB (exercises-dataset)</a>'+L(' 提供，3D 白模动图版权归 ',' · 3D animations © ')+'<a href="https://gymvisual.com/" target="_blank" rel="noopener">Gym Visual</a>'+L(' 所有。','. ')+'<a href="OPEN-SOURCE-LICENSES.txt" target="_blank">'+L('开源许可','Open-source licenses')+'</a></footer></dialog><dialog class="extra-dialog" id="posterDialog"><header class="extra-header"><h2>'+L('训练打卡长图','Workout Poster')+'</h2><button class="extra-close" id="closePoster" aria-label="'+L('关闭打卡图','Close poster')+'">×</button></header><div class="poster-controls"><label>'+L('显示名称','Display name')+'<input id="posterName" maxlength="24" placeholder="'+L('我的训练','My Workout')+'"></label></div><img id="posterPreview" class="poster-preview" alt="'+L('训练打卡长图，包含肌群分布和动作明细','Workout poster with muscle map and exercise details')+'" title="'+L('点击可全屏放大','Tap to view full screen')+'"><p class="poster-hint">'+L('点一下图片可全屏放大查看','Tap the image to view full screen')+'</p><div class="poster-actions"><a class="extra-primary" id="downloadPoster" download="workout.png">'+L('存到相册','Save to Photos')+'</a><button class="extra-secondary" id="sharePoster">'+L('分享图片','Share image')+'</button></div><p class="poster-note" id="posterNote"></p><div class="poster-zoom" id="posterZoom"><button class="poster-zoom-close" id="posterZoomClose" aria-label="'+L('关闭放大预览','Close preview')+'">×</button><img id="posterZoomImg" alt="'+L('训练打卡长图放大预览','Workout poster, full screen')+'"></div></dialog>');
-  const library = $('exerciseLibrary'), poster = $('posterDialog');
+  document.body.insertAdjacentHTML('beforeend',
+    '<dialog class="extra-dialog" id="exerciseLibrary">' +
+      '<header class="extra-header">' +
+        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines" data-en="🏋️ Switch to Machines">🏋️ 换看固定器械图鉴</button></div>' +
+        '<button class="extra-close" id="closeLibrary" aria-label="关闭动作库" data-en-aria="Close library">×</button>' +
+      '</header>' +
+      '<div class="library-controls"><input id="librarySearch" type="search" placeholder="中英文都能搜，例如：lat pulldown、pec deck、卧推、蝴蝶机" data-en-ph="Search EN or ZH, e.g. lat pulldown, pec deck, 卧推" aria-label="搜索动作" data-en-aria="Search exercises"><div class="library-filters"><select id="libraryMuscle" aria-label="按肌群筛选" data-en-aria="Filter by muscle">' + optionList(groups, L('全部肌群', 'All muscles')) + '</select><select id="libraryEquipment" aria-label="按器械筛选" data-en-aria="Filter by equipment">' + optionList(equipment, L('全部器械', 'All equipment')) + '</select></div><p class="library-status" id="libraryStatus"></p><button class="extra-secondary" id="libraryCustom" data-en="＋ Enter my own exercise">＋ 自己填写动作</button></div>' +
+      '<div id="libraryList" class="library-list"></div>' +
+      '<footer class="library-footer"><span data-en="Exercise data from ">动作库由 </span><a href="https://github.com/hasaneyldrm/exercises-dataset" target="_blank" rel="noopener">ExerciseDB (exercises-dataset)</a><span data-en=" · 3D animations © "> 提供，3D 白模动图版权归 </span><a href="https://gymvisual.com/" target="_blank" rel="noopener">Gym Visual</a><span data-en=". "> 所有。</span><a href="OPEN-SOURCE-LICENSES.txt" target="_blank" data-en="Open-source licenses">开源许可</a></footer>' +
+    '</dialog>' +
+    '<dialog class="extra-dialog" id="machineDialog">' +
+      '<header class="extra-header">' +
+        '<div class="lib-head-left"><h2 data-en="Commercial Gym Machines">健身房固定器械图鉴</h2><button type="button" class="lib-switch-btn" id="switchToLibrary" data-en="3D Library →">3D 动作库 →</button></div>' +
+        '<button class="extra-close" id="closeMachineDialog" aria-label="关闭器械图鉴" data-en-aria="Close machines atlas">×</button>' +
+      '</header>' +
+      '<div class="library-controls">' +
+        '<p class="machine-intro" data-en="Official Precor &amp; Nautilus commercial machine photos · Tap any photo to zoom · Add machine exercises directly to today’s log">收录 Precor 必确 & Nautilus 诺德士等健身房常见固定器械官方实拍图 · 点图片可放大 · 选中动作一键加入今日训练</p>' +
+        '<input id="machineSearch" type="search" placeholder="搜索器械或动作（中英文均可，如 蝴蝶机、Leg Press）" data-en-ph="Search machine or exercise (ZH or EN, e.g. Leg Press, 蝴蝶机)" aria-label="搜索固定器械" data-en-aria="Search machines">' +
+        '<div class="vault-pills" id="machinePills">' +
+          [['', '全部', 'All'], ['chest', '胸', 'Chest'], ['back', '背', 'Back'], ['legs', '腿', 'Legs'], ['glutes', '臀', 'Glutes'], ['shoulders', '肩', 'Shoulders'], ['arms', '手臂', 'Arms'], ['core', '核心', 'Core']].map(([k, zh, en], i) => '<button type="button" class="vault-pill' + (i === 0 ? ' active' : '') + '" data-machine-group="' + k + '" data-en="' + en + '">' + zh + '</button>').join('') +
+        '</div>' +
+        '<p class="library-status" id="machineStatus"></p>' +
+      '</div>' +
+      '<div id="machineList" class="machine-list"></div>' +
+      '<div class="poster-zoom" id="machineZoom"><button class="poster-zoom-close" id="machineZoomClose" aria-label="关闭放大预览" data-en-aria="Close preview">×</button><img id="machineZoomImg" alt="器械图片放大预览" data-en-alt="Machine photo full screen"></div>' +
+    '</dialog>' +
+    '<dialog class="extra-dialog" id="posterDialog"><header class="extra-header"><h2 data-en="Workout Poster">训练打卡长图</h2><button class="extra-close" id="closePoster" aria-label="关闭打卡图" data-en-aria="Close poster">×</button></header><div class="poster-controls"><label><span data-en="Display name">显示名称</span><input id="posterName" maxlength="24" placeholder="我的训练" data-en-ph="My Workout"></label></div><img id="posterPreview" class="poster-preview" alt="训练打卡长图，包含肌群分布和动作明细" data-en-alt="Workout poster with muscle map and exercise details" title="点击可全屏放大" data-en-title="Tap to view full screen"><p class="poster-hint" data-en="Tap the image to view full screen">点一下图片可全屏放大查看</p><div class="poster-actions"><a class="extra-primary" id="downloadPoster" download="workout.png" data-en="Save to Photos">存到相册</a><button class="extra-secondary" id="sharePoster" data-en="Share image">分享图片</button></div><p class="poster-note" id="posterNote"></p><div class="poster-zoom" id="posterZoom"><button class="poster-zoom-close" id="posterZoomClose" aria-label="关闭放大预览" data-en-aria="Close preview">×</button><img id="posterZoomImg" alt="图片放大预览" data-en-alt="Full screen preview"></div></dialog>'
+  );
+  const library = $('exerciseLibrary'), machineDialog = $('machineDialog'), poster = $('posterDialog');
+  I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster);
+  function rebuildLibrarySelects() {
+    const mSel = $('libraryMuscle'), gSel = $('libraryEquipment');
+    if (mSel) { const v = mSel.value; mSel.innerHTML = optionList(groups, L('全部肌群', 'All muscles')); mSel.value = v; }
+    if (gSel) { const v = gSel.value; gSel.innerHTML = optionList(equipment, L('全部器械', 'All equipment')); gSel.value = v; }
+  }
+  window.addEventListener('workout-lang-change', () => {
+    refreshLocaleMaps();
+    rebuildLibrarySelects();
+    I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster);
+    if (library.open) renderLibrary();
+    if (machineDialog.open) renderMachines();
+    if (typeof window.renderVaultList === 'function' && $('vaultModal')?.open) window.renderVaultList();
+  });
   let libraryLimit = 20;
+  let currentMachineGroup = '';
   function openLibrary() { libraryLimit = 20; $('librarySearch').value=''; $('libraryMuscle').value=''; $('libraryEquipment').value=''; renderLibrary(); library.showModal(); }
+  function openMachineAtlas() {
+    currentMachineGroup = '';
+    if ($('machineSearch')) $('machineSearch').value = '';
+    $('machinePills')?.querySelectorAll('.vault-pill').forEach(b => b.classList.toggle('active', b.dataset.machineGroup === ''));
+    renderMachines();
+    machineDialog.showModal();
+  }
   window.openExerciseLibrary = openLibrary;
+  window.openMachineAtlas = openMachineAtlas;
   $('closeLibrary').onclick=()=>library.close();
+  $('closeMachineDialog').onclick=()=>machineDialog.close();
+  $('switchToMachines').onclick=()=>{ library.close(); openMachineAtlas(); };
+  $('switchToLibrary').onclick=()=>{ machineDialog.close(); openLibrary(); };
   $('closePoster').onclick=()=>poster.close();
-  [library,poster].forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}}));
+  [library,machineDialog,poster].forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}}));
   const posterZoom = $('posterZoom');
   const openPosterZoom = () => { const source = $('posterPreview').src; if(!source) return; $('posterZoomImg').src = source; posterZoom.classList.add('show'); };
   $('posterPreview').addEventListener('click', openPosterZoom);
@@ -176,16 +234,133 @@
     [/史密斯/, ['smith'], false], [/壶铃/, ['kettlebell'], false], [/弹力带/, ['band'], false], [/[Tt]杠/, ['t bar'], false], [/曲杆/, ['ez'], false]
   ];
   const bigrams = text => { const out = new Set(); for (let i = 0; i < text.length - 1; i++) out.add(text.slice(i, i + 2)); return out; };
+  // ---------- 中英文双语智能搜索（忽略连字符/空格，常见健身同义词互通） ----------
+  const SEARCH_PHRASES = [
+    ['pec deck', ['lever seated fly', '蝴蝶机夹胸', '蝴蝶机', 'pec deck', 'pec fly']],
+    ['cable row', ['cable low seated row', 'cable rope crossover seated row', 'seated row', '绳索坐姿', '坐姿划船']],
+    ['lat pulldown', ['lat pulldown', 'lateral pulldown', 'cable pulldown', '高位下拉', '下拉']],
+    ['hip thrust', ['hip thrust', 'glute bridge', 'smith hip raise', '臀推', '臀桥']],
+    ['romanian deadlift', ['romanian deadlift', 'stiff leg', '罗马尼亚硬拉', '直腿硬拉']],
+    ['rdl', ['romanian deadlift', 'stiff leg', '罗马尼亚硬拉', '直腿硬拉']],
+    ['leg press', ['45° leg press', 'sled leg press', 'leg press', '倒蹬', '腿举']],
+    ['leg extension', ['leg extension', '腿屈伸']],
+    ['leg curl', ['leg curl', '腿弯举', '勾腿']],
+    ['shoulder press', ['shoulder press', 'overhead press', 'military press', '推肩', '推举']],
+    ['lateral raise', ['lateral raise', 'side raise', '侧平举']],
+    ['rear delt', ['reverse fly', 'rear delt', 'face pull', '反向飞鸟', '后束', '面拉']],
+    ['face pull', ['face pull', 'revers fly', '面拉']],
+    ['sit up', ['sit up', 'situp', '仰卧起坐']],
+    ['push up', ['push up', 'pushup', '俯卧撑']],
+    ['pull up', ['pull up', 'pullup', 'chin up', '引体']],
+    ['hip abduction', ['hip abduction', 'abductor', 'outer thigh', '髋外展', '外展']],
+    ['hip adduction', ['hip adduction', 'adductor', 'inner thigh', '髋内收', '内收', '夹腿']]
+  ];
+  const SEARCH_SYNONYMS = [
+    ['lat', 'lats', 'lateral', '高位', '背阔'],
+    ['pulldown', 'pull down', '下拉'],
+    ['pullup', 'pull up', 'chin up', '引体'],
+    ['pushup', 'push up', '俯卧撑'],
+    ['situp', 'sit up', '仰卧起坐'],
+    ['bench', '卧推', '推胸'],
+    ['press', '推', '举'],
+    ['fly', 'flye', '飞鸟', '夹胸'],
+    ['row', 'rows', '划船'],
+    ['squat', 'squats', '深蹲', '蹲'],
+    ['deadlift', '硬拉'],
+    ['curl', 'curls', '弯举'],
+    ['extension', 'extend', '屈伸', '伸展'],
+    ['pushdown', 'pressdown', '下压'],
+    ['raise', 'raises', '平举', '提踵', '举'],
+    ['plank', '平板支撑'],
+    ['crunch', 'crunches', '卷腹'],
+    ['db', 'dumbbell', '哑铃'],
+    ['bb', 'barbell', '杠铃'],
+    ['kb', 'kettlebell', '壶铃'],
+    ['ez', 'ez barbell', '曲杆'],
+    ['machine', 'lever', 'sled', 'smith', '器械', '史密斯'],
+    ['cable', 'pulley', '绳索', '龙门架'],
+    ['chest', 'pec', 'pecs', 'pectorals', 'pectoral', '胸'],
+    ['back', '脊背', '背'],
+    ['shoulder', 'shoulders', 'delt', 'delts', '肩', '三角肌'],
+    ['leg', 'legs', 'quad', 'quads', 'quadriceps', 'hamstring', 'hamstrings', '腿', '大腿', '股四', '腘绳'],
+    ['glute', 'glutes', 'gluteal', 'hip', 'hips', '臀', '髋'],
+    ['bicep', 'biceps', '二头'],
+    ['tricep', 'triceps', '三头'],
+    ['abs', 'ab', 'abdominal', 'abdominals', 'core', '腹', '核心'],
+    ['calf', 'calves', '小腿'],
+    ['butterfly', '蝴蝶机']
+  ];
+  const normSearch = s => String(s || '').toLowerCase().replace(/[-_/()（）·•,，、:：°в]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const compactSearch = s => normSearch(s).replace(/\s+/g, '');
+  const hasCjk = s => /[\u4e00-\u9fff]/.test(s);
+  const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function termInText(normTxt, compTxt, term) {
+    const t = normSearch(term);
+    if (!t) return false;
+    if (hasCjk(t)) return normTxt.includes(t) || compTxt.includes(t.replace(/\s+/g, ''));
+    if (t.length <= 4 && !t.includes(' ')) {
+      return new RegExp('(?:^|\\s)' + escapeRe(t) + '(?:\\s|$)').test(normTxt);
+    }
+    return normTxt.includes(t) || compTxt.includes(t.replace(/\s+/g, ''));
+  }
+  function scoreSearchMatch(rawQuery, primaryText, extraText = '') {
+    const qNorm = normSearch(rawQuery);
+    if (!qNorm) return 1;
+    const qComp = qNorm.replace(/\s+/g, '');
+    const pNorm = normSearch(primaryText);
+    const pComp = pNorm.replace(/\s+/g, '');
+    const allNorm = normSearch(primaryText + ' ' + extraText);
+    const allComp = allNorm.replace(/\s+/g, '');
+
+    if (pComp === qComp || pNorm === qNorm) return 120;
+    if (pNorm.startsWith(qNorm) || ((hasCjk(qNorm) || qComp.length >= 4) && pComp.startsWith(qComp))) return 105;
+    if (termInText(pNorm, pComp, qNorm)) return 90;
+    if (termInText(allNorm, allComp, qNorm)) return 65;
+
+    for (const [phrase, variants] of SEARCH_PHRASES) {
+      if (qNorm === phrase || (phrase.length >= 4 && (qNorm.includes(phrase) || qComp.includes(phrase.replace(/\s+/g, ''))))) {
+        for (let idx = 0; idx < variants.length; idx++) {
+          const v = variants[idx];
+          if (termInText(pNorm, pComp, v)) return 88 - idx * 3;
+          if (termInText(allNorm, allComp, v)) return 62 - idx * 2;
+        }
+      }
+    }
+
+    const tokens = qNorm.split(' ').filter(Boolean);
+    if (!tokens.length) return 1;
+    let totalScore = 0;
+    for (const tok of tokens) {
+      const variants = [tok];
+      for (const group of SEARCH_SYNONYMS) {
+        if (group.some(g => g === tok || (!hasCjk(tok) && tok.length >= 4 && g === tok + 's'))) {
+          group.forEach(g => { if (!variants.includes(g)) variants.push(g); });
+        }
+      }
+      let bestTok = 0;
+      for (let idx = 0; idx < variants.length; idx++) {
+        const v = variants[idx];
+        const exactBonus = idx === 0 ? 12 : 0;
+        if (termInText(pNorm, pComp, v)) { bestTok = Math.max(bestTok, 22 + exactBonus); break; }
+        if (termInText(allNorm, allComp, v)) { bestTok = Math.max(bestTok, 12 + (idx === 0 ? 5 : 0)); }
+      }
+      if (!bestTok) return 0;
+      totalScore += bestTok;
+    }
+    return totalScore;
+  }
+
   function suggestCatalogMatches(rawName, limit = 5) {
-    const name = clean(rawName);
-    if (name.length < 2) return [];
+    const qNorm = normSearch(rawName);
+    if (qNorm.length < 2) return [];
     const terms = ZH_TERMS.filter(([re]) => re.test(rawName));
     const hasMove = terms.some(term => term[2]);
-    const english = /[a-z]/.test(name) ? String(rawName).toLowerCase().split(/[^a-z-]+/).filter(word => word.length > 2) : [];
-    const own = bigrams(name), names = customZhNames();
+    const english = /[a-z]/.test(qNorm) ? qNorm.split(/[^a-z-]+/).filter(word => word.length > 2) : [];
+    const own = bigrams(compactSearch(rawName)), names = customZhNames();
     return catalog.map(ex => {
-      const en = ex.name.toLowerCase(), zh = clean(zhNameOf(ex, names));
-      let score = 0, moveHit = false;
+      const en = ex.name.toLowerCase(), zhStr = zhNameOf(ex, names), zh = clean(zhStr);
+      let score = scoreSearchMatch(rawName, zhStr + ' ' + ex.name, (ex.equipment || '') + ' ' + (ex.group || '')) * 0.14;
+      let moveHit = false;
       terms.forEach(([, words, move]) => { if (words.some(word => en.includes(word))) { score += move ? 4 : 1; if (move) moveHit = true; } });
       english.forEach(word => { if (en.includes(word)) score += 2; });
       const theirs = bigrams(zh); let common = 0; own.forEach(pair => { if (theirs.has(pair)) common++; });
@@ -199,18 +374,118 @@
   }
   window.suggestCatalogMatches = suggestCatalogMatches;
   // 给其他模块（训练历史）用：动作练到的大肌群、肌群名称
-  window.workoutMuscles = { exerciseGroups, groupLabel: key => groups[key] || key };
+  window.workoutMuscles = { exerciseGroups, groupLabel: key => groupsZh[key] ? I18N.term(groupsZh[key], groupsEn[key]) : key };
+  function addExerciseFromCatalogOrMachine(ex, overrideName) {
+    const vault = app().loadVault ? app().loadVault() : {};
+    const zh = overrideName || (ex ? zhNameOf(ex, customZhNames()) : '');
+    const catId = ex ? ex.id : '';
+    const key = app().findVaultKey(vault, zh, catId);
+    const prevTips = vault[key]?.tips || '';
+    const timed = app().isTimedDefault ? (app().isTimedDefault(zh) || (ex && app().isTimedDefault(ex.name))) : false;
+    const item = { ...app().blankExercise(), name: zh, catalogId: catId, muscleGroup: '', tips: prevTips, metricType: timed ? 'seconds' : '' };
+    app().getState().current.exercises.push(item);
+    saveState();
+    render();
+    showToast(prevTips ? L('已添加 ' + zh + '，已自动带出教学要领', 'Added ' + (ex?.name || zh) + ' with your saved cues') : L('已添加 ' + zh, 'Added ' + (ex?.name || zh)));
+    const cards = document.querySelectorAll('[data-exercise]');
+    cards[cards.length - 1]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function renderMachines() {
+    const listEl = $('machineList'), statusEl = $('machineStatus');
+    if (!listEl || !statusEl) return;
+    const all = Array.isArray(window.WORKOUT_MACHINES) ? window.WORKOUT_MACHINES : [];
+    const query = ($('machineSearch')?.value || '').trim();
+    const filtered = all.map(m => {
+      if (currentMachineGroup && m.group !== currentMachineGroup) return null;
+      if (!query) return { m, score: 1 };
+      const primary = [m.zh, m.en, ...(m.aliases || []), m.brand, m.series].join(' ');
+      const extra = [m.musclesZh, m.musclesEn, ...(m.exercises || []).map(e => e.zh + ' ' + e.en)].join(' ');
+      const score = scoreSearchMatch(query, primary, extra);
+      return score > 0 ? { m, score } : null;
+    }).filter(Boolean).sort((a, b) => b.score - a.score).map(x => x.m);
+    statusEl.textContent = L('共 ' + filtered.length + ' 台常见固定器械（官方实拍图）', filtered.length + ' commercial machines');
+    if (!filtered.length) {
+      listEl.innerHTML = '<p class="library-status" style="grid-column:1/-1;text-align:center;padding:24px 0;">' + L('没有匹配的器械或动作，换个中英文关键词试试。', 'No matching machines — try another keyword in EN or ZH.') + '</p>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(m => {
+      const exHtml = (m.exercises || []).map((ex, idx) =>
+        '<div class="machine-ex-row">' +
+          '<div class="machine-ex-info"><strong>' + escapeHtml(L(ex.zh, ex.en)) + '</strong><span>' + escapeHtml(I18N.mode === 'en' ? ex.zh : ex.en) + ' · ' + escapeHtml(L(ex.noteZh, ex.noteEn)) + '</span></div>' +
+          '<button type="button" class="machine-add-btn" data-machine-id="' + escapeHtml(m.id) + '" data-ex-idx="' + idx + '">' + L('＋ 加入', '＋ Add') + '</button>' +
+        '</div>'
+      ).join('');
+      return '<article class="machine-card">' +
+        '<div class="machine-card-top">' +
+          '<button type="button" class="machine-photo-btn" data-zoom-img="' + escapeHtml(m.img) + '" title="' + L('点击放大图片', 'Tap to zoom') + '">' +
+            '<img src="' + escapeHtml(m.img) + '" alt="' + escapeHtml(L(m.zh, m.en)) + '" loading="lazy" decoding="async">' +
+            '<span class="machine-zoom-tag">' + L('放大', 'Zoom') + '</span>' +
+          '</button>' +
+          '<div class="machine-info">' +
+            '<div class="vault-card-meta"><span class="vault-group-badge">' + escapeHtml(m.brand) + '</span><span class="vault-equip-badge">' + escapeHtml(m.series) + '</span></div>' +
+            '<strong class="machine-title">' + escapeHtml(I18N.mode === 'en' ? m.en : m.zh) + '</strong>' +
+            '<span class="machine-subtitle">' + escapeHtml(I18N.mode === 'en' ? m.zh : m.en) + '</span>' +
+            '<span class="machine-muscles">' + escapeHtml(L('目标肌群：', 'Muscles: ') + L(m.musclesZh, m.musclesEn)) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="machine-aliases"><span>' + escapeHtml(L('常见叫法：', 'Also called: ') + (m.aliases || []).slice(0, 5).join(' / ')) + '</span></div>' +
+        '<div class="machine-setup"><strong>' + L('🛠 调节提示：', '🛠 Setup: ') + '</strong>' + escapeHtml(L(m.setupZh, m.setupEn)) + '</div>' +
+        '<div class="machine-ex-list"><div class="machine-ex-head">' + L('这台机器可做的动作', 'Exercises on this machine') + '</div>' + exHtml + '</div>' +
+      '</article>';
+    }).join('');
+    listEl.querySelectorAll('[data-zoom-img]').forEach(btn => {
+      btn.onclick = () => {
+        const z = $('machineZoom'), zi = $('machineZoomImg');
+        if (z && zi) { zi.src = btn.dataset.zoomImg; z.classList.add('show'); }
+      };
+    });
+    const mz = $('machineZoom');
+    if (mz && !mz.dataset.bound) {
+      mz.dataset.bound = '1';
+      $('machineZoomClose')?.addEventListener('click', () => mz.classList.remove('show'));
+      mz.addEventListener('click', e => { if (e.target === mz) mz.classList.remove('show'); });
+      machineDialog.addEventListener('close', () => mz.classList.remove('show'));
+    }
+    listEl.querySelectorAll('.machine-add-btn').forEach(btn => {
+      btn.onclick = () => {
+        const m = all.find(x => x.id === btn.dataset.machineId);
+        const item = m && m.exercises[Number(btn.dataset.exIdx)];
+        if (!item) return;
+        const catEx = item.catalogId ? catalog.find(c => c.id === item.catalogId) : null;
+        addExerciseFromCatalogOrMachine(catEx, I18N.mode === 'en' ? item.en : item.zh);
+        btn.textContent = L('✓ 已加', '✓ Added');
+        btn.classList.add('added');
+      };
+    });
+  }
+  $('machineSearch')?.addEventListener('input', renderMachines);
+  $('machinePills')?.querySelectorAll('.vault-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('machinePills').querySelectorAll('.vault-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMachineGroup = btn.dataset.machineGroup || '';
+      renderMachines();
+    });
+  });
+
   function renderLibrary() {
     const typed=$('librarySearch').value.trim();
     $('libraryCustom').textContent = typed ? L('＋ 用「'+typed+'」自己添加','＋ Add “'+typed+'” as my own') : L('＋ 自己填写动作','＋ Enter my own exercise');
-    const query=clean($('librarySearch').value), muscle=$('libraryMuscle').value, gear=$('libraryEquipment').value;
+    const rawQuery = $('librarySearch').value.trim(), muscle=$('libraryMuscle').value, gear=$('libraryEquipment').value;
     const names = customZhNames();
-    const list=catalog.filter(ex=>{
-      const textMatch = !query || clean(ex.zh + ' ' + ex.name + ' ' + zhNameOf(ex, names)).includes(query);
+    let list = catalog.map(ex => {
       const muscleMatch = !muscle || ex.group === muscle || muscleGroups[ex.target] === muscle || (ex.primaryMuscles && ex.primaryMuscles.some(m => muscleGroups[m] === muscle));
       const equipMatch = !gear || ex.equipment === gear;
-      return textMatch && muscleMatch && equipMatch;
-    });
+      if (!muscleMatch || !equipMatch) return null;
+      if (!rawQuery) return { ex, score: 0 };
+      const zh = zhNameOf(ex, names);
+      const eqText = (equipmentZh[ex.equipment] || '') + ' ' + (ex.equipment || '');
+      const grpText = (groupsZh[ex.group] || '') + ' ' + (groupsEn[ex.group] || '') + ' ' + (ex.target || '') + ' ' + (ex.bodyPart || '');
+      const score = scoreSearchMatch(rawQuery, ex.zh + ' ' + zh + ' ' + ex.name, eqText + ' ' + grpText);
+      return score > 0 ? { ex, score } : null;
+    }).filter(Boolean);
+    if (rawQuery) list.sort((a, b) => b.score - a.score);
+    list = list.map(item => item.ex);
     $('libraryStatus').textContent = L(list.length + ' 个动作 · 默认轻量封面，点图片播放动图', list.length + ' exercises · tap an image to play the animation');
     const displayed = list.slice(0, libraryLimit);
     $('libraryList').innerHTML = displayed.length ? displayed.map(ex=>{
@@ -250,15 +525,8 @@
     $('libraryList').querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.style.opacity='0.25';};});
     $('libraryList').querySelectorAll('[data-library-add]').forEach(button=>button.onclick=()=>{
       const ex=catalog.find(item=>item.id===button.dataset.libraryAdd);if(!ex)return;
-      const vault = app().loadVault ? app().loadVault() : {};
-      const zh = zhNameOf(ex, customZhNames());
-      const key = app().findVaultKey(vault, zh, ex.id);
-      const prevTips = vault[key]?.tips || '';
-      const timed = app().isTimedDefault ? (app().isTimedDefault(zh) || app().isTimedDefault(ex.name)) : false;
-      const item={...app().blankExercise(),name:zh,catalogId:ex.id,muscleGroup:'',tips:prevTips,metricType:timed?'seconds':''};
-      app().getState().current.exercises.push(item);saveState();library.close();render();
-      showToast(prevTips ? L('已添加 ' + zh + '，已自动带出教学要领', 'Added ' + ex.name + ' with your saved cues') : L('已添加 ' + zh, 'Added ' + ex.name));
-      const cards=document.querySelectorAll('[data-exercise]');cards[cards.length-1]?.scrollIntoView({block:'center',behavior:'smooth'});
+      library.close();
+      addExerciseFromCatalogOrMachine(ex);
     });
     const loadBtn = $('loadMoreExercises');
     if (loadBtn) loadBtn.onclick = () => { libraryLimit += 20; renderLibrary(); };
@@ -514,7 +782,8 @@
     link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
-  document.body.insertAdjacentHTML('beforeend', '<dialog class="extra-dialog" id="imageDialog"><header class="extra-header"><h2 id="imageDialogTitle"></h2><button class="extra-close" id="closeImageDialog" aria-label="' + L('关闭', 'Close') + '">×</button></header><div class="image-result-wrap"><img id="imageResult" alt=""></div><div class="poster-actions"><button type="button" class="extra-primary" id="saveImageResult">' + L('存到相册', 'Save to Photos') + '</button></div><p class="poster-note">' + L('iPhone：点「存到相册」后选「存储图像」；也可以长按图片，选「添加到照片」。', 'iPhone: tap “Save to Photos”, then “Save Image” — or long-press the image and choose “Add to Photos”.') + '</p></dialog>');
+  document.body.insertAdjacentHTML('beforeend', '<dialog class="extra-dialog" id="imageDialog"><header class="extra-header"><h2 id="imageDialogTitle"></h2><button class="extra-close" id="closeImageDialog" aria-label="关闭" data-en-aria="Close">×</button></header><div class="image-result-wrap"><img id="imageResult" alt=""></div><div class="poster-actions"><button type="button" class="extra-primary" id="saveImageResult" data-en="Save to Photos">存到相册</button></div><p class="poster-note" data-en="iPhone: tap “Save to Photos”, then “Save Image” — or long-press the image and choose “Add to Photos”.">iPhone：点「存到相册」后选「存储图像」；也可以长按图片，选「添加到照片」。</p></dialog>');
+  I18N.apply($('imageDialog'));
   let resultBlob = null, resultName = '', resultUrl = '';
   window.showImageResult = (blob, name, title) => {
     resultBlob = blob; resultName = name;
@@ -660,8 +929,7 @@
         }
       }
       if (query) {
-        const text = clean(item.name + ' ' + item.enName + ' ' + item.tips + ' ' + item.groupLabel + ' ' + item.equipLabel);
-        if (!text.includes(query)) return false;
+        if (!scoreSearchMatch(vaultSearch?.value || '', item.name + ' ' + item.enName, item.tips + ' ' + item.groupLabel + ' ' + item.equipLabel)) return false;
       }
       return true;
     });

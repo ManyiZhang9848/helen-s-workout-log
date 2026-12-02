@@ -35,8 +35,13 @@
   }
   function setMode(next) {
     if (!MODES.includes(next) || next === mode) return;
+    mode = next;
     try { localStorage.setItem(KEY, next); } catch (e) {}
-    window.location.reload();
+    document.documentElement.lang = mode === 'en' ? 'en' : 'zh-CN';
+    document.documentElement.dataset.lang = mode;
+    document.title = L('训练日志 · 20 次打卡', 'Workout Log · 20 Sessions');
+    apply(document);
+    window.dispatchEvent(new CustomEvent('workout-lang-change', { detail: mode }));
   }
 
   document.documentElement.lang = mode === 'en' ? 'en' : 'zh-CN';

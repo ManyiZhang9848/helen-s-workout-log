@@ -1,21 +1,27 @@
-const CACHE_NAME = 'workout-cache-v27-recommend-reorder-seconds';
+const CACHE_NAME = 'workout-cache-v29-silky-lang-blue-edition';
 // 动作库图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';
 const MEDIA_LIMIT = 300;
 const STATIC_ASSETS = [
   './',
   'index.html',
+  'en.html',
   'i18n.js',
   'catalog-data.js',
   'vault-presets.js',
   'seed-data.js',
+  'machines-data.js',
   'female-body-data.js',
   'workout-extras.css',
   'workout-extras.js',
   'workout-videos.js',
   'workout-history.js',
+  'workout-app.css',
+  'workout-app.js',
+  'workout-i18n.js',
   'vendor/html2canvas.min.js',
   'manifest.json',
+  'manifest-en.json',
   'icon.svg',
   'icon-180.png',
   'icon-192.png',

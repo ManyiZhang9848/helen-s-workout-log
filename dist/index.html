@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="vPb3EIFzCOF70tT1j9B2TL" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-page-node-id="YgAa0Up4spskCwolsEtlth" />
     <meta name="apple-mobile-web-app-title" content="健身打卡" data-page-node-id="PH8VGNWD0rgGnnUGcjoGI2" />
-    <script src="i18n.js?v=20261014_i18n"></script>
+    <script src="i18n.js?v=20261202_v29"></script>
     <style>
       :root { --bg:#121214; --panel:#242427; --panel-2:#303034; --line:#3b3b40; --text:#f5f5f2; --muted:#a9a9ad; --green:#58bd70; --green-dark:#1d4f2b; --radius:22px; color-scheme:dark; font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
       * { box-sizing:border-box; }
@@ -310,7 +310,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Blue UI" title="打开独立蓝色版（与主版共享训练记录）" data-en-title="Open standalone Blue Edition (shared workout data)">蓝色版</a></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -333,16 +333,17 @@
       </section>
 
       <section aria-labelledby="exercise-heading" data-page-node-id="BnwLPxh3lsK1dr4BLiFvFt">
-        <div class="section-head exercise-section-head" data-page-node-id="VjOOpH89jVbkhYAETsNUTS"><h2 id="exercise-heading" data-en="Exercises" data-page-node-id="ItPEvZOcUxvwO4MeKHLwdx">动作记录</h2><div class="section-head-actions"><button type="button" class="rec-button" id="recommendToday" data-en="✨ Today's picks">✨ 今日推荐</button><button type="button" class="shuffle-button" id="shuffleRecommend" data-en="↻ Shuffle" hidden>↻ 换一批</button><button class="add-button" id="addExercise" data-en="＋ Add exercise" data-page-node-id="M6HBW0pcgKtzkHxsxbe9ki">＋ 添加动作</button></div></div>
+        <div class="section-head exercise-section-head" data-page-node-id="VjOOpH89jVbkhYAETsNUTS"><h2 id="exercise-heading" data-en="Exercises" data-page-node-id="ItPEvZOcUxvwO4MeKHLwdx">动作记录</h2><div class="section-head-actions"><button type="button" class="rec-button" id="recommendToday" data-en="✨ Today's picks">✨ 今日推荐</button><button type="button" class="shuffle-button" id="shuffleRecommend" data-en="↻ Shuffle" hidden>↻ 换一批</button><button type="button" class="machine-trigger-btn" id="openMachinesBtn" data-en="🏋️ Machines">🏋️ 固定器械</button><button class="add-button" id="addExercise" data-en="＋ Add exercise" data-page-node-id="M6HBW0pcgKtzkHxsxbe9ki">＋ 添加动作</button></div></div>
         <div id="exerciseList" data-page-node-id="gGRnPLxF3cruie8sV6rq8D"></div>
       </section>
 
       <section class="notes" aria-labelledby="notes-heading" data-page-node-id="dn7H2sVTlQIBiebtIywBZE"><label id="notes-heading" for="notesInput" data-en="Notes (optional)" data-page-node-id="wh2nO1l2XoAdq2B7OSX4CH">训练备注（可选）</label><textarea id="notesInput" maxlength="300" placeholder="记录今天的感受、教练提醒，或下一次想调整的地方" data-en-ph="How it felt, coach reminders, or what to adjust next time"></textarea></section>
 
-      <section class="ai-card" aria-labelledby="ai-heading" data-page-node-id="dBwlZrzEyxv849HVxbbeYi">
-        <div class="ai-head" data-page-node-id="IECsHFv9ypPo0rO9JGOnXL"><div data-page-node-id="oxFcPXgzGlfgItRpUP3pdo"><div class="ai-kicker" data-en="AI Summary" data-page-node-id="Crz4oeYToJtp8R7qo6AhFK">AI 训练总结</div><h2 id="ai-heading" data-en="Let today's log point to your next step" data-page-node-id="a3fJXX8vPwSxjBEZ63muAG">让今天的记录告诉你下一步</h2><p data-en="Generated only from the exercises, sets, weights and reps you entered — nothing made up." data-page-node-id="seKjLz6y2gkby1IVg2YAF8">只基于你填入的动作、组数、重量和次数生成，不替你编造训练内容。</p></div><button class="ai-button" id="generateSummary" data-en="Generate" data-page-node-id="tBLKmwyM9oq5mwKYcebtwz">生成总结</button></div>
-        <details class="ai-settings" data-page-node-id="lawR4DBFhZqMAaFBDbGDHj"><summary data-page-node-id="SLH2rS5PzioBJF8YNq1f5T"><span data-en="Model settings (DeepSeek or a local model)" style="display:inline-block; vertical-align:top;">配置模型（DeepSeek 或电脑本地模型）</span></summary><div class="ai-config" data-page-node-id="iJLH2obhtPx8ghetOxwHHP"><div class="ai-mode" role="group" aria-label="模型模式" data-en-aria="Model mode" data-page-node-id="lwGnoIXz5aINZNHjnJnCaM"><button type="button" class="mode-button active" data-mode="remote" data-en="DeepSeek cloud" data-page-node-id="3UBOTFsbYfOHehMxjHdMEX">DeepSeek 云端</button><button type="button" class="mode-button" data-mode="local" data-en="Local Ollama" data-page-node-id="3sfYM7RKAgAjFMGgpsU6ZB">电脑本地 Ollama</button></div><p class="ai-mode-note" id="aiModeNote" data-page-node-id="bKZQYoXxgCu3GTjxmhyLHF"></p><label for="aiEndpoint" data-en="Endpoint" data-page-node-id="fGhItlTxAMEq3hN6u9xcu2">接口地址</label><input id="aiEndpoint" inputmode="url" data-page-node-id="55FjBYYSUHUHI4wgFsw6jw" /><label for="aiModel" data-en="Model" data-page-node-id="v08AAjtsEH7Fr0OuohSocQ">模型名称</label><input id="aiModel" data-page-node-id="vBXdOQ9gSy0DvhQ5EhrE28" /><label for="aiKey" data-page-node-id="PaFKYKVzsPHepUY86GNZ4E">API Key <span id="aiKeyHint" data-page-node-id="WbDPHzht7o568Fwrd3WbR4">（云端需要）</span></label><input id="aiKey" type="password" autocomplete="off" placeholder="只保存在当前页面，不写入训练记录" data-en-ph="Kept on this page only, never saved to your log" data-page-node-id="niacD2R3jIFYlsUP2gSgxd" /><details class="local-setup" id="localSetup" hidden data-page-node-id="OCbW4PR6BBnDfJyZEDbjfg"><summary data-page-node-id="5Q4wIZKkU36VEZVE6oDzQ6"><span data-en="How to start local mode" style="display:inline-block; vertical-align:top;">本地模式怎么启动</span></summary><strong data-en="Works while Ollama is running on your computer" data-page-node-id="DpEVICyVzk3gbwO7fTTKZ9">电脑开着 Ollama 时可用</strong><span data-en="When restarting the local service, run:" data-page-node-id="Y7Q1qXqDQCMAlIHVJetjBC">重新启动本地服务时运行：</span><code id="localOriginHint" data-page-node-id="neql2nF8E99n1asD4crif4">OLLAMA_ORIGINS="https://你的网站地址" ollama serve</code><code data-page-node-id="MVSkgrUYUYETSk77Rmbbp1">ollama run deepseek-r1:7b</code></details><button type="button" class="local-test" id="testLocal" hidden data-en="Test local service" data-page-node-id="kc22lQdlrczLr1NF4rjQo5">检测本地服务</button><p class="ai-disclosure" data-en="When you generate a summary, your workout data is sent to the selected model. The API key stays on this page only — re-enter it after a refresh." data-page-node-id="BL482umimuSyfmbMMn8CGI">生成总结时，训练数据会发送到当前选择的模型。API Key 只保留在当前页面内，刷新后需要重新输入。</p></div></details>
-        <div class="ai-output" id="aiOutput" hidden data-page-node-id="V4w8NBCwBSxN9Sg4Iyekag"><div class="ai-status" data-en="Session summary" data-page-node-id="lSQ2YanfJLPF9h29nkAX4c">本次训练总结</div><div class="ai-content" id="aiContent" data-page-node-id="hUIs39XgriQCmZYOMgy4cF"></div></div>
+      <section class="ai-card" id="reviewCard" aria-labelledby="ai-heading" data-page-node-id="dBwlZrzEyxv849HVxbbeYi">
+        <div class="ai-head" data-page-node-id="IECsHFv9ypPo0rO9JGOnXL"><div data-page-node-id="oxFcPXgzGlfgItRpUP3pdo"><div class="ai-kicker" data-en="Workout Review" data-page-node-id="Crz4oeYToJtp8R7qo6AhFK">智能训练复盘</div><h2 id="ai-heading" data-en="Instant progress & next-session insights" data-page-node-id="a3fJXX8vPwSxjBEZ63muAG">自动对比历史进步与下次建议</h2><p data-en="Computed locally from your real logs — compares personal bests, 30-day muscle balance, and what to train next with zero setup." data-page-node-id="seKjLz6y2gkby1IVg2YAF8">免配置、零等待，直接基于你的真实记录生成进度对比、近 30 天部位分布与下次优先部位。</p></div><div class="review-head-actions"><button type="button" class="ai-button" id="copyReviewBtn" data-en="Copy">复制复盘</button></div></div>
+        <div class="review-panel" id="reviewPanel"></div>
+        <details class="ai-settings" data-page-node-id="lawR4DBFhZqMAaFBDbGDHj"><summary data-page-node-id="SLH2rS5PzioBJF8YNq1f5T"><span data-en="Optional: External AI polish (DeepSeek or local Ollama)" style="display:inline-block; vertical-align:top;">进阶：外接 DeepSeek / 本地 Ollama AI 润色（可选）</span></summary><div class="ai-config" data-page-node-id="iJLH2obhtPx8ghetOxwHHP"><div class="ai-mode" role="group" aria-label="模型模式" data-en-aria="Model mode" data-page-node-id="lwGnoIXz5aINZNHjnJnCaM"><button type="button" class="mode-button active" data-mode="remote" data-en="DeepSeek cloud" data-page-node-id="3UBOTFsbYfOHehMxjHdMEX">DeepSeek 云端</button><button type="button" class="mode-button" data-mode="local" data-en="Local Ollama" data-page-node-id="3sfYM7RKAgAjFMGgpsU6ZB">电脑本地 Ollama</button></div><p class="ai-mode-note" id="aiModeNote" data-page-node-id="bKZQYoXxgCu3GTjxmhyLHF"></p><label for="aiEndpoint" data-en="Endpoint" data-page-node-id="fGhItlTxAMEq3hN6u9xcu2">接口地址</label><input id="aiEndpoint" inputmode="url" data-page-node-id="55FjBYYSUHUHI4wgFsw6jw" /><label for="aiModel" data-en="Model" data-page-node-id="v08AAjtsEH7Fr0OuohSocQ">模型名称</label><input id="aiModel" data-page-node-id="vBXdOQ9gSy0DvhQ5EhrE28" /><label for="aiKey" data-page-node-id="PaFKYKVzsPHepUY86GNZ4E">API Key <span id="aiKeyHint" data-page-node-id="WbDPHzht7o568Fwrd3WbR4">（云端需要）</span></label><input id="aiKey" type="password" autocomplete="off" placeholder="只保存在当前页面，不写入训练记录" data-en-ph="Kept on this page only, never saved to your log" data-page-node-id="niacD2R3jIFYlsUP2gSgxd" /><details class="local-setup" id="localSetup" hidden data-page-node-id="OCbW4PR6BBnDfJyZEDbjfg"><summary data-page-node-id="5Q4wIZKkU36VEZVE6oDzQ6"><span data-en="How to start local mode" style="display:inline-block; vertical-align:top;">本地模式怎么启动</span></summary><strong data-en="Works while Ollama is running on your computer" data-page-node-id="DpEVICyVzk3gbwO7fTTKZ9">电脑开着 Ollama 时可用</strong><span data-en="When restarting the local service, run:" data-page-node-id="Y7Q1qXqDQCMAlIHVJetjBC">重新启动本地服务时运行：</span><code id="localOriginHint" data-page-node-id="neql2nF8E99n1asD4crif4">OLLAMA_ORIGINS="https://你的网站地址" ollama serve</code><code data-page-node-id="MVSkgrUYUYETSk77Rmbbp1">ollama run deepseek-r1:7b</code></details><div class="ai-extra-actions"><button type="button" class="local-test" id="testLocal" hidden data-en="Test local service" data-page-node-id="kc22lQdlrczLr1NF4rjQo5">检测本地服务</button><button type="button" class="ai-button ai-sub-btn" id="generateSummary" data-en="Generate with AI" data-page-node-id="tBLKmwyM9oq5mwKYcebtwz">调用 AI 生成润色</button></div><p class="ai-disclosure" data-en="When you generate an external AI summary, your workout data is sent to the selected model. The API key stays on this page only — re-enter it after a refresh." data-page-node-id="BL482umimuSyfmbMMn8CGI">只有当你主动点击上方 AI 按钮时才会发送数据；API Key 只保留在当前页面内，刷新后需要重新输入。</p></div></details>
+        <div class="ai-output" id="aiOutput" hidden data-page-node-id="V4w8NBCwBSxN9Sg4Iyekag"><div class="ai-status" data-en="External AI output" data-page-node-id="lSQ2YanfJLPF9h29nkAX4c">外接 AI 润色结果</div><div class="ai-content" id="aiContent" data-page-node-id="hUIs39XgriQCmZYOMgy4cF"></div></div>
       </section>
 
       <section class="report-card" aria-labelledby="report-heading" data-page-node-id="W2oiLhlq6bf8Ep5OhYe9Eu">
@@ -478,10 +479,11 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261201_v27" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261202_v29" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js"></script>
     <script src="vault-presets.js"></script>
-    <script src="seed-data.js?v=20261201_v27"></script>
+    <script src="seed-data.js?v=20261202_v29"></script>
+    <script src="machines-data.js?v=20261202_v29"></script>
     <script>
       const ICON_PATHS = {
         book: '<path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5Zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
@@ -670,13 +672,31 @@
       // 底部浮动提示。页面里早就有 #toast 元素和样式，但之前一直没有这个函数，
       // 所有 showToast(...) 调用都会报错中断，提示从来没显示过。
       let toastTimer = 0;
-      function showToast(message) {
+      function showToast(message, action) {
         const node = $('toast');
         if (!node) return;
-        node.textContent = message;
+        node.innerHTML = '';
+        const text = document.createElement('span');
+        text.textContent = message;
+        node.appendChild(text);
+        if (action && action.label && typeof action.onClick === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-action';
+          btn.textContent = action.label;
+          btn.addEventListener('click', () => {
+            node.classList.remove('show', 'has-action');
+            clearTimeout(toastTimer);
+            action.onClick();
+          });
+          node.appendChild(btn);
+          node.classList.add('has-action');
+        } else {
+          node.classList.remove('has-action');
+        }
         node.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => { node.classList.remove('show', 'has-action'); }, (action && action.duration) || (action ? 4200 : 2600));
       }
       window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, render: () => render() };
       // 已保存的训练按训练日期从新到旧排。补录前几天的训练时，它会落到正确的位置，
@@ -928,10 +948,13 @@
         Object.values(loadVault()).forEach(item => { if (item && item.catalogId && item.name) map[item.catalogId] = item.name; });
         return map;
       }
-      function generateRecommendedWorkout(isShuffle) {
+      function generateRecommendedWorkout(isShuffle, forcedPlanKey) {
         const catalog = window.WORKOUT_CATALOG || [];
         if (!catalog.length) { addCustomExercise(); return; }
-        if (recCursor < 0 || !isShuffle) {
+        if (forcedPlanKey) {
+          const idx = REC_PLANS.findIndex(p => p.key === forcedPlanKey);
+          recCursor = idx >= 0 ? idx : 0;
+        } else if (recCursor < 0 || !isShuffle) {
           recCursor = pickInitialPlanIndex();
         } else {
           recCursor = (recCursor + 1) % REC_PLANS.length;
@@ -983,10 +1006,17 @@
           const setsHead = timed
             ? '<div class="set-header timed"><span>' + L('组', 'Set') + '</span><span>' + L('持续时间（秒 s）', 'Duration (s)') + '</span><span>' + L('完成', 'Done') + '</span></div>'
             : '<div class="set-header"><span>' + L('组', 'Set') + '</span><span>' + L('重量（kg）', 'Weight (kg)') + '</span><span></span><span>' + L('次数', 'Reps') + '</span><span>' + L('完成', 'Done') + '</span></div>';
-          const setsRows = (exercise.sets || []).map((set, setIndex) => timed
-            ? '<div class="set-row timed" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><div class="set-seconds-wrap"><input class="set-input" data-field="seconds" inputmode="numeric" value="' + escapeHtml(set.seconds) + '" placeholder="' + L('秒数 如 45', 'sec e.g. 45') + '" aria-label="' + L('第 ' + (setIndex + 1) + ' 组秒数', 'Set ' + (setIndex + 1) + ' seconds') + '" /><span class="set-unit">s</span></div><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>'
-            : '<div class="set-row" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><input class="set-input" data-field="weight" inputmode="decimal" value="' + escapeHtml(set.weight) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组重量', 'Set ' + (setIndex + 1) + ' weight') + '" /><span class="times">×</span><input class="set-input" data-field="reps" inputmode="numeric" value="' + escapeHtml(set.reps) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组次数', 'Set ' + (setIndex + 1) + ' reps') + '" /><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>'
-          ).join('');
+          const setsRows = (exercise.sets || []).map((set, setIndex) => {
+            const rowHtml = timed
+              ? '<div class="set-row timed" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><div class="set-seconds-wrap"><input class="set-input" data-field="seconds" inputmode="numeric" value="' + escapeHtml(set.seconds) + '" placeholder="' + L('秒数 如 45', 'sec e.g. 45') + '" aria-label="' + L('第 ' + (setIndex + 1) + ' 组秒数', 'Set ' + (setIndex + 1) + ' seconds') + '" /><span class="set-unit">s</span></div><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>'
+              : '<div class="set-row" data-set="' + setIndex + '"><span class="set-number">' + (setIndex + 1) + '</span><input class="set-input" data-field="weight" inputmode="decimal" value="' + escapeHtml(set.weight) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组重量', 'Set ' + (setIndex + 1) + ' weight') + '" /><span class="times">×</span><input class="set-input" data-field="reps" inputmode="numeric" value="' + escapeHtml(set.reps) + '" placeholder="—" aria-label="' + L('第 ' + (setIndex + 1) + ' 组次数', 'Set ' + (setIndex + 1) + ' reps') + '" /><button class="done-check ' + (set.done ? 'checked' : '') + '" data-action="toggle-set" aria-label="' + L('第 ' + (setIndex + 1) + ' 组完成', 'Set ' + (setIndex + 1) + ' done') + '"><span>✓</span></button></div>';
+            return '<div class="set-swipe-item" data-set-wrap="' + setIndex + '">' +
+              '<div class="set-swipe-bg left"><button type="button" class="set-swipe-del" data-action="delete-set">' + L('删除', 'Delete') + '</button></div>' +
+              '<div class="set-swipe-bg right"><button type="button" class="set-swipe-del" data-action="delete-set">' + L('删除', 'Delete') + '</button></div>' +
+              rowHtml +
+            '</div>';
+          }).join('');
+          const canSwipeHint = (exercise.sets || []).length > 1;
           return '<article class="exercise" data-exercise="' + exercise.id + '">' +
             '<div class="exercise-head">' +
               '<div class="exercise-index">' + String(exerciseIndex + 1).padStart(2,'0') + '</div>' +
@@ -1006,7 +1036,7 @@
               '</div>' +
             '</div>' +
             setsHead + setsRows +
-            '<div class="set-actions"><button class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
+            '<div class="set-actions"><div class="set-actions-left"><button class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button>' + (canSwipeHint ? '<span class="swipe-hint">' + L('左右滑可删组', 'Swipe set to delete') + '</span>' : '') + '</div><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
             '<div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div>' +
           '</article>';
         }).join('') + '</div>';
@@ -1085,17 +1115,157 @@
             saveState();
             render();
           });
-          card.querySelectorAll('.set-row').forEach(row => {
-            const set = exercise.sets[Number(row.dataset.set)];
+          card.querySelectorAll('.set-swipe-item').forEach(wrap => {
+            const row = wrap.querySelector('.set-row');
+            const setIndex = Number(row.dataset.set);
+            const set = exercise.sets[setIndex];
             const weightEl = row.querySelector('[data-field="weight"]');
             const repsEl = row.querySelector('[data-field="reps"]');
             const secEl = row.querySelector('[data-field="seconds"]');
-            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); saveState(); updateVolumeOnly(); });
-            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); saveState(); updateVolumeOnly(); });
-            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); saveState(); updateVolumeOnly(); });
+            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); saveState(); updateVolumeOnly(); renderReview(); });
+            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); saveState(); updateVolumeOnly(); renderReview(); });
+            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); saveState(); updateVolumeOnly(); renderReview(); });
             row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); saveState(); render(); });
+            wrap.querySelectorAll('[data-action="delete-set"]').forEach(delBtn => delBtn.addEventListener('click', () => deleteSetAt(exercise, setIndex)));
+            bindSetSwipe(wrap, exercise, setIndex);
           });
         });
+      }
+      let openSwipeState = null;
+      function closeOpenSwipe(exceptWrap) {
+        if (openSwipeState && openSwipeState.wrap !== exceptWrap) {
+          openSwipeState.close();
+          openSwipeState = null;
+        }
+      }
+      function deleteSetAt(exercise, setIndex, animatedWrap) {
+        const targetEx = state.current.exercises.find(item => item.id === exercise.id);
+        if (!targetEx || !Array.isArray(targetEx.sets) || setIndex < 0 || setIndex >= targetEx.sets.length) return;
+        const perform = () => {
+          if (targetEx.sets.length <= 1) {
+            targetEx.sets[0] = { weight: '', reps: '', seconds: '', done: false };
+            targetEx.userEdited = true;
+            saveState();
+            render();
+            showToast(L('已清空该组（至少保留 1 组）', 'Cleared the last remaining set'));
+            return;
+          }
+          const [removed] = targetEx.sets.splice(setIndex, 1);
+          targetEx.userEdited = true;
+          saveState();
+          render();
+          showToast(
+            L('已删除第 ' + (setIndex + 1) + ' 组', 'Deleted set ' + (setIndex + 1)),
+            {
+              label: L('撤销', 'Undo'),
+              onClick: () => {
+                const exNow = state.current.exercises.find(item => item.id === exercise.id);
+                if (!exNow) return;
+                exNow.sets.splice(Math.min(setIndex, exNow.sets.length), 0, removed);
+                saveState();
+                render();
+              }
+            }
+          );
+        };
+        if (animatedWrap) {
+          animatedWrap.style.maxHeight = animatedWrap.offsetHeight + 'px';
+          animatedWrap.classList.add('deleting');
+          requestAnimationFrame(() => { animatedWrap.style.maxHeight = '0px'; });
+          setTimeout(perform, 175);
+        } else {
+          perform();
+        }
+      }
+      function bindSetSwipe(wrap, exercise, setIndex) {
+        const row = wrap.querySelector('.set-row');
+        if (!row) return;
+        const OPEN_OFFSET = 78;
+        let currentTx = 0;
+        let startX = 0, startY = 0, baseTx = 0;
+        let mode = 'idle'; // 'idle' | 'pending' | 'horiz' | 'vert'
+        let activePointerId = null;
+
+        const applyTx = (tx, animate) => {
+          currentTx = tx;
+          row.style.transition = animate ? 'transform .22s cubic-bezier(.22,1,.36,1)' : 'none';
+          row.style.transform = tx ? 'translate3d(' + tx.toFixed(1) + 'px, 0, 0)' : '';
+          wrap.classList.toggle('swipe-dir-right', tx > 6);
+          wrap.classList.toggle('swipe-dir-left', tx < -6);
+          const fullThresh = Math.max(138, wrap.clientWidth * 0.45);
+          wrap.classList.toggle('swipe-armed', Math.abs(tx) >= fullThresh);
+        };
+        const controller = {
+          wrap,
+          close: () => applyTx(0, true)
+        };
+        row.addEventListener('pointerdown', event => {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          if (event.target.closest('button')) return;
+          if (event.clientX < 18 && currentTx === 0) return; // 保护 iOS 左边缘返回手势
+          closeOpenSwipe(wrap);
+          startX = event.clientX;
+          startY = event.clientY;
+          baseTx = currentTx;
+          mode = 'pending';
+          activePointerId = event.pointerId;
+        });
+        row.addEventListener('pointermove', event => {
+          if (event.pointerId !== activePointerId || (mode !== 'pending' && mode !== 'horiz')) return;
+          const dx = event.clientX - startX;
+          const dy = event.clientY - startY;
+          if (mode === 'pending') {
+            if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+              mode = 'vert';
+              return;
+            }
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+              mode = 'horiz';
+              const activeEl = document.activeElement;
+              if (activeEl && row.contains(activeEl)) activeEl.blur?.();
+              try { row.setPointerCapture?.(event.pointerId); } catch (e) {}
+            } else {
+              return;
+            }
+          }
+          event.preventDefault();
+          const raw = baseTx + dx;
+          const maxDrag = Math.max(180, wrap.clientWidth * 0.72);
+          const damped = Math.abs(raw) <= OPEN_OFFSET ? raw : Math.sign(raw) * (OPEN_OFFSET + (Math.abs(raw) - OPEN_OFFSET) * 0.65);
+          applyTx(Math.max(-maxDrag, Math.min(maxDrag, damped)), false);
+        });
+        const finishDrag = event => {
+          if (event.pointerId !== activePointerId) return;
+          const wasHoriz = mode === 'horiz';
+          mode = 'idle';
+          activePointerId = null;
+          if (!wasHoriz) {
+            if (baseTx !== 0 && !event.target.closest('button')) {
+              applyTx(0, true);
+              if (openSwipeState === controller) openSwipeState = null;
+            }
+            return;
+          }
+          const fullThresh = Math.max(138, wrap.clientWidth * 0.45);
+          if (Math.abs(currentTx) >= fullThresh) {
+            applyTx(Math.sign(currentTx) * wrap.clientWidth, true);
+            openSwipeState = null;
+            deleteSetAt(exercise, setIndex, wrap);
+            return;
+          }
+          if (currentTx >= 40) {
+            applyTx(OPEN_OFFSET, true);
+            openSwipeState = controller;
+          } else if (currentTx <= -40) {
+            applyTx(-OPEN_OFFSET, true);
+            openSwipeState = controller;
+          } else {
+            applyTx(0, true);
+            if (openSwipeState === controller) openSwipeState = null;
+          }
+        };
+        row.addEventListener('pointerup', finishDrag);
+        row.addEventListener('pointercancel', finishDrag);
       }
       function exerciseVolume(exercise) { if (isTimedEx(exercise)) return 0; return (exercise.sets || []).reduce((sum, set) => sum + setVolume(set), 0); }
       function updateVolumeOnly() { const volume = totalVolume(); $('volumeDisplay').value = volume ? volume.toLocaleString() + ' kg' : '—'; document.querySelectorAll('.volume').forEach((node, index) => { const ex = state.current.exercises[index]; if (ex) node.textContent = exerciseMetricLabel(ex); }); }
@@ -1129,7 +1299,163 @@
           });
         });
       }
-      function renderAi() { $('aiOutput').hidden = !state.aiSummary; $('aiContent').textContent = state.aiSummary || ''; }
+      function buildLocalReviewData() {
+        const source = summarySource();
+        const today = new Date(localDateStr() + 'T12:00:00');
+        const recentSessions = state.sessions.filter(s => {
+          const d = new Date(String(s.date || '') + 'T12:00:00');
+          return !Number.isNaN(d.getTime()) && ((today - d) / 86400000) <= 32;
+        });
+        const areaOrder = [
+          ['chest', '胸', 'Chest'],
+          ['back', '背', 'Back'],
+          ['legs', '腿', 'Legs'],
+          ['glutes', '臀', 'Glutes'],
+          ['shoulders', '肩', 'Shoulders'],
+          ['core', '核心', 'Core']
+        ];
+        const areaCounts = Object.fromEntries(areaOrder.map(([k]) => [k, 0]));
+        recentSessions.forEach(s => {
+          const seen = new Set();
+          (s.exercises || []).forEach(ex => {
+            if (!String(ex?.name || '').trim()) return;
+            fallbackExerciseGroups(ex).forEach(g => {
+              if (areaCounts[g] !== undefined) seen.add(g);
+            });
+          });
+          seen.forEach(g => { areaCounts[g] += 1; });
+        });
+        const sourceGroups = source ? fallbackExerciseGroupsList(source.exercises || []) : [];
+        const minCount = Math.min(...areaOrder.map(([k]) => areaCounts[k]));
+        const leastAreas = areaOrder.filter(([k]) => areaCounts[k] === minCount && !sourceGroups.includes(k));
+        const fallbackLeast = areaOrder.filter(([k]) => areaCounts[k] === minCount);
+        const pickArea = (leastAreas[0] || fallbackLeast[0] || ['chest'])[0];
+        const planForArea = { chest: 'push', shoulders: 'push', back: 'pull', legs: 'lower', glutes: 'lower', core: 'full' }[pickArea] || 'lower';
+        const nextPlan = REC_PLANS.find(p => p.key === planForArea) || REC_PLANS[0];
+
+        if (!source || !(source.exercises || []).some(ex => String(ex?.name || '').trim())) {
+          return { hasSource: false, recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast };
+        }
+        const isDraft = state.current.exercises.length > 0;
+        const pastList = state.sessions.filter((s, idx) => !( !isDraft && idx === 0 ));
+        const namedEx = (source.exercises || []).filter(ex => String(ex?.name || '').trim());
+        const comparisons = namedEx.map(ex => {
+          const key = cleanName(ex.name);
+          const timed = isTimedEx(ex);
+          const prevEntry = pastList.find(s => (s.exercises || []).some(item => (ex.catalogId && item.catalogId === ex.catalogId) || cleanName(item.name) === key));
+          const prevEx = prevEntry ? (prevEntry.exercises || []).find(item => (ex.catalogId && item.catalogId === ex.catalogId) || cleanName(item.name) === key) : null;
+          if (timed) {
+            const curSec = Math.max(0, ...(ex.sets || []).map(s => Number(s.seconds) || 0));
+            const prevSec = prevEx ? Math.max(0, ...(prevEx.sets || []).map(s => Number(s.seconds) || 0)) : 0;
+            const diff = curSec - prevSec;
+            return {
+              name: ex.name, timed: true, isNew: !prevEx,
+              curText: curSec ? curSec + 's' : L('未填秒数', 'no time'),
+              prevText: prevSec ? prevSec + 's' : '',
+              diffText: !prevEx ? L('首次记录', 'First log') : (!curSec || !prevSec ? L('对照已记录', 'Logged') : diff > 0 ? '↑ +' + diff + 's' : diff < 0 ? '↓ ' + diff + 's' : L('与上次持平', 'Matched')),
+              tone: !prevEx ? 'new' : diff > 0 ? 'up' : 'flat'
+            };
+          }
+          const curMaxW = Math.max(0, ...(ex.sets || []).map(s => Number(s.weight) || 0));
+          const curVol = exerciseVolume(ex);
+          const prevMaxW = prevEx ? Math.max(0, ...(prevEx.sets || []).map(s => Number(s.weight) || 0)) : 0;
+          const prevVol = prevEx ? exerciseVolume(prevEx) : 0;
+          let diffText = L('首次记录', 'First log'), tone = 'new';
+          if (prevEx) {
+            if (curMaxW > 0 && prevMaxW > 0 && curMaxW !== prevMaxW) {
+              const d = Number((curMaxW - prevMaxW).toFixed(1));
+              diffText = d > 0 ? '↑ +' + d + 'kg' : '↓ ' + d + 'kg';
+              tone = d > 0 ? 'up' : 'flat';
+            } else if (curVol > 0 && prevVol > 0 && curVol !== prevVol) {
+              const d = Math.round(curVol - prevVol);
+              diffText = L('容量 ', 'Vol ') + (d > 0 ? '+' + d : d) + 'kg';
+              tone = d > 0 ? 'up' : 'flat';
+            } else {
+              diffText = L('稳步保持', 'Steady');
+              tone = 'flat';
+            }
+          }
+          return {
+            name: ex.name, timed: false, isNew: !prevEx,
+            curText: curMaxW ? curMaxW + 'kg' : (curVol ? curVol + 'kg' : L('未填重量', 'Bodyweight/open')),
+            prevText: prevMaxW ? prevMaxW + 'kg' : '',
+            diffText, tone
+          };
+        });
+        const timedSec = namedEx.reduce((sum, ex) => sum + exerciseSeconds(ex), 0);
+        const vol = Number(source.volume) || 0;
+        const muscles = dayMuscleLabels([source]).fullText;
+        const doneSets = (source.exercises || []).reduce((sum, ex) => sum + (ex.sets || []).filter(s => s.done).length, 0);
+        return {
+          hasSource: true, isDraft, date: source.date, muscles, vol, timedSec, doneSets,
+          exCount: namedEx.length, comparisons: comparisons.slice(0, 6),
+          recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast
+        };
+      }
+      function fallbackExerciseGroupsList(exercises) {
+        const out = [];
+        (exercises || []).forEach(ex => fallbackExerciseGroups(ex).forEach(g => { if (!out.includes(g)) out.push(g); }));
+        return out;
+      }
+      function buildReviewCopyText(data) {
+        if (!data || !data.hasSource) {
+          const line = data.areaOrder.map(([k, zh, en]) => L(zh, en) + ' ' + data.areaCounts[k] + L('次', 'x')).join(' · ');
+          return L('【近30天训练复盘】', '[30-Day Training Review]') + '\n' + line + '\n' + L('下次建议：', 'Next focus: ') + L(data.nextPlan.zh, data.nextPlan.en);
+        }
+        let text = L('【本次训练复盘 · ', '[Workout Review · ') + formatDate(data.date) + '】\n';
+        if (data.muscles) text += L('部位：', 'Muscles: ') + data.muscles + '\n';
+        text += L('完成：', 'Done: ') + data.exCount + L(' 个动作 · ', ' exercises · ') + data.doneSets + L(' 组', ' sets') +
+          (data.vol ? ' · ' + data.vol.toLocaleString() + ' kg' : '') +
+          (data.timedSec ? ' · ' + data.timedSec + ' s' : '') + '\n';
+        if (data.comparisons.length) {
+          text += '\n' + L('动作对比：', 'Comparisons:') + '\n';
+          data.comparisons.forEach(c => {
+            text += '· ' + c.name + '：' + (c.prevText ? c.prevText + ' → ' : '') + c.curText + '（' + c.diffText + '）\n';
+          });
+        }
+        const bal = data.areaOrder.map(([k, zh, en]) => L(zh, en) + ' ' + data.areaCounts[k]).join(' / ');
+        text += '\n' + L('近30天部位：', 'Last 30 days: ') + bal + '\n';
+        text += L('下次可优先：', 'Suggested next: ') + L(data.nextPlan.zh, data.nextPlan.en);
+        return text;
+      }
+      let lastReviewData = null;
+      function renderReview() {
+        const panel = $('reviewPanel');
+        if (!panel) return;
+        const data = buildLocalReviewData();
+        lastReviewData = data;
+        const pillsHtml = '<div class="review-balance">' + data.areaOrder.map(([k, zh, en]) => {
+          const c = data.areaCounts[k];
+          return '<span class="review-pill' + (c === 0 ? ' zero' : ' hit') + '">' + escapeHtml(L(zh, en)) + ' <b>' + c + '</b></span>';
+        }).join('') + '</div>';
+        const nextBar = '<div class="review-next"><span>' + L('近 30 天（共 ' + data.recentCount + ' 次）：', 'Last 30 days (' + data.recentCount + ' sessions):') + '</span><strong>' + L('下次优先：', 'Next pick: ') + escapeHtml(L(data.nextPlan.zh, data.nextPlan.en)) + '</strong><button type="button" class="review-rec-btn" id="reviewRecBtn">' + L('按此生成动作', 'Generate picks') + '</button></div>';
+        if (!data.hasSource) {
+          panel.innerHTML = '<div class="review-empty">' + L('记录一组动作后会自动生成本次进步对比；先看看你近 30 天的肌群分布：', 'Log sets above for instant comparisons. Here is your 30-day muscle balance:') + '</div>' + pillsHtml + nextBar;
+        } else {
+          const kpis = '<div class="review-kpis">' +
+            '<span class="review-tag">' + escapeHtml(data.isDraft ? L('今日进行中', 'In progress') : formatDate(data.date)) + '</span>' +
+            (data.muscles ? '<span class="review-tag green">' + escapeHtml(data.muscles) + '</span>' : '') +
+            '<span class="review-tag">' + data.doneSets + L(' 组完成', ' sets') + '</span>' +
+            (data.vol ? '<span class="review-tag green">' + data.vol.toLocaleString() + ' kg</span>' : '') +
+            (data.timedSec ? '<span class="review-tag green">' + data.timedSec + ' s</span>' : '') +
+          '</div>';
+          const compHtml = data.comparisons.length
+            ? '<div class="review-comp-list">' + data.comparisons.map(c =>
+                '<div class="review-comp-item">' +
+                  '<span class="review-comp-name">' + escapeHtml(c.name) + '</span>' +
+                  '<span class="review-comp-val">' + escapeHtml(c.prevText ? c.prevText + ' → ' + c.curText : c.curText) + '</span>' +
+                  '<span class="review-comp-badge ' + c.tone + '">' + escapeHtml(c.diffText) + '</span>' +
+                '</div>'
+              ).join('') + '</div>'
+            : '';
+          panel.innerHTML = kpis + compHtml + pillsHtml + nextBar;
+        }
+        panel.querySelector('#reviewRecBtn')?.addEventListener('click', () => {
+          generateRecommendedWorkout(false, data.nextPlan.key);
+          $('exerciseList')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+      function renderAi() { renderReview(); $('aiOutput').hidden = !state.aiSummary; $('aiContent').textContent = state.aiSummary || ''; }
       function addExercise() { if (window.openExerciseLibrary) { window.openExerciseLibrary(); return; } addCustomExercise(); }
       function addCustomExercise(name) {
         // 从动作库搜索框带过来的名字直接填上，不用再输一遍
@@ -1285,7 +1611,7 @@
       }
       function summarySource() { if (state.current.exercises.length) return { ...state.current, volume:totalVolume(), completedSets:completedSets() }; return state.sessions[0] || null; }
       async function generateSummary() { syncMeta(); syncAiConfig(); const source = summarySource(); if (!source || !source.exercises?.length) { showToast(L('先添加真实训练内容', 'Add real workout data first')); return; } const config = activeAiConfig(); const key = $('aiKey').value.trim(); if (!config.endpoint) { showToast(L('请先填写接口地址', 'Enter the endpoint first')); return; } if (aiConfig.mode === 'remote' && !key) { showToast(L('请先配置 API Key', 'Set your API key first')); document.querySelector('.ai-settings').open = true; $('aiKey').focus(); return; } const button = $('generateSummary'); button.disabled = true; button.innerHTML = L('生成中…', 'Generating…'); $('aiOutput').hidden = false; $('aiContent').textContent = L('正在根据你的真实记录整理…', 'Summarizing your actual log…'); const prompt = I18N.mode === 'en' ? 'Based on the following real strength-training log, write a concise, objective summary in English. Do not invent exercises, weights, reps or feelings that were not provided; write "not recorded" for missing data. Use four sections: 1. Overview; 2. Completion; 3. Worth keeping; 4. Focus for next time. No medical diagnosis, and do not prescribe a full training plan.\n\nWorkout log: ' + JSON.stringify(source) : '请根据以下真实力量训练记录，生成一份简洁、客观、中文的训练总结。不要编造未提供的动作、重量、次数或身体感受；缺少的数据就明确写“未记录”。用四段输出：1. 本次训练概览；2. 完成情况；3. 值得保持；4. 下一次可关注。不要做医疗诊断，不要擅自安排完整训练计划。' + '\n\n训练记录：' + JSON.stringify(source); try { const response = await fetch(config.endpoint, { method:'POST', headers:{'Content-Type':'application/json', ...(aiConfig.mode === 'remote' && key ? {Authorization:'Bearer ' + key} : {})}, body:JSON.stringify({model:config.model || (aiConfig.mode === 'local' ? 'deepseek-r1:7b' : 'deepseek-v4-flash'), messages:[{role:'system',content:I18N.mode === 'en' ? 'You are a careful workout-log assistant. Summarize only the data the user provides.' : '你是一个谨慎的训练日志分析助手，只总结用户提供的数据。'},{role:'user',content:prompt}], temperature:0.3}) }); const data = await response.json(); if (!response.ok) throw new Error(data.error?.message || L('模型服务返回错误', 'Model service returned an error')); const rawContent = data.choices?.[0]?.message?.content || data.choices?.[0]?.text; // deepseek-r1 等推理模型会把思考过程包在 <think> 里一起返回，只保留结论
- const content = String(rawContent || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim(); if (!content) throw new Error(L('没有收到有效的总结内容', 'No summary content received')); state.aiSummary = content; saveState(); renderAi(); showToast(L('训练总结已生成', 'Summary ready')); } catch (error) { $('aiContent').textContent = L('生成失败：', 'Failed: ') + error.message + '\n\n' + L('本地模式请确认 Ollama 正在运行，并允许当前网页访问本地服务。云端模式请检查 API Key、接口地址和账户余额。', 'Local mode: make sure Ollama is running and allows this page (OLLAMA_ORIGINS). Cloud mode: check the API key, endpoint and account balance.'); showToast(L('AI 总结生成失败', 'AI summary failed')); } finally { button.disabled = false; button.innerHTML = L('生成总结', 'Generate'); } }
+ const content = String(rawContent || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim(); if (!content) throw new Error(L('没有收到有效的总结内容', 'No summary content received')); state.aiSummary = content; saveState(); renderAi(); showToast(L('训练总结已生成', 'Summary ready')); } catch (error) { $('aiContent').textContent = L('生成失败：', 'Failed: ') + error.message + '\n\n' + L('本地模式请确认 Ollama 正在运行，并允许当前网页访问本地服务。云端模式请检查 API Key、接口地址和账户余额。', 'Local mode: make sure Ollama is running and allows this page (OLLAMA_ORIGINS). Cloud mode: check the API key, endpoint and account balance.'); showToast(L('AI 总结生成失败', 'AI summary failed')); } finally { button.disabled = false; button.innerHTML = L('调用 AI 生成润色', 'Generate with AI'); } }
       async function testLocal() { const button = $('testLocal'); syncAiConfig(); const modelsEndpoint = activeAiConfig().endpoint.replace(/\/chat\/completions\/?$/, '/models'); button.disabled = true; button.innerHTML = L('检测中…', 'Testing…'); try { const response = await fetch(modelsEndpoint); if (!response.ok) throw new Error('HTTP ' + response.status); const data = await response.json(); const names = (data.data || []).map(model => model.id).filter(Boolean); showToast(L('本地服务已连接', 'Local service connected') + (names.length ? '：' + names[0] : '')); } catch (error) { showToast(L('未连接：请启动 Ollama，并检查跨域设置', 'Not connected: start Ollama and check OLLAMA_ORIGINS')); } finally { button.disabled = false; button.innerHTML = L('检测本地服务', 'Test local service'); } }
 
       // Sharing and Coach Viewer Implementation
@@ -2020,16 +2346,21 @@
         try { localStorage.setItem(SESSION_TYPE_KEY, state.current.type); } catch (e) {}
         saveState(); renderTypeSwitch();
       }));
-      $('recommendToday')?.addEventListener('click', () => generateRecommendedWorkout(false)); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
+      $('recommendToday')?.addEventListener('click', () => generateRecommendedWorkout(false)); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
       if (typeof document.modelContext?.registerTool === 'function') { document.modelContext.registerTool({ name:'read_workout_log', title:'读取训练日志', description:'读取当前训练草稿和已保存的真实训练记录。', inputSchema:{type:'object',properties:{},additionalProperties:false}, annotations:{readOnlyHint:true,untrustedContentHint:true}, execute(){ return { completedCount:state.sessions.length, current:state.current, sessions:state.sessions.slice(0,10) }; } }); document.modelContext.registerTool({ name:'save_workout_session', title:'保存训练记录', description:'保存一条由用户提供的真实训练记录。不会创建预设动作或虚构数据。', inputSchema:{type:'object',properties:{date:{type:'string'},duration:{type:'string'},calories:{type:'string'},notes:{type:'string'},exercises:{type:'array'}},required:['exercises'],additionalProperties:false}, annotations:{readOnlyHint:false,untrustedContentHint:false}, execute(input){ if(!Array.isArray(input.exercises)||!input.exercises.length) throw new Error('至少需要一个真实动作'); const session={date:String(input.date||''),duration:String(input.duration||''),calories:String(input.calories||''),notes:String(input.notes||''),volume:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).reduce((a,set)=>a+(Number(set.weight)||0)*(Number(set.reps)||0),0),0),completedSets:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).filter(set=>set.done).length,0),exercises:input.exercises}; state.sessions.unshift(session); sortSessions(state.sessions); saveState(); render(); return {status:'saved',completedCount:state.sessions.length}; } }); }
       applyBuiltinSeed();
       seedVaultPresets();
       renderAiConfig(); render(); checkAndRenderViewer();
+      window.addEventListener('workout-lang-change', () => {
+        renderAiConfig();
+        render();
+        if ($('coachViewer') && !$('coachViewer').hidden) checkAndRenderViewer();
+      });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261201_v27"></script>
-    <script src="workout-videos.js?v=20261201_v27"></script>
-    <script src="workout-history.js?v=20261201_v27"></script>
+    <script src="workout-extras.js?v=20261202_v29"></script>
+    <script src="workout-videos.js?v=20261202_v29"></script>
+    <script src="workout-history.js?v=20261202_v29"></script>
     <script>
       if ('serviceWorker' in navigator) {
         // 首次访问时 controller 是空的（这一次装完不用刷新）；之后换成新版才自动刷新一次，
