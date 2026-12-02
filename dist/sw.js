@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-cache-v37-machine-brands';
+const CACHE_NAME = 'workout-cache-v38-5brands-80machines';
 // 动作库与固定器械图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';
 const MEDIA_LIMIT = 300;
@@ -86,7 +86,7 @@ self.addEventListener('fetch', event => {
   }
 
   // 动作库 CDN 图片与本地固定器械图片：体积稳定，优先读 MEDIA_CACHE 并后台更新
-  if (url.hostname.includes('jsdelivr.net') || (url.origin === self.location.origin && /\/machines\/.+\.png$/i.test(url.pathname))) {
+  if (url.hostname.includes('jsdelivr.net') || (url.origin === self.location.origin && /\/machines\/.+\.(?:png|jpe?g|webp)$/i.test(url.pathname))) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(cache => {
         return cache.match(event.request, { ignoreSearch: true }).then(cachedResponse => {

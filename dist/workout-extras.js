@@ -155,7 +155,7 @@
         '<button class="extra-close" id="closeMachineDialog" aria-label="关闭器械图鉴" data-en-aria="Close machines atlas">×</button>' +
       '</header>' +
       '<div class="library-controls">' +
-        '<p class="machine-intro" data-en="Official Precor &amp; Nautilus commercial machine photos · Filter by your gym’s brand · Tap photo to zoom">收录健身房常见固定器械官方实拍图 · 可按健身房厂家筛选并记住偏好 · 选中动作一键加入今日训练</p>' +
+        '<p class="machine-intro" data-en="Official photos from Life Fitness, Precor, Hammer Strength, Nautilus &amp; HOIST · Pick your gym’s brand (auto-saved) · Tap photo to zoom">收录 Life Fitness 力健、Precor 必确、Hammer Strength 豪迈、Nautilus 诺德士、HOIST 豪斯特五大品牌官方实拍图 · 选中常去健身房厂家自动记住 · 点击动作一键加入今日训练</p>' +
         '<input id="machineSearch" type="search" placeholder="搜索器械或动作（中英文均可，如 蝴蝶机、Leg Press）" data-en-ph="Search machine or exercise (ZH or EN, e.g. Leg Press, 蝴蝶机)" aria-label="搜索固定器械" data-en-aria="Search machines">' +
         '<div class="machine-filter-group"><span class="machine-filter-label" data-en="Brand">厂家</span><div class="vault-pills machine-brand-pills" id="machineBrandPills"></div></div>' +
         '<div class="machine-filter-group"><span class="machine-filter-label" data-en="Muscle">部位</span><div class="vault-pills" id="machinePills">' +
@@ -439,7 +439,7 @@
       ? L(brandNote + ' · 共 ' + filtered.length + ' 台器械（已记住常用厂家）', brandNote + ' · ' + filtered.length + ' machines (saved)')
       : L('全部厂家 · 共 ' + filtered.length + ' 台常见固定器械（选厂家后自动记住）', 'All brands · ' + filtered.length + ' commercial machines');
     if (!filtered.length) {
-      listEl.innerHTML = '<div class="machine-empty-box"><p class="library-status">' + L('当前厂家/部位下没有匹配的器械（目前图鉴以 Precor 必确 13 台和 Nautilus 诺德士 5 台为主）。', 'No matching machines under this brand & filter yet.') + '</p><div class="machine-empty-actions">' +
+      listEl.innerHTML = '<div class="machine-empty-box"><p class="library-status">' + L('当前筛选条件下没有匹配的器械，换个中英文关键词或点下方重选。', 'No matching machines under this filter.') + '</p><div class="machine-empty-actions">' +
         (currentMachineGroup ? '<button type="button" class="extra-secondary" id="resetMachineGroup">' + L('查看该厂家全部部位', 'Show all muscles') + '</button>' : '') +
         (currentMachineBrand ? '<button type="button" class="extra-secondary" id="resetMachineBrand">' + L('切回全部厂家', 'Show all brands') + '</button>' : '') +
       '</div></div>';

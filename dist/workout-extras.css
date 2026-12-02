@@ -326,7 +326,7 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .machine-list { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; padding:0 16px 20px; }
 .machine-card { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; min-width:0; padding:14px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
 .machine-card-top { display:grid; grid-template-columns:108px minmax(0,1fr); gap:12px; align-items:center; min-width:0; }
-.machine-photo-btn { position:relative; width:108px; height:108px; padding:6px; border:1px solid #3b4248; border-radius:14px; background:linear-gradient(180deg,#eef2f5,#dde3e7); overflow:hidden; cursor:pointer; }
+.machine-photo-btn { position:relative; width:108px; height:108px; padding:6px; border:1px solid #3b4248; border-radius:14px; background:#ffffff; overflow:hidden; cursor:pointer; }
 .machine-photo-btn img { width:100%; height:100%; object-fit:contain; display:block; }
 .machine-zoom-tag { position:absolute; right:5px; bottom:5px; padding:1px 6px; border-radius:6px; background:rgba(18,18,22,.72); color:#eef2f5; font-size:10px; font-weight:750; }
 .machine-info { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; min-width:0; }
