@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-cache-v38-5brands-80machines';
+const CACHE_NAME = 'workout-cache-v39-brand-logo';
 // 动作库与固定器械图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';
 const MEDIA_LIMIT = 300;
@@ -42,7 +42,10 @@ const STATIC_ASSETS = [
   'vendor/html2canvas.min.js',
   'manifest.json',
   'manifest-en.json',
+  'logo.png',
   'icon.svg',
+  'icon-32.png',
+  'apple-touch-icon.png',
   'icon-180.png',
   'icon-192.png',
   'icon-512.png'

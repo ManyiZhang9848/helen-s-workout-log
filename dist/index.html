@@ -6,9 +6,10 @@
     <meta name="theme-color" content="#121214" data-page-node-id="eVDw3vDI2DFeEL7JHpIpHn" />
     <meta name="description" content="记录真实完成的力量训练动作、组数、重量与次数。" data-page-node-id="LRSGM5YdJ0T89OpuPq1OjG" />
     <title>训练日志 · 20 次打卡</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2358bd70'/%3E%3Cpath d='M9 12h4v8H9zm10 0h4v8h-4zM13 14h6v4h-6z' fill='%23121414'/%3E%3C/svg%3E" data-page-node-id="eYh65LzKR9OvEl04xXElfi" />
-    <link rel="manifest" href="manifest.json" data-page-node-id="K2IyEvoEavvpYtdOeD99tS" />
-    <link rel="apple-touch-icon" href="icon-180.png" data-page-node-id="EB4Xo9wJMgA290CIwotNVr" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=20261202_v39" data-page-node-id="eYh65LzKR9OvEl04xXElfi" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg?v=20261202_v39" />
+    <link rel="manifest" href="manifest.json?v=20261202_v39" data-page-node-id="K2IyEvoEavvpYtdOeD99tS" />
+    <link rel="apple-touch-icon" href="icon-180.png?v=20261202_v39" data-page-node-id="EB4Xo9wJMgA290CIwotNVr" />
     <meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="vPb3EIFzCOF70tT1j9B2TL" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" data-page-node-id="YgAa0Up4spskCwolsEtlth" />
     <meta name="apple-mobile-web-app-title" content="健身打卡" data-page-node-id="PH8VGNWD0rgGnnUGcjoGI2" />
@@ -26,11 +27,13 @@
       .icon { width:1.1em; height:1.1em; flex:0 0 auto; vertical-align:-.18em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
       .exercise-name-wrap { min-width:0; }
       .viewer-history-toggle, .viewer-history-head span { white-space:nowrap; }
+      .brand-wrap { display:inline-flex; align-items:center; gap:9px; min-width:0; }
+      .brand-logo { width:34px; height:34px; border-radius:9px; border:1px solid #2e2f36; flex-shrink:0; display:block; }
       .brand, .topbar-actions button > span:not(.vault-badge) { white-space:nowrap; }
       @media (max-width:560px) {
-        /* 英文界面下大标题已经写着 Workout Log，手机上把顶部的品牌字让出来给两个按钮 */
-        html[data-lang="en"] .brand { display:none; }
-        html[data-lang="en"] .topbar { justify-content:flex-end; }
+        /* 手机窄屏顶部右侧要放「动作宝典 + 分享给教练」，保留左侧品牌 Logo 图标，隐去英文全称避免重叠 */
+        .brand { display:none; }
+        .topbar { justify-content:space-between; }
       }
       .exercise-en { display:block; margin-top:-4px; color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .exercise-en:empty { display:none; }
@@ -303,7 +306,7 @@
   <body data-page-node-id="VHDBXqUiBm2Yf8AKGO9dCv">
     <main class="app" id="mainApp" data-page-node-id="NHpAPQh11c2XJkHUcDAAHF">
       <header class="topbar" data-page-node-id="YLMzrAfOXzJf5JvUMWjHsp">
-        <span class="brand" data-page-node-id="m70w0vzMFVGgnHeS2CYdz2">Workout log</span>
+        <div class="brand-wrap" data-page-node-id="m70w0vzMFVGgnHeS2CYdz2"><img class="brand-logo" src="logo.png?v=20261202_v39" width="34" height="34" alt="Workout log logo" /><span class="brand">Workout log</span></div>
         <div class="topbar-actions" data-page-node-id="ib7YMlRZKNUKMArdYyU6Od">
           <button type="button" class="vault-trigger-btn" id="openVaultBtn"><i data-icon="book"></i> <span data-en="Playbook">动作宝典</span> <span class="vault-badge" id="vaultBadge">0</span></button>
           <button type="button" class="share-trigger-btn" id="openShareModal" data-page-node-id="EPLvapGyc0MPIE1b38mXbd"><i data-icon="share"></i> <span data-en="Share with coach">分享给教练</span></button>

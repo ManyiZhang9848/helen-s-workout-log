@@ -47,3 +47,5 @@ html[lang="zh-CN"] .metric-toggle button[aria-pressed="true"],html[lang="zh-CN"]
 .topbar-tools{display:flex;align-items:center;gap:8px}
 .main-edition-link{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid #3c6546;border-radius:999px;background:#16291c;color:#6fe38a;font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap}
 .main-edition-link:hover{border-color:#6fe38a;background:#1c3523}
+.wordmark{display:inline-flex;align-items:center;gap:8px}
+.brand-logo{width:28px;height:28px;border-radius:8px;border:1px solid #2b3a4a;flex-shrink:0;display:block}
