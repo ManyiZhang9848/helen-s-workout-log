@@ -317,6 +317,12 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .lib-head-left { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
 .lib-switch-btn { border:1px solid #3b5369; border-radius:999px; padding:5px 10px; background:#16222d; color:#93c5fd; font-size:12px; font-weight:800; }
 .machine-intro { margin:0 0 10px; color:var(--muted); font-size:12px; line-height:1.5; }
+.machine-filter-group { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:8px; min-width:0; }
+.machine-filter-label { padding-top:8px; color:#9aa0a6; font-size:12px; font-weight:800; white-space:nowrap; }
+.machine-brand-pills { flex-wrap:wrap; overflow-x:visible; padding-bottom:0; }
+.machine-brand-pill.active { border-color:#60a5fa; background:#152538; color:#93c5fd; }
+.machine-empty-box { padding:24px 12px; text-align:center; display:grid; gap:12px; justify-items:center; }
+.machine-empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 .machine-list { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; padding:0 16px 20px; }
 .machine-card { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; min-width:0; padding:14px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
 .machine-card-top { display:grid; grid-template-columns:108px minmax(0,1fr); gap:12px; align-items:center; min-width:0; }

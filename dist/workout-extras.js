@@ -155,11 +155,12 @@
         '<button class="extra-close" id="closeMachineDialog" aria-label="关闭器械图鉴" data-en-aria="Close machines atlas">×</button>' +
       '</header>' +
       '<div class="library-controls">' +
-        '<p class="machine-intro" data-en="Official Precor &amp; Nautilus commercial machine photos · Tap any photo to zoom · Add machine exercises directly to today’s log">收录 Precor 必确 & Nautilus 诺德士等健身房常见固定器械官方实拍图 · 点图片可放大 · 选中动作一键加入今日训练</p>' +
+        '<p class="machine-intro" data-en="Official Precor &amp; Nautilus commercial machine photos · Filter by your gym’s brand · Tap photo to zoom">收录健身房常见固定器械官方实拍图 · 可按健身房厂家筛选并记住偏好 · 选中动作一键加入今日训练</p>' +
         '<input id="machineSearch" type="search" placeholder="搜索器械或动作（中英文均可，如 蝴蝶机、Leg Press）" data-en-ph="Search machine or exercise (ZH or EN, e.g. Leg Press, 蝴蝶机)" aria-label="搜索固定器械" data-en-aria="Search machines">' +
-        '<div class="vault-pills" id="machinePills">' +
+        '<div class="machine-filter-group"><span class="machine-filter-label" data-en="Brand">厂家</span><div class="vault-pills machine-brand-pills" id="machineBrandPills"></div></div>' +
+        '<div class="machine-filter-group"><span class="machine-filter-label" data-en="Muscle">部位</span><div class="vault-pills" id="machinePills">' +
           [['', '全部', 'All'], ['chest', '胸', 'Chest'], ['back', '背', 'Back'], ['legs', '腿', 'Legs'], ['glutes', '臀', 'Glutes'], ['shoulders', '肩', 'Shoulders'], ['arms', '手臂', 'Arms'], ['core', '核心', 'Core']].map(([k, zh, en], i) => '<button type="button" class="vault-pill' + (i === 0 ? ' active' : '') + '" data-machine-group="' + k + '" data-en="' + en + '">' + zh + '</button>').join('') +
-        '</div>' +
+        '</div></div>' +
         '<p class="library-status" id="machineStatus"></p>' +
       '</div>' +
       '<div id="machineList" class="machine-list"></div>' +
@@ -179,16 +180,45 @@
     rebuildLibrarySelects();
     I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster);
     if (library.open) renderLibrary();
-    if (machineDialog.open) renderMachines();
+    if (machineDialog.open) { renderMachineBrands(); renderMachines(); }
     if (typeof window.renderVaultList === 'function' && $('vaultModal')?.open) window.renderVaultList();
   });
   let libraryLimit = 20;
   let currentMachineGroup = '';
+  const MACHINE_BRAND_KEY = 'workout-machine-brand';
+  let currentMachineBrand = (() => { try { return localStorage.getItem(MACHINE_BRAND_KEY) || ''; } catch (e) { return ''; } })();
+  const brandDisplayName = brand => I18N.mode === 'en' ? String(brand || '').replace(/\s+[\u4e00-\u9fff]+/g, '').trim() || brand : brand;
+  function renderMachineBrands() {
+    const wrap = $('machineBrandPills');
+    if (!wrap) return;
+    const all = Array.isArray(window.WORKOUT_MACHINES) ? window.WORKOUT_MACHINES : [];
+    const counts = new Map();
+    all.forEach(m => { if (m.brand) counts.set(m.brand, (counts.get(m.brand) || 0) + 1); });
+    if (currentMachineBrand && !counts.has(currentMachineBrand)) currentMachineBrand = '';
+    const options = [{ value: '', label: L('全部厂家', 'All brands'), count: all.length }].concat(
+      [...counts.entries()].map(([brand, count]) => ({ value: brand, label: brandDisplayName(brand), count }))
+    );
+    wrap.innerHTML = options.map(opt =>
+      '<button type="button" class="vault-pill machine-brand-pill' + (currentMachineBrand === opt.value ? ' active' : '') + '" data-machine-brand="' + escapeHtml(opt.value) + '">' + escapeHtml(opt.label) + ' (' + opt.count + ')</button>'
+    ).join('');
+    wrap.querySelectorAll('[data-machine-brand]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMachineBrand = btn.dataset.machineBrand || '';
+        try {
+          if (currentMachineBrand) localStorage.setItem(MACHINE_BRAND_KEY, currentMachineBrand);
+          else localStorage.removeItem(MACHINE_BRAND_KEY);
+        } catch (e) {}
+        renderMachineBrands();
+        renderMachines();
+      });
+    });
+  }
   function openLibrary() { libraryLimit = 20; $('librarySearch').value=''; $('libraryMuscle').value=''; $('libraryEquipment').value=''; renderLibrary(); library.showModal(); }
   function openMachineAtlas() {
     currentMachineGroup = '';
     if ($('machineSearch')) $('machineSearch').value = '';
     $('machinePills')?.querySelectorAll('.vault-pill').forEach(b => b.classList.toggle('active', b.dataset.machineGroup === ''));
+    renderMachineBrands();
     renderMachines();
     machineDialog.showModal();
   }
@@ -396,6 +426,7 @@
     const all = Array.isArray(window.WORKOUT_MACHINES) ? window.WORKOUT_MACHINES : [];
     const query = ($('machineSearch')?.value || '').trim();
     const filtered = all.map(m => {
+      if (currentMachineBrand && m.brand !== currentMachineBrand) return null;
       if (currentMachineGroup && m.group !== currentMachineGroup) return null;
       if (!query) return { m, score: 1 };
       const primary = [m.zh, m.en, ...(m.aliases || []), m.brand, m.series].join(' ');
@@ -403,9 +434,26 @@
       const score = scoreSearchMatch(query, primary, extra);
       return score > 0 ? { m, score } : null;
     }).filter(Boolean).sort((a, b) => b.score - a.score).map(x => x.m);
-    statusEl.textContent = L('共 ' + filtered.length + ' 台常见固定器械（官方实拍图）', filtered.length + ' commercial machines');
+    const brandNote = currentMachineBrand ? brandDisplayName(currentMachineBrand) : L('全部厂家', 'All brands');
+    statusEl.textContent = currentMachineBrand
+      ? L(brandNote + ' · 共 ' + filtered.length + ' 台器械（已记住常用厂家）', brandNote + ' · ' + filtered.length + ' machines (saved)')
+      : L('全部厂家 · 共 ' + filtered.length + ' 台常见固定器械（选厂家后自动记住）', 'All brands · ' + filtered.length + ' commercial machines');
     if (!filtered.length) {
-      listEl.innerHTML = '<p class="library-status" style="grid-column:1/-1;text-align:center;padding:24px 0;">' + L('没有匹配的器械或动作，换个中英文关键词试试。', 'No matching machines — try another keyword in EN or ZH.') + '</p>';
+      listEl.innerHTML = '<div class="machine-empty-box"><p class="library-status">' + L('当前厂家/部位下没有匹配的器械（目前图鉴以 Precor 必确 13 台和 Nautilus 诺德士 5 台为主）。', 'No matching machines under this brand & filter yet.') + '</p><div class="machine-empty-actions">' +
+        (currentMachineGroup ? '<button type="button" class="extra-secondary" id="resetMachineGroup">' + L('查看该厂家全部部位', 'Show all muscles') + '</button>' : '') +
+        (currentMachineBrand ? '<button type="button" class="extra-secondary" id="resetMachineBrand">' + L('切回全部厂家', 'Show all brands') + '</button>' : '') +
+      '</div></div>';
+      $('resetMachineGroup')?.addEventListener('click', () => {
+        currentMachineGroup = '';
+        $('machinePills')?.querySelectorAll('.vault-pill').forEach(b => b.classList.toggle('active', b.dataset.machineGroup === ''));
+        renderMachines();
+      });
+      $('resetMachineBrand')?.addEventListener('click', () => {
+        currentMachineBrand = '';
+        try { localStorage.removeItem(MACHINE_BRAND_KEY); } catch (e) {}
+        renderMachineBrands();
+        renderMachines();
+      });
       return;
     }
     listEl.innerHTML = filtered.map(m => {
