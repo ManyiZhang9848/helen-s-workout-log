@@ -338,7 +338,7 @@
       </section>
 
       <section aria-labelledby="exercise-heading" data-page-node-id="BnwLPxh3lsK1dr4BLiFvFt">
-        <div class="section-head exercise-section-head" data-page-node-id="VjOOpH89jVbkhYAETsNUTS"><h2 id="exercise-heading" data-en="Exercises" data-page-node-id="ItPEvZOcUxvwO4MeKHLwdx">动作记录</h2><div class="section-head-actions"><button type="button" class="rec-button" id="recommendToday" data-en="✨ Today's picks">✨ 今日推荐</button><button type="button" class="shuffle-button" id="shuffleRecommend" data-en="↻ Shuffle" hidden>↻ 换一批</button><button type="button" class="machine-trigger-btn" id="openMachinesBtn" data-en="🏋️ Machines">🏋️ 固定器械</button><button class="add-button" id="addExercise" data-en="＋ Add exercise" data-page-node-id="M6HBW0pcgKtzkHxsxbe9ki">＋ 添加动作</button></div></div>
+        <div class="section-head exercise-section-head" data-page-node-id="VjOOpH89jVbkhYAETsNUTS"><h2 id="exercise-heading" data-en="Exercises" data-page-node-id="ItPEvZOcUxvwO4MeKHLwdx">动作记录</h2><div class="section-head-actions"><button type="button" class="rec-button" id="recommendToday" data-en="✨ Today's picks">✨ 今日推荐</button><button type="button" class="shuffle-button" id="shuffleRecommend" data-en="↻ Shuffle" hidden>↻ 换一批</button><button type="button" class="prefs-trigger-btn" id="openPrefsBtn" data-en="⚙️ Prefs">⚙️ 个人偏好</button><button type="button" class="machine-trigger-btn" id="openMachinesBtn" data-en="🏋️ Machines">🏋️ 固定器械</button><button class="add-button" id="addExercise" data-en="＋ Add exercise" data-page-node-id="M6HBW0pcgKtzkHxsxbe9ki">＋ 添加动作</button></div></div>
         <div id="exerciseList" data-page-node-id="gGRnPLxF3cruie8sV6rq8D"></div>
       </section>
 
@@ -490,6 +490,10 @@
         <button class="extra-close" id="closeRecommendModal" aria-label="关闭今日推荐选择" data-en-aria="Close">×</button>
       </header>
       <div class="rec-dialog-body">
+        <div class="rec-prefs-bar" id="recPrefsBar">
+          <span class="rec-prefs-summary" id="recPrefsSummary"></span>
+          <button type="button" class="rec-prefs-edit" id="openPrefsFromRec" data-en="Edit prefs">修改偏好</button>
+        </div>
         <p class="rec-context-note" id="recommendContextNote"></p>
         <div class="rec-options-grid" id="recommendOptions"></div>
       </div>
@@ -511,7 +515,41 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261212_v41" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <dialog class="extra-dialog rec-dialog prefs-dialog" id="prefsModal" aria-labelledby="prefsModalTitle">
+      <header class="extra-header">
+        <h2 id="prefsModalTitle" data-en="Training &amp; Equipment Preferences">个人训练与器械偏好</h2>
+        <button class="extra-close" id="closePrefsModal" aria-label="关闭个人偏好" data-en-aria="Close">×</button>
+      </header>
+      <div class="rec-dialog-body prefs-body">
+        <p class="rec-context-note" data-en="Recommendations prioritize the equipment you actually have and avoid missing gear like free barbells or scarce leg machines.">推荐动作会优先匹配你常练健身房的器械，自动避开没有的器械（如自由杠铃）和紧缺的腿部固定器械。</p>
+        <div class="pref-section">
+          <div class="pref-section-label" data-en="Quick presets">常用健身房预设</div>
+          <div class="pref-preset-row">
+            <button type="button" class="pref-preset-btn" data-preset="my_gym" data-en="My gym (No barbell · Smith · Few leg machines)">我的健身房（无杠铃·史密斯·少腿机）</button>
+            <button type="button" class="pref-preset-btn" data-preset="full_gym" data-en="Commercial gym (Barbell + All gear)">全能商业健身房（含杠铃）</button>
+            <button type="button" class="pref-preset-btn" data-preset="dumbbell_home" data-en="Dumbbells &amp; Bodyweight">纯哑铃 + 徒手</button>
+          </div>
+        </div>
+        <div class="pref-section">
+          <div class="pref-section-label" data-en="Available &amp; preferred equipment (multi-select)">可用 / 优先器械（可多选，推荐优先从中挑选）</div>
+          <div class="pref-chips-grid" id="prefEquipChips"></div>
+        </div>
+        <div class="pref-section">
+          <button type="button" class="pref-toggle-card" id="prefLegLimitedBtn" aria-pressed="true">
+            <span class="pref-toggle-text">
+              <strong data-en="Few leg machines available">腿部固定器械很少</strong>
+              <small data-en="Prefer dumbbells, Smith machine &amp; cable over leg press/curl/extension machines on lower-body days">练臀腿时优先推荐哑铃、史密斯与绳索动作，尽量避开腿举/腿屈伸等固定腿机</small>
+            </span>
+            <span class="pref-toggle-pill" id="prefLegLimitedPill"></span>
+          </button>
+        </div>
+        <div class="prefs-actions-footer">
+          <button type="button" class="extra-primary" id="savePrefsBtn" data-en="✓ Save &amp; apply preferences">✓ 保存并应用偏好</button>
+        </div>
+      </div>
+    </dialog>
+
+    <link rel="stylesheet" href="workout-extras.css?v=20261212_v42" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js"></script>
     <script src="vault-presets.js"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -975,6 +1013,49 @@
         const hasUntouched = (state.current.exercises || []).some(isUntouchedRecommended);
         shuffleBtn.hidden = !(hasRec && hasUntouched);
       }
+      const PREFS_KEY = 'workout-user-prefs';
+      const EQUIP_META = [
+        { key: 'smith machine', zh: '史密斯机', en: 'Smith machine' },
+        { key: 'dumbbell', zh: '哑铃', en: 'Dumbbell' },
+        { key: 'cable', zh: '龙门架 / 绳索', en: 'Cable / Pulley' },
+        { key: 'leverage machine', zh: '固定器械', en: 'Machines' },
+        { key: 'body weight', zh: '徒手 / 自重', en: 'Bodyweight' },
+        { key: 'barbell', zh: '自由杠铃', en: 'Free Barbell' }
+      ];
+      const DEFAULT_PREFS = {
+        equipment: ['smith machine', 'dumbbell', 'cable', 'leverage machine', 'body weight'],
+        legMachinesLimited: true
+      };
+      const LEG_MACHINE_IDS = new Set(['0739', '0585', '0599', '0744', '0598', '0597', '0593', '1425']);
+      function normalizePrefs(raw) {
+        const validKeys = new Set(EQUIP_META.map(m => m.key));
+        const eq = Array.isArray(raw?.equipment) ? raw.equipment.filter(k => validKeys.has(k)) : [...DEFAULT_PREFS.equipment];
+        return {
+          equipment: eq.length ? [...new Set(eq)] : ['dumbbell', 'body weight'],
+          legMachinesLimited: raw?.legMachinesLimited !== undefined ? Boolean(raw.legMachinesLimited) : true
+        };
+      }
+      function loadPrefs() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+          return saved && typeof saved === 'object' ? normalizePrefs(saved) : normalizePrefs(DEFAULT_PREFS);
+        } catch {
+          return normalizePrefs(DEFAULT_PREFS);
+        }
+      }
+      function savePrefs(prefs) {
+        const clean = normalizePrefs(prefs);
+        try { localStorage.setItem(PREFS_KEY, JSON.stringify(clean)); } catch {}
+        return clean;
+      }
+      function prefsSummaryText(prefs) {
+        const p = prefs || loadPrefs();
+        const hasBarbell = p.equipment.includes('barbell');
+        const names = EQUIP_META.filter(m => p.equipment.includes(m.key)).map(m => L(m.zh, m.en));
+        const lead = hasBarbell ? '' : L('无杠铃 · ', 'No barbell · ');
+        const tail = p.legMachinesLimited ? L(' · 少腿机', ' · Few leg machines') : '';
+        return L('当前偏好：', 'Prefs: ') + lead + names.slice(0, 4).join('/') + (names.length > 4 ? '…' : '') + tail;
+      }
       const REC_NAME_OVERRIDES = {
         '0180': '绳索低位坐姿划船',
         '0155': '龙门架绳索夹胸',
@@ -983,40 +1064,127 @@
         '0756': '史密斯臀推',
         '0598': '器械坐姿髋内收',
         '0593': '固定器械后蹬/山羊挺身',
-        '0600': '器械坐姿抬腿卷腹'
+        '0600': '器械坐姿抬腿卷腹',
+        '0196': '龙门架绳索髋部后拉（练臀）',
+        '0168': '龙门架绳索髋内收',
+        '0381': '哑铃后撤箭步蹲',
+        '0768': '史密斯单腿保加利亚蹲',
+        '0312': '哑铃锤式弯举',
+        '0588': '器械坐姿窄距划船',
+        '0761': '史密斯俯身划船'
       };
       const REC_PLANS = [
         {
-          key: 'legs_glutes', zh: '臀腿塑形', en: 'Glutes & Legs', descZh: '深蹲 + 后链 + 稳定核心', descEn: 'Squats, hinges & core',
-          batches: [['0043', '0085', '0054', '3665'], ['1760', '0739', '1409', '0597']]
+          key: 'legs_glutes', zh: '臀腿塑形', en: 'Glutes & Legs', descZh: '深蹲 + 后链 + 单腿与核心', descEn: 'Squats, hinges & unilateral legs',
+          slots: [
+            ['0043', '1760', '0770', '0413', '0744'],
+            ['0085', '0432', '0756', '0196'],
+            ['0054', '0410', '0768', '0381', '0739'],
+            ['0431', '3665', '0597', '0585', '0599']
+          ]
         },
         {
           key: 'back', zh: '背部 + 手臂', en: 'Back & Biceps', descZh: '背阔下拉 + 水平划船 + 二头', descEn: 'Pulldowns, rows & curls',
-          batches: [['0150', '0292', '0861', '0294'], ['0673', '1350', '0602', '0180']]
+          slots: [
+            ['0150', '0673', '0579'],
+            ['0292', '1360', '1350'],
+            ['0861', '0180', '0588', '0761'],
+            ['0294', '0312', '0602', '0575']
+          ]
         },
         {
-          key: 'chest', zh: '胸部 + 三头', en: 'Chest & Triceps', descZh: '卧推 + 夹胸 + 三头下压', descEn: 'Presses, flyes & triceps',
-          batches: [['0025', '0314', '0596', '0201'], ['0289', '0576', '0155', '0607']]
+          key: 'chest', zh: '胸部 + 三头', en: 'Chest & Triceps', descZh: '推胸 + 上斜/夹胸 + 三头下压', descEn: 'Presses, flyes & triceps',
+          slots: [
+            ['0025', '0289', '0748', '0576'],
+            ['0314', '0757', '1299'],
+            ['0596', '0155', '0308', '0662'],
+            ['0201', '0607', '0194', '1451']
+          ]
         },
         {
           key: 'shoulders', zh: '肩部 + 核心', en: 'Shoulders & Core', descZh: '推举 + 侧平举 + 后束 + 核心', descEn: 'Presses, lateral, rear delt & core',
-          batches: [['0405', '0178', '0154', '3665'], ['0765', '0584', '0602', '0735']]
+          slots: [
+            ['0405', '0765', '0603'],
+            ['0334', '0178', '0584'],
+            ['0154', '0602', '0310'],
+            ['3665', '0735', '0595', '0212']
+          ]
         },
         {
-          key: 'glutes', zh: '专攻翘臀 + 髋部', en: 'Glutes Focus', descZh: '臀推 + 外展 + 后链强化', descEn: 'Hip thrusts, abductors & hinges',
-          batches: [['1409', '0597', '0085', '0598'], ['0756', '0054', '0593', '3665']]
+          key: 'glutes', zh: '专攻翘臀 + 髋部', en: 'Glutes Focus', descZh: '臀推 + 后链 + 稳定髋部', descEn: 'Hip thrusts, hinges & stability',
+          slots: [
+            ['1409', '0756', '0196'],
+            ['0085', '0432', '0410'],
+            ['0381', '0768', '0431', '0597'],
+            ['0168', '3665', '0593', '0598']
+          ]
         },
         {
           key: 'core', zh: '核心腹肌（含计时）', en: 'Core & Conditioning', descZh: '支撑计时 + 卷腹雕塑', descEn: 'Timed holds & weighted crunches',
-          batches: [['3665', '0735', '0001', '0595'], ['0495', '0600', '0212', '3665']]
+          slots: [
+            ['3665', '0495'],
+            ['0735', '0212'],
+            ['0001', '0595'],
+            ['0600', '3665']
+          ]
         },
         {
           key: 'full', zh: '全身综合激活', en: 'Full Body Mix', descZh: '下肢 + 推 + 拉 + 核心均衡一遍', descEn: 'Squat, push, pull & core',
-          batches: [['1760', '0289', '0150', '0735'], ['0043', '0576', '1350', '3665']]
+          slots: [
+            ['0043', '1760', '0770', '0413'],
+            ['0025', '0289', '0576', '0748'],
+            ['0150', '0292', '1350', '0861'],
+            ['0432', '0735', '3665', '0196']
+          ]
         }
       ];
       let lastRecPlanKey = '';
       let recBatchIndex = 0;
+      let draftPrefs = null;
+      function scoreCatalogIdForPrefs(id, prefs, catalog) {
+        const item = (catalog || []).find(c => c.id === id);
+        if (!item) return -99999;
+        const eq = String(item.equipment || '').toLowerCase();
+        const allowed = prefs.equipment || [];
+        const hasBarbell = allowed.includes('barbell');
+        let score = 0;
+        if (eq === 'barbell' && !hasBarbell) return -50000;
+        if (allowed.includes(eq)) {
+          score += 500;
+          if (eq === 'barbell' && hasBarbell) score += 120;
+        } else {
+          score -= 2000;
+        }
+        if (prefs.legMachinesLimited && LEG_MACHINE_IDS.has(id)) {
+          score -= 1500;
+        } else if (!prefs.legMachinesLimited && LEG_MACHINE_IDS.has(id)) {
+          score += 40;
+        }
+        return score;
+      }
+      function selectPlanIds(plan, batchOffset, prefs) {
+        const p = prefs || loadPrefs();
+        const catalog = window.WORKOUT_CATALOG || [];
+        const slots = plan?.slots || [];
+        const used = new Set();
+        return slots.map(slotIds => {
+          const ranked = [...slotIds].sort((a, b) => scoreCatalogIdForPrefs(b, p, catalog) - scoreCatalogIdForPrefs(a, p, catalog));
+          const positive = ranked.filter(id => scoreCatalogIdForPrefs(id, p, catalog) > 0);
+          const pool = positive.length ? positive : ranked.filter(id => scoreCatalogIdForPrefs(id, p, catalog) > -10000);
+          const safePool = pool.length ? pool : ranked;
+          const start = safePool.length ? ((Number(batchOffset) || 0) % safePool.length) : 0;
+          for (let step = 0; step < safePool.length; step++) {
+            const pick = safePool[(start + step) % safePool.length];
+            if (pick && !used.has(pick)) {
+              used.add(pick);
+              return pick;
+            }
+          }
+          const fallback = ranked.find(id => !used.has(id)) || ranked[0];
+          if (fallback) used.add(fallback);
+          return fallback;
+        }).filter(Boolean);
+      }
       function pickInitialPlanKey() {
         const last = state.sessions[0];
         if (!last || !Array.isArray(last.exercises)) return 'legs_glutes';
@@ -1037,19 +1205,22 @@
         const grid = $('recommendOptions');
         const note = $('recommendContextNote');
         if (!dialog || !grid) { generateRecommendedWorkout(false); return; }
+        const prefs = loadPrefs();
+        const prefSumEl = $('recPrefsSummary');
+        if (prefSumEl) prefSumEl.textContent = prefsSummaryText(prefs);
         const suggestedKey = pickInitialPlanKey();
         const last = state.sessions[0];
         const lastMuscles = last ? dayMuscleLabels([last]).fullText : '';
         if (note) {
           note.textContent = last
-            ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已为你标出优先建议；也可以按今天状态自选部位：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
-            : L('选一个今天想练的方向，马上为你配好 4 个动作（之后还能点「换一批」微调）：', 'Choose what you want to train today and we’ll queue 4 exercises:');
+            ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已按个人偏好为你标出优先建议；也可自选部位：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
+            : L('选一个今天想练的方向，马上按你的器械偏好配好 4 个动作（之后还能点「换一批」微调）：', 'Choose what you want to train today and we’ll queue 4 exercises matched to your gear:');
         }
         const catalog = window.WORKOUT_CATALOG || [];
         const namesById = catalogNamesMap();
         grid.innerHTML = REC_PLANS.map(plan => {
           const isSug = plan.key === suggestedKey;
-          const preview = (plan.batches[0] || []).map(id => resolvePlanExerciseName(catalog.find(c => c.id === id), namesById)).filter(Boolean);
+          const preview = selectPlanIds(plan, 0, prefs).map(id => resolvePlanExerciseName(catalog.find(c => c.id === id), namesById)).filter(Boolean);
           return '<button type="button" class="rec-option-card' + (isSug ? ' suggested' : '') + '" data-rec-plan="' + plan.key + '">' +
             '<div class="rec-option-head"><strong>' + escapeHtml(L(plan.zh, plan.en)) + '</strong>' + (isSug ? '<span class="rec-option-badge">' + L('推荐', 'Suggested') + '</span>' : '') + '</div>' +
             '<div class="rec-option-desc">' + escapeHtml(L(plan.descZh, plan.descEn)) + '</div>' +
@@ -1064,6 +1235,71 @@
         });
         if (!dialog.open) dialog.showModal();
       }
+      function renderPrefsModalState() {
+        const p = draftPrefs || loadPrefs();
+        const chipsWrap = $('prefEquipChips');
+        if (chipsWrap) {
+          chipsWrap.innerHTML = '';
+          EQUIP_META.forEach(meta => {
+            const active = p.equipment.includes(meta.key);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pref-chip' + (active ? ' is-active' : '');
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.textContent = (active ? '✓ ' : '') + L(meta.zh, meta.en);
+            btn.addEventListener('click', () => {
+              const set = new Set(draftPrefs.equipment);
+              if (set.has(meta.key)) {
+                if (set.size <= 1) {
+                  showToast(L('至少保留一种可用器械', 'Keep at least one equipment type'));
+                  return;
+                }
+                set.delete(meta.key);
+              } else {
+                set.add(meta.key);
+              }
+              draftPrefs.equipment = [...set];
+              renderPrefsModalState();
+            });
+            chipsWrap.appendChild(btn);
+          });
+        }
+        const legBtn = $('prefLegLimitedBtn');
+        const legPill = $('prefLegLimitedPill');
+        if (legBtn && legPill) {
+          legBtn.classList.toggle('is-active', Boolean(p.legMachinesLimited));
+          legBtn.setAttribute('aria-pressed', p.legMachinesLimited ? 'true' : 'false');
+          legPill.textContent = p.legMachinesLimited ? L('已开启（少腿机）', 'ON (Fewer machines)') : L('已关闭', 'OFF');
+        }
+        document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => {
+          const k = btn.dataset.preset;
+          const hasB = p.equipment.includes('barbell');
+          const hasS = p.equipment.includes('smith machine');
+          const isMatch = (k === 'my_gym' && !hasB && hasS && p.legMachinesLimited) ||
+            (k === 'full_gym' && hasB && p.equipment.length === EQUIP_META.length && !p.legMachinesLimited) ||
+            (k === 'dumbbell_home' && p.equipment.length === 2 && p.equipment.includes('dumbbell') && p.equipment.includes('body weight'));
+          btn.classList.toggle('is-active', isMatch);
+        });
+      }
+      function openPrefsModal(reopenRecommendOnSave) {
+        const modal = $('prefsModal');
+        if (!modal) return;
+        modal.dataset.returnToRec = reopenRecommendOnSave ? '1' : '';
+        draftPrefs = loadPrefs();
+        renderPrefsModalState();
+        if (!modal.open) modal.showModal();
+      }
+      function applyPrefPreset(presetKey) {
+        if (!draftPrefs) draftPrefs = loadPrefs();
+        if (presetKey === 'my_gym') {
+          draftPrefs = normalizePrefs(DEFAULT_PREFS);
+        } else if (presetKey === 'full_gym') {
+          draftPrefs = { equipment: EQUIP_META.map(m => m.key), legMachinesLimited: false };
+        } else if (presetKey === 'dumbbell_home') {
+          draftPrefs = { equipment: ['dumbbell', 'body weight'], legMachinesLimited: true };
+        }
+        renderPrefsModalState();
+      }
       function catalogNamesMap() {
         const map = {};
         Object.values(loadVault()).forEach(item => { if (item && item.catalogId && item.name) map[item.catalogId] = item.name; });
@@ -1072,15 +1308,16 @@
       function generateRecommendedWorkout(isShuffle, forcedPlanKey) {
         const catalog = window.WORKOUT_CATALOG || [];
         if (!catalog.length) { addCustomExercise(); return; }
+        const prefs = loadPrefs();
         const chosenKey = forcedPlanKey || (isShuffle && lastRecPlanKey ? lastRecPlanKey : pickInitialPlanKey());
         const plan = REC_PLANS.find(p => p.key === chosenKey) || REC_PLANS[0];
         if (isShuffle && lastRecPlanKey === plan.key) {
-          recBatchIndex = (recBatchIndex + 1) % plan.batches.length;
+          recBatchIndex += 1;
         } else {
           recBatchIndex = 0;
         }
         lastRecPlanKey = plan.key;
-        const batchIds = plan.batches[recBatchIndex] || plan.batches[0];
+        const batchIds = selectPlanIds(plan, recBatchIndex, prefs);
         const kept = state.current.exercises.filter(ex => !isUntouchedRecommended(ex));
         const usedIds = new Set(kept.map(ex => ex.catalogId).filter(Boolean));
         const usedNames = new Set(kept.map(ex => cleanName(ex.name)).filter(Boolean));
@@ -2653,7 +2890,7 @@
         }
       });
       $('cancelEditBtn')?.addEventListener('click', cancelEditSession);
-      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
+      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
       if (typeof document.modelContext?.registerTool === 'function') { document.modelContext.registerTool({ name:'read_workout_log', title:'读取训练日志', description:'读取当前训练草稿和已保存的真实训练记录。', inputSchema:{type:'object',properties:{},additionalProperties:false}, annotations:{readOnlyHint:true,untrustedContentHint:true}, execute(){ return { completedCount:state.sessions.length, current:state.current, sessions:state.sessions.slice(0,10) }; } }); document.modelContext.registerTool({ name:'save_workout_session', title:'保存训练记录', description:'保存一条由用户提供的真实训练记录。不会创建预设动作或虚构数据。', inputSchema:{type:'object',properties:{date:{type:'string'},duration:{type:'string'},calories:{type:'string'},notes:{type:'string'},exercises:{type:'array'}},required:['exercises'],additionalProperties:false}, annotations:{readOnlyHint:false,untrustedContentHint:false}, execute(input){ if(!Array.isArray(input.exercises)||!input.exercises.length) throw new Error('至少需要一个真实动作'); const session={date:String(input.date||''),duration:String(input.duration||''),calories:String(input.calories||''),notes:String(input.notes||''),volume:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).reduce((a,set)=>a+(Number(set.weight)||0)*(Number(set.reps)||0),0),0),completedSets:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).filter(set=>set.done).length,0),exercises:input.exercises}; state.sessions.unshift(session); sortSessions(state.sessions); saveState(); render(); return {status:'saved',completedCount:state.sessions.length}; } }); }
       applyBuiltinSeed();
       seedVaultPresets();
@@ -2663,6 +2900,7 @@
         render();
         if ($('recommendModal')?.open) openRecommendModal();
         if ($('finishCheckModal')?.open) openFinishCheckModal();
+        if ($('prefsModal')?.open) renderPrefsModalState();
         if ($('coachViewer') && !$('coachViewer').hidden) checkAndRenderViewer();
       });
     </script>

@@ -369,3 +369,28 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .finish-check-actions { display:grid; gap:9px; margin-top:4px; }
 .extra-dialog .finish-fix-btn { width:100%; border:1px solid #4d7858; border-radius:12px; padding:12px 16px; background:#18271d; color:#cfe9d5; font-size:14px; font-weight:800; text-align:center; }
 .extra-dialog .finish-asis-btn { width:100%; border:1px solid #35353a; border-radius:12px; padding:10px 14px; background:transparent; color:var(--muted); font-size:13px; font-weight:750; text-align:center; }
+
+/* 个人训练与器械偏好 */
+.prefs-trigger-btn { border:1px solid #385241; border-radius:999px; padding:9px 12px; background:#141e18; color:#a8d5b1; font-size:13px; font-weight:800; white-space:nowrap; }
+.prefs-trigger-btn:hover { border-color:var(--green); color:#cfe9d5; }
+.rec-prefs-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:12px; background:var(--panel); border:1px solid var(--line); }
+.rec-prefs-summary { font-size:12px; font-weight:700; color:var(--text); line-height:1.45; min-width:0; overflow-wrap:anywhere; }
+.extra-dialog .rec-prefs-edit { min-height:32px; padding:5px 10px; border-radius:999px; border:1px solid #447652; background:#18271d; color:var(--green); font-size:12px; font-weight:800; white-space:nowrap; flex-shrink:0; }
+.prefs-dialog { width:min(560px,calc(100% - 24px)); }
+.prefs-body { gap:14px; }
+.pref-section { display:grid; gap:8px; }
+.pref-section-label { font-size:12px; font-weight:800; color:var(--muted); }
+.pref-preset-row { display:flex; flex-wrap:wrap; gap:8px; }
+.extra-dialog .pref-preset-btn { min-height:38px; padding:8px 11px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:12px; font-weight:750; text-align:left; }
+.extra-dialog .pref-preset-btn.is-active { border-color:var(--green); background:#18271d; color:var(--green); }
+.pref-chips-grid { display:flex; flex-wrap:wrap; gap:8px; }
+.extra-dialog .pref-chip { min-height:38px; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:#19191d; color:var(--muted); font-size:13px; font-weight:750; }
+.extra-dialog .pref-chip.is-active { border-color:var(--green); background:#17251c; color:var(--text); }
+.extra-dialog .pref-toggle-card { width:100%; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:#19191d; text-align:left; }
+.extra-dialog .pref-toggle-card.is-active { border-color:#447652; background:#17251c; }
+.pref-toggle-text { display:grid; gap:3px; min-width:0; }
+.pref-toggle-text strong { font-size:13px; color:var(--text); }
+.pref-toggle-text small { font-size:12px; color:var(--muted); line-height:1.45; }
+.pref-toggle-pill { padding:4px 10px; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap; flex-shrink:0; }
+.extra-dialog .pref-toggle-card.is-active .pref-toggle-pill { border-color:var(--green); background:var(--green); color:#102015; }
+.prefs-actions-footer { display:grid; padding-top:2px; }
