@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-cache-v43-anatomy-archive';
+const CACHE_NAME = 'workout-cache-v44-instant-sw-update';
 // 动作库与固定器械图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';
 const MEDIA_LIMIT = 300;
@@ -113,8 +113,11 @@ self.addEventListener('fetch', event => {
   // 换来的是上线后用户第一次打开就是最新版，不需要手动刷新好几遍。断网时回退缓存。
   // ignoreSearch：页面引用的是 workout-extras.js?v=xxx，预缓存的是不带参数的版本，离线时也要能命中。
   if (url.origin === self.location.origin) {
+    const fetchReq = event.request.mode === 'navigate'
+      ? new Request(url.href, { cache: 'no-cache' })
+      : event.request;
     event.respondWith(
-      fetch(event.request).then(networkResponse => {
+      fetch(fetchReq).then(networkResponse => {
         if (networkResponse && networkResponse.status === 200) {
           const copy = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));

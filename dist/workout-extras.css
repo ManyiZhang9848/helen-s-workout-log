@@ -269,6 +269,8 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .intro-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; }
 .blue-edition-link { display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:6px 11px; border:1px solid #385f84; border-radius:999px; background:#142436; color:#70baff; font-size:12px; font-weight:800; text-decoration:none; white-space:nowrap; }
 .blue-edition-link:hover { border-color:#70baff; background:#18334e; }
+.ver-refresh-btn { display:inline-flex; align-items:center; min-height:34px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:#19191d; color:var(--muted); font-size:11px; font-weight:800; white-space:nowrap; cursor:pointer; }
+.ver-refresh-btn:hover { border-color:var(--green); color:var(--green); }
 
 /* 今日练什么选择弹窗 */
 .rec-dialog { width:min(520px,calc(100% - 24px)); }
