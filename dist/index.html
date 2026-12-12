@@ -549,7 +549,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261212_v42" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261212_v43" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js"></script>
     <script src="vault-presets.js"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -768,7 +768,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { node.classList.remove('show', 'has-action'); }, (action && action.duration) || (action ? 4200 : 2600));
       }
-      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, render: () => render() };
+      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, render: () => render() };
       // 已保存的训练按训练日期从新到旧排。补录前几天的训练时，它会落到正确的位置，
       // 日历、「第 N 次」编号和默认分享的"最新一次"都不会错。同一天的按保存先后（sort 是稳定排序）。
       function sortSessions(list) { return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
@@ -970,6 +970,163 @@
         $('reportCalendar').querySelectorAll('[data-report-date]').forEach(button => button.addEventListener('click', () => { const matches = state.sessions.filter(session => session.date === button.dataset.reportDate); if (matches.length) { currentShareMode = 'session'; openShareModal(matches[0], state.sessions.indexOf(matches[0])); } }));
       }
       let statsFilter = 'all';
+      let statsGroupFilter = '';
+      const ARCHIVE_GROUPS = [
+        ['', '全部', 'All'],
+        ['glutes', '臀', 'Glutes'],
+        ['legs', '腿', 'Legs'],
+        ['chest', '胸', 'Chest'],
+        ['back', '背', 'Back'],
+        ['shoulders', '肩', 'Shoulders'],
+        ['core', '核心', 'Core'],
+        ['arms', '手臂', 'Arms']
+      ];
+      function normalizeArchiveGroup(g) {
+        return (g === 'biceps' || g === 'triceps' || g === 'forearms') ? 'arms' : (g === 'calves' ? 'legs' : g);
+      }
+      function analyzeExerciseFrequency(datesDesc, recent30Count) {
+        const count = Array.isArray(datesDesc) ? datesDesc.length : 0;
+        if (!count) return { level: 'none', badgeZh: '', badgeEn: '', detailText: '', shortText: '', daysAgo: null, avgInterval: null };
+        const todayMs = new Date(localDateStr() + 'T12:00:00').getTime();
+        const newestMs = new Date(String(datesDesc[0]) + 'T12:00:00').getTime();
+        const oldestMs = new Date(String(datesDesc[count - 1]) + 'T12:00:00').getTime();
+        const daysAgo = Number.isNaN(newestMs) ? null : Math.max(0, Math.round((todayMs - newestMs) / 86400000));
+        const avgInterval = (count >= 2 && !Number.isNaN(newestMs) && !Number.isNaN(oldestMs))
+          ? Math.max(1, Math.round((newestMs - oldestMs) / ((count - 1) * 86400000)))
+          : null;
+        let level = 'low';
+        if (recent30Count >= 3 || (count >= 3 && avgInterval !== null && avgInterval <= 10) || (count >= 2 && daysAgo !== null && daysAgo <= 10 && avgInterval !== null && avgInterval <= 10)) {
+          level = 'high';
+        } else if (recent30Count >= 2 || (count >= 2 && avgInterval !== null && avgInterval <= 21) || (daysAgo !== null && daysAgo <= 14)) {
+          level = 'mid';
+        }
+        const levelLabel = level === 'high' ? L('高频', 'High') : level === 'mid' ? L('中频', 'Mid') : L('低频', 'Low');
+        const freqDetail = avgInterval !== null
+          ? L('约 ' + avgInterval + ' 天/次', '~' + avgInterval + 'd/x')
+          : (daysAgo === 0 ? L('今天刚练', 'today') : daysAgo !== null ? L(daysAgo + ' 天前', daysAgo + 'd ago') : L('仅 1 次', '1x'));
+        const shortText = avgInterval !== null
+          ? levelLabel + ' · ' + L('约' + avgInterval + '天/次', '~' + avgInterval + 'd')
+          : (count === 1 && daysAgo !== null && daysAgo > 14 ? L('低频 · ' + daysAgo + '天未练', 'Low · ' + daysAgo + 'd ago') : levelLabel + ' · ' + freqDetail);
+        return { level, levelLabel, freqDetail, shortText, daysAgo, avgInterval };
+      }
+      function computeExerciseFrequency(sessions, ex) {
+        const key = cleanName(ex?.name || '');
+        const catId = ex?.catalogId || '';
+        if (!key && !catId) return analyzeExerciseFrequency([], 0);
+        const todayMs = new Date(localDateStr() + 'T12:00:00').getTime();
+        const dates = [];
+        let recent30 = 0;
+        (sessions || []).forEach(s => {
+          const hit = (s.exercises || []).some(item => (catId && item.catalogId === catId) || (key && cleanName(item.name) === key));
+          if (!hit || !s.date) return;
+          dates.push(s.date);
+          const dMs = new Date(String(s.date) + 'T12:00:00').getTime();
+          if (!Number.isNaN(dMs) && ((todayMs - dMs) / 86400000) <= 30) recent30 += 1;
+        });
+        dates.sort((a, b) => String(b).localeCompare(String(a)));
+        return analyzeExerciseFrequency(dates, recent30);
+      }
+      function computeExerciseArchive(sessions) {
+        const todayMs = new Date(localDateStr() + 'T12:00:00').getTime();
+        const map = new Map();
+        (sessions || []).forEach(s => {
+          const seenInSession = new Set();
+          (s.exercises || []).forEach(ex => {
+            const rawName = String(ex?.name || '').trim();
+            if (!rawName) return;
+            const archiveKey = ex.catalogId ? 'id:' + ex.catalogId : 'name:' + cleanName(rawName);
+            if (!map.has(archiveKey)) {
+              map.set(archiveKey, {
+                archiveKey,
+                name: rawName,
+                catalogId: ex.catalogId || '',
+                sample: ex,
+                dates: [],
+                recent30: 0,
+                groups: new Set(),
+                maxWeight: 0,
+                repsAtMaxWeight: 0,
+                maxSec: 0,
+                totalSets: 0
+              });
+            }
+            const entry = map.get(archiveKey);
+            if (!seenInSession.has(archiveKey)) {
+              seenInSession.add(archiveKey);
+              if (s.date) {
+                entry.dates.push(s.date);
+                const dMs = new Date(String(s.date) + 'T12:00:00').getTime();
+                if (!Number.isNaN(dMs) && ((todayMs - dMs) / 86400000) <= 30) entry.recent30 += 1;
+              }
+            }
+            fallbackExerciseGroups(ex).forEach(g => entry.groups.add(normalizeArchiveGroup(g)));
+            const timed = isTimedEx(ex);
+            (ex.sets || []).forEach(set => {
+              if (timed) {
+                const sec = parseInt(set.seconds, 10) || 0;
+                if (sec > 0) {
+                  entry.totalSets += 1;
+                  if (sec > entry.maxSec) entry.maxSec = sec;
+                }
+              } else {
+                const w = parseFloat(set.weight) || 0;
+                const r = parseInt(set.reps, 10) || 0;
+                if (w > 0 || r > 0) {
+                  entry.totalSets += 1;
+                  if (w > entry.maxWeight) {
+                    entry.maxWeight = w;
+                    entry.repsAtMaxWeight = r;
+                  } else if (w === entry.maxWeight && r > entry.repsAtMaxWeight) {
+                    entry.repsAtMaxWeight = r;
+                  }
+                }
+              }
+            });
+          });
+        });
+        return [...map.values()].map(entry => {
+          entry.dates.sort((a, b) => String(b).localeCompare(String(a)));
+          const freq = analyzeExerciseFrequency(entry.dates, entry.recent30);
+          return {
+            ...entry,
+            groups: [...entry.groups],
+            count: entry.dates.length,
+            lastDate: entry.dates[0] || '',
+            freq
+          };
+        }).sort((a, b) => b.count - a.count || b.recent30 - a.recent30 || String(b.lastDate).localeCompare(String(a.lastDate)) || b.maxWeight - a.maxWeight);
+      }
+      function addArchiveExerciseToDraft(sample, lastDate) {
+        if (!sample?.name) return;
+        const cleanTarget = cleanName(sample.name);
+        const dup = state.current.exercises.find(cur => (sample.catalogId && cur.catalogId === sample.catalogId) || (cleanTarget && cleanName(cur.name) === cleanTarget));
+        if (dup) {
+          showToast(L('「' + sample.name + '」已经在今天的草稿里了', '“' + sample.name + '” is already in today’s draft'));
+          $('exerciseList')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        const vault = loadVault();
+        const vKey = findVaultKey(vault, sample.name, sample.catalogId);
+        const timed = isTimedEx(sample);
+        const sets = (sample.sets || []).filter(s => timed ? String(s.seconds || '').trim() : (String(s.weight || '').trim() || String(s.reps || '').trim())).map(s => ({ weight: String(s.weight || ''), reps: String(s.reps || ''), seconds: String(s.seconds || ''), done: false }));
+        const nextEx = {
+          ...blankExercise(),
+          name: sample.name,
+          catalogId: sample.catalogId || '',
+          tips: vault[vKey]?.tips || sample.tips || '',
+          muscles: sample.muscles || '',
+          muscleGroup: sample.muscleGroup || '',
+          metricType: sample.metricType || (timed ? 'seconds' : ''),
+          sets: sets.length ? sets : blankExercise().sets,
+          prefillDone: true,
+          prefilledFrom: lastDate || sample.date || ''
+        };
+        state.current.exercises.push(nextEx);
+        saveState();
+        render();
+        showToast(L('已加入今日训练：' + sample.name, 'Added to today: ' + sample.name));
+        $('exerciseList')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       function renderReportStats() {
         const filtered = statsFilter === 'coach' ? coachSessions() : statsFilter === 'self' ? state.sessions.filter(isSelf) : state.sessions;
         const stats = computeCumulativeStats(filtered);
@@ -977,10 +1134,56 @@
         if (!state.sessions.length) { $('reportStatsView').innerHTML = '<div class="report-empty">' + L('完成并保存真实训练后，这里会自动汇总你的出勤、容量、时长、热量和动作最佳重量。', 'Once you finish and save real sessions, your attendance, volume, time, calories and best lifts are summarized here.') + '</div>'; return; }
         const stat = (zh, en, value, green) => '<div class="report-stat"><span class="report-stat-label">' + L(zh, en) + '</span><strong class="report-stat-value' + (green ? ' green' : '') + '">' + value + '</strong></div>';
         if (!filtered.length) { $('reportStatsView').innerHTML = filterBar + '<div class="report-empty">' + L('这一类还没有记录。', 'Nothing here yet.') + '</div>'; bindStatsFilter(); return; }
+        const archive = computeExerciseArchive(filtered);
+        const groupCounts = Object.fromEntries(ARCHIVE_GROUPS.map(([k]) => [k, 0]));
+        groupCounts[''] = archive.length;
+        archive.forEach(item => item.groups.forEach(g => { if (groupCounts[g] !== undefined) groupCounts[g] += 1; }));
+        if (statsGroupFilter && !groupCounts[statsGroupFilter]) statsGroupFilter = '';
+        const visibleArchive = statsGroupFilter ? archive.filter(item => item.groups.includes(statsGroupFilter)) : archive;
+        const groupPills = '<div class="archive-group-pills">' + ARCHIVE_GROUPS.filter(([k]) => k === '' || groupCounts[k] > 0).map(([k, zh, en]) =>
+          '<button type="button" class="archive-pill' + (statsGroupFilter === k ? ' active' : '') + '" data-archive-group="' + k + '">' + escapeHtml(L(zh, en)) + ' <span>' + groupCounts[k] + '</span></button>'
+        ).join('') + '</div>';
+        const archiveListHtml = visibleArchive.map((item, idx) => {
+          const mNames = window.workoutAnatomy?.exerciseMuscleKeys ? window.workoutAnatomy.exerciseMuscleKeys(item.sample).map(k => window.workoutAnatomy.muscleName(k)) : [];
+          const bestStr = item.maxWeight > 0 ? (item.maxWeight + 'kg × ' + (item.repsAtMaxWeight || '—')) : (item.maxSec > 0 ? (L('最佳 ', 'Best ') + item.maxSec + 's') : L('已完成', 'Logged'));
+          const lastShort = item.lastDate ? String(item.lastDate).slice(5).replace('-', '/') : '';
+          return '<div class="archive-item">' +
+            '<div class="archive-item-main">' +
+              '<div class="archive-item-top">' +
+                '<strong>' + escapeHtml(item.name) + '</strong>' +
+                '<span class="archive-count-tag">' + L('练过 ' + item.count + ' 次', item.count + 'x') + '</span>' +
+                '<span class="exercise-freq is-' + item.freq.level + '">' + escapeHtml(item.freq.levelLabel + ' · ' + item.freq.freqDetail) + '</span>' +
+              '</div>' +
+              '<div class="archive-item-sub">' +
+                (mNames.length ? '<span class="archive-muscles">' + escapeHtml(mNames.join(' · ')) + '</span>' : '') +
+                '<span>' + escapeHtml(bestStr) + '</span>' +
+                (lastShort ? '<span>' + L('最近 ', 'Last ') + escapeHtml(lastShort) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="archive-item-actions">' +
+              '<button type="button" class="archive-btn" data-archive-anatomy="' + idx + '">' + L('解剖图', 'Anatomy') + '</button>' +
+              '<button type="button" class="archive-btn is-add" data-archive-add="' + idx + '">' + L('＋ 练它', '＋ Add') + '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
         let html = filterBar + '<div class="report-stats-grid">' + stat('训练次数', 'Sessions', stats.totalSessions + L(' 次', ''), true) + stat('累计容量', 'Total volume', stats.totalVol ? stats.totalVol.toLocaleString() + ' kg' : '—') + stat('累计时长', 'Total time', formatDuration(stats.totalDur)) + stat('热量（估算）', 'Calories (est.)', stats.totalCal ? stats.totalCal.toLocaleString() + ' kcal' : '—') + stat('场均容量', 'Avg volume', stats.avgVol ? stats.avgVol.toLocaleString() + ' kg' : '—') + stat('完成组数', 'Sets done', stats.totalCompletedSets ? stats.totalCompletedSets + L(' 组', '') : '—') + (stats.totalTimedSec ? stat('累计计时', 'Timed total', stats.totalTimedSec + ' s') : '') + '</div>';
-        if (stats.prs.length) { html += '<div class="report-pr-list">' + stats.prs.map(pr => '<div class="report-pr"><strong>' + escapeHtml(pr.name) + '</strong><span>' + (pr.maxWeight > 0 ? pr.maxWeight + ' kg × ' + (pr.repsAtMaxWeight || '—') : L('最佳 ', 'Best ') + pr.maxSec + ' s') + '</span></div>').join('') + '</div>'; }
+        html += '<div class="archive-section"><div class="archive-head"><h3>' + L('动作频率档案（按部位分类）', 'Exercise Archive by Muscle') + '</h3><span>' + L('共 ' + archive.length + ' 个动作', archive.length + ' exercises') + '</span></div>' + groupPills + '<div class="archive-list">' + archiveListHtml + '</div></div>';
         $('reportStatsView').innerHTML = html;
         bindStatsFilter();
+        $('reportStatsView').querySelectorAll('[data-archive-group]').forEach(btn => btn.addEventListener('click', () => {
+          statsGroupFilter = btn.dataset.archiveGroup || '';
+          renderReportStats();
+        }));
+        $('reportStatsView').querySelectorAll('[data-archive-anatomy]').forEach(btn => btn.addEventListener('click', () => {
+          const item = visibleArchive[Number(btn.dataset.archiveAnatomy)];
+          if (item && window.workoutAnatomy?.openExerciseAnatomyModal) {
+            window.workoutAnatomy.openExerciseAnatomyModal(item.sample, { onAdd: () => addArchiveExerciseToDraft(item.sample, item.lastDate) });
+          }
+        }));
+        $('reportStatsView').querySelectorAll('[data-archive-add]').forEach(btn => btn.addEventListener('click', () => {
+          const item = visibleArchive[Number(btn.dataset.archiveAdd)];
+          if (item) addArchiveExerciseToDraft(item.sample, item.lastDate);
+        }));
       }
       function bindStatsFilter() { $('reportStatsView').querySelectorAll('[data-stats-filter]').forEach(button => button.addEventListener('click', () => { statsFilter = button.dataset.statsFilter; renderReportStats(); })); }
       let lastMovedId = '';
@@ -1352,16 +1555,42 @@
         const listEl = $('exerciseList');
         if (listEl) listEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
       }
+      let draftGroupFilter = '';
+      function exerciseArchiveGroups(ex) {
+        const out = [];
+        fallbackExerciseGroups(ex).forEach(g => {
+          const ng = normalizeArchiveGroup(g);
+          if (!out.includes(ng)) out.push(ng);
+        });
+        return out;
+      }
       function renderExercises() {
         updateRecommendButtons();
         if (!state.current.exercises.length) {
+          draftGroupFilter = '';
           $('exerciseList').innerHTML = '<div class="empty"><div class="empty-mark">＋</div><strong>' + L('还没有动作记录', 'No exercises yet') + '</strong><p>' + L('点上方「✨ 今日推荐」先选今天练什么部位再生成，或自己添加动作。', 'Tap “✨ Today’s picks” to choose your muscle focus first, or add an exercise.') + '</p><div class="empty-actions"><button type="button" class="rec-button" id="emptyRecommend">' + L('✨ 选部位生成推荐', '✨ Pick focus & generate') + '</button><button type="button" class="add-button" id="emptyAdd">' + L('添加第一个动作', 'Add first exercise') + '</button></div></div>';
           $('emptyRecommend').addEventListener('click', openRecommendModal);
           $('emptyAdd').addEventListener('click', addExercise);
           return;
         }
         const totalCards = state.current.exercises.length;
-        $('exerciseList').innerHTML = '<div class="exercise-list">' + state.current.exercises.map((exercise, exerciseIndex) => {
+        const draftGroupCounts = Object.fromEntries(ARCHIVE_GROUPS.map(([k]) => [k, 0]));
+        draftGroupCounts[''] = totalCards;
+        const cardGroupsList = state.current.exercises.map(ex => {
+          const gs = exerciseArchiveGroups(ex);
+          gs.forEach(g => { if (draftGroupCounts[g] !== undefined) draftGroupCounts[g] += 1; });
+          return gs;
+        });
+        const activeDistinct = ARCHIVE_GROUPS.filter(([k]) => k && draftGroupCounts[k] > 0);
+        if (draftGroupFilter && !draftGroupCounts[draftGroupFilter]) draftGroupFilter = '';
+        const draftFilterHtml = activeDistinct.length >= 2
+          ? '<div class="draft-group-bar" id="draftGroupBar">' + ARCHIVE_GROUPS.filter(([k]) => k === '' || draftGroupCounts[k] > 0).map(([k, zh, en]) =>
+              '<button type="button" class="archive-pill' + (draftGroupFilter === k ? ' active' : '') + '" data-draft-group="' + k + '">' + escapeHtml(L(zh, en)) + ' <span>' + draftGroupCounts[k] + '</span></button>'
+            ).join('') + '</div>'
+          : '';
+        $('exerciseList').innerHTML = draftFilterHtml + '<div class="exercise-list">' + state.current.exercises.map((exercise, exerciseIndex) => {
+          const exGroups = cardGroupsList[exerciseIndex] || [];
+          const isFilteredOut = Boolean(draftGroupFilter && !exGroups.includes(draftGroupFilter));
           const timed = isTimedEx(exercise);
           const setsHead = timed
             ? '<div class="set-header timed"><span>' + L('组', 'Set') + '</span><span>' + L('持续时间（秒 s）', 'Duration (s)') + '</span><span>' + L('完成', 'Done') + '</span></div>'
@@ -1377,7 +1606,7 @@
             '</div>';
           }).join('');
           const canSwipeHint = (exercise.sets || []).length > 1;
-          return '<article class="exercise" data-exercise="' + exercise.id + '">' +
+          return '<article class="exercise' + (isFilteredOut ? ' is-filtered-out' : '') + '" data-exercise="' + exercise.id + '">' +
             '<div class="exercise-head">' +
               '<div class="exercise-index">' + String(exerciseIndex + 1).padStart(2,'0') + '</div>' +
               '<div class="exercise-name-wrap"><input class="exercise-name" data-field="name" value="' + escapeHtml(exercise.name) + '" placeholder="' + L('动作名称', 'Exercise name') + '" aria-label="' + L('动作名称', 'Exercise name') + '" /><span class="exercise-en">' + escapeHtml(exerciseEnglishHint(exercise)) + '</span></div>' +
@@ -1400,6 +1629,12 @@
             '<div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div>' +
           '</article>';
         }).join('') + '</div>';
+        $('exerciseList').querySelectorAll('[data-draft-group]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftGroupFilter = btn.dataset.draftGroup || '';
+            renderExercises();
+          });
+        });
         $('exerciseList').querySelectorAll('[data-exercise]').forEach(card => {
           const exercise = state.current.exercises.find(item => item.id === card.dataset.exercise);
           if (!exercise) return;
@@ -1723,15 +1958,27 @@
           ['core', '核心', 'Core']
         ];
         const areaCounts = Object.fromEntries(areaOrder.map(([k]) => [k, 0]));
+        const monthMuscleLevels = {};
+        const monthMuscleExamples = {};
+        const anatomy = window.workoutAnatomy;
         recentSessions.forEach(s => {
           const seen = new Set();
+          const seenMuscles = new Set();
           (s.exercises || []).forEach(ex => {
             if (!String(ex?.name || '').trim()) return;
             fallbackExerciseGroups(ex).forEach(g => {
               if (areaCounts[g] !== undefined) seen.add(g);
             });
+            if (anatomy?.exerciseMuscleKeys) {
+              anatomy.exerciseMuscleKeys(ex).forEach(mKey => {
+                seenMuscles.add(mKey);
+                if (!monthMuscleExamples[mKey]) monthMuscleExamples[mKey] = [];
+                if (!monthMuscleExamples[mKey].includes(ex.name)) monthMuscleExamples[mKey].push(ex.name);
+              });
+            }
           });
           seen.forEach(g => { areaCounts[g] += 1; });
+          seenMuscles.forEach(mKey => { monthMuscleLevels[mKey] = (monthMuscleLevels[mKey] || 0) + 1; });
         });
         const sourceGroups = source ? fallbackExerciseGroupsList(source.exercises || []) : [];
         const minCount = Math.min(...areaOrder.map(([k]) => areaCounts[k]));
@@ -1742,11 +1989,33 @@
         const nextPlan = REC_PLANS.find(p => p.key === planForArea) || REC_PLANS[0];
 
         if (!source || !(source.exercises || []).some(ex => String(ex?.name || '').trim())) {
-          return { hasSource: false, recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast };
+          return {
+            hasSource: false, recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast,
+            todayMuscleLevels: {}, todayMuscleSources: {}, monthMuscleLevels, monthMuscleExamples
+          };
         }
         const isDraft = state.current.exercises.length > 0;
         const pastList = state.sessions.filter((s, idx) => !( !isDraft && idx === 0 ));
         const namedEx = (source.exercises || []).filter(ex => String(ex?.name || '').trim());
+        const todayMuscleLevels = {};
+        const todayMuscleSources = {};
+        if (anatomy?.exerciseMuscleBreakdown) {
+          namedEx.forEach(ex => {
+            const bd = anatomy.exerciseMuscleBreakdown(ex);
+            bd.secondary.forEach(mKey => {
+              if (!todayMuscleLevels[mKey]) todayMuscleLevels[mKey] = 'secondary';
+              if (!todayMuscleSources[mKey]) todayMuscleSources[mKey] = [];
+              todayMuscleSources[mKey].push({ name: ex.name, role: 'secondary' });
+            });
+            bd.primary.forEach(mKey => {
+              todayMuscleLevels[mKey] = 'primary';
+              if (!todayMuscleSources[mKey]) todayMuscleSources[mKey] = [];
+              const prev = todayMuscleSources[mKey].find(item => item.name === ex.name);
+              if (prev) prev.role = 'primary';
+              else todayMuscleSources[mKey].push({ name: ex.name, role: 'primary' });
+            });
+          });
+        }
         const comparisons = namedEx.map(ex => {
           const key = cleanName(ex.name);
           const timed = isTimedEx(ex);
@@ -1797,7 +2066,8 @@
         return {
           hasSource: true, isDraft, date: source.date, muscles, vol, timedSec, doneSets,
           exCount: namedEx.length, comparisons: comparisons.slice(0, 6),
-          recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast
+          recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast,
+          todayMuscleLevels, todayMuscleSources, monthMuscleLevels, monthMuscleExamples
         };
       }
       function fallbackExerciseGroupsList(exercises) {
@@ -1827,6 +2097,55 @@
         return text;
       }
       let lastReviewData = null;
+      let reviewAnatomyMode = 'today';
+      let reviewSelectedMuscle = '';
+      function renderReviewAnatomyBlock(data) {
+        const anatomy = window.workoutAnatomy;
+        if (!anatomy?.renderAnatomyFigurePair) return '';
+        const hasToday = data.hasSource && Object.keys(data.todayMuscleLevels || {}).length > 0;
+        const activeMode = !hasToday ? 'month' : reviewAnatomyMode;
+        const levels = activeMode === 'today' ? (data.todayMuscleLevels || {}) : (data.monthMuscleLevels || {});
+        const svgMode = activeMode === 'today' ? 'breakdown' : 'heat';
+        const orderedKeys = Object.keys(anatomy.MUSCLES || {}).filter(k => levels[k]);
+        if (reviewSelectedMuscle && !levels[reviewSelectedMuscle]) reviewSelectedMuscle = '';
+        const chosenKey = reviewSelectedMuscle || orderedKeys[0] || '';
+        let readout = L('点击人体图上的高亮肌肉或下方标签，查看具体发力动作', 'Tap any highlighted muscle or tag below to see which exercises target it');
+        if (chosenKey && anatomy.MUSCLES?.[chosenKey]) {
+          const mLabel = anatomy.muscleName(chosenKey);
+          if (activeMode === 'today') {
+            const srcs = data.todayMuscleSources?.[chosenKey] || [];
+            const detail = srcs.map(s => s.name + '（' + (s.role === 'primary' ? L('主练', 'Primary') : L('协同', 'Assist')) + '）').join(' · ');
+            readout = mLabel + '：' + (detail || L('已列入本次训练', 'Included in this session'));
+          } else {
+            const cnt = data.monthMuscleLevels?.[chosenKey] || 0;
+            const exList = (data.monthMuscleExamples?.[chosenKey] || []).slice(0, 4).join('、');
+            readout = mLabel + '：' + L('近30天练过 ' + cnt + ' 次', cnt + 'x in last 30d') + (exList ? '（' + exList + '）' : '');
+          }
+        }
+        const legendHtml = activeMode === 'today'
+          ? '<div class="anat-legend"><span><i class="anat-dot primary"></i>' + L('主要发力', 'Primary') + '</span><span><i class="anat-dot secondary"></i>' + L('协同辅助', 'Assist') + '</span></div>'
+          : '<div class="anat-legend"><span><i class="anat-dot heat1"></i>' + L('1 次', '1x') + '</span><span><i class="anat-dot heat2"></i>' + L('2 次', '2x') + '</span><span><i class="anat-dot primary"></i>' + L('3 次以上', '3+x') + '</span></div>';
+        const chipsHtml = orderedKeys.length
+          ? '<div class="review-anat-chips">' + orderedKeys.map(k =>
+              '<button type="button" class="review-anat-chip' + (k === chosenKey ? ' active' : '') + (levels[k] === 'primary' || levels[k] >= 2 ? ' is-strong' : '') + '" data-anat-chip="' + k + '">' +
+                escapeHtml(anatomy.muscleName(k)) + (activeMode === 'month' ? ' ' + levels[k] + L('次', 'x') : '') +
+              '</button>'
+            ).join('') + '</div>'
+          : '<div class="review-anat-empty">' + L('记录或勾选动作后，人体肌肉图会自动点亮', 'Log exercises above to light up the muscle map') + '</div>';
+        return '<div class="review-anatomy-card">' +
+          '<div class="review-anat-head">' +
+            '<strong>' + L('肌肉解剖热力图', 'Muscle Anatomy Map') + '</strong>' +
+            '<div class="review-anat-tabs">' +
+              '<button type="button" class="review-anat-tab' + (activeMode === 'today' ? ' active' : '') + '" data-anat-mode="today"' + (!hasToday ? ' disabled' : '') + '>' + L('今日分布', 'Today') + '</button>' +
+              '<button type="button" class="review-anat-tab' + (activeMode === 'month' ? ' active' : '') + '" data-anat-mode="month">' + L('近30天热度', '30d Heat') + '</button>' +
+            '</div>' +
+          '</div>' +
+          anatomy.renderAnatomyFigurePair(levels, svgMode) +
+          legendHtml +
+          chipsHtml +
+          '<div class="review-anat-readout" id="reviewAnatomyReadout">' + escapeHtml(readout) + '</div>' +
+        '</div>';
+      }
       function renderReview() {
         const panel = $('reviewPanel');
         if (!panel) return;
@@ -1836,9 +2155,10 @@
           const c = data.areaCounts[k];
           return '<span class="review-pill' + (c === 0 ? ' zero' : ' hit') + '">' + escapeHtml(L(zh, en)) + ' <b>' + c + '</b></span>';
         }).join('') + '</div>';
+        const anatomyHtml = renderReviewAnatomyBlock(data);
         const nextBar = '<div class="review-next"><span>' + L('近 30 天（共 ' + data.recentCount + ' 次）：', 'Last 30 days (' + data.recentCount + ' sessions):') + '</span><strong>' + L('下次优先：', 'Next pick: ') + escapeHtml(L(data.nextPlan.zh, data.nextPlan.en)) + '</strong><button type="button" class="review-rec-btn" id="reviewRecBtn">' + L('按此生成动作', 'Generate picks') + '</button></div>';
         if (!data.hasSource) {
-          panel.innerHTML = '<div class="review-empty">' + L('记录一组动作后会自动生成本次进步对比；先看看你近 30 天的肌群分布：', 'Log sets above for instant comparisons. Here is your 30-day muscle balance:') + '</div>' + pillsHtml + nextBar;
+          panel.innerHTML = '<div class="review-empty">' + L('记录一组动作后会自动生成本次进步对比；先看看你近 30 天的肌群分布与肌肉解剖热度：', 'Log sets above for instant comparisons. Here is your 30-day muscle map:') + '</div>' + anatomyHtml + pillsHtml + nextBar;
         } else {
           const kpis = '<div class="review-kpis">' +
             '<span class="review-tag">' + escapeHtml(data.isDraft ? L('今日进行中', 'In progress') : formatDate(data.date)) + '</span>' +
@@ -1856,13 +2176,24 @@
                 '</div>'
               ).join('') + '</div>'
             : '';
-          panel.innerHTML = kpis + compHtml + pillsHtml + nextBar;
+          panel.innerHTML = kpis + anatomyHtml + compHtml + pillsHtml + nextBar;
         }
+        panel.querySelectorAll('[data-anat-mode]').forEach(btn => btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          reviewAnatomyMode = btn.dataset.anatMode === 'month' ? 'month' : 'today';
+          reviewSelectedMuscle = '';
+          renderReview();
+        }));
+        panel.querySelectorAll('[data-anat-chip], [data-anatomy-muscle]').forEach(el => el.addEventListener('click', () => {
+          reviewSelectedMuscle = el.dataset.anatChip || el.dataset.anatomyMuscle || '';
+          renderReview();
+        }));
         panel.querySelector('#reviewRecBtn')?.addEventListener('click', () => {
           generateRecommendedWorkout(false, data.nextPlan.key);
           $('exerciseList')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
       }
+      window.renderReview = renderReview;
       function renderAi() { renderReview(); $('aiOutput').hidden = !state.aiSummary; $('aiContent').textContent = state.aiSummary || ''; }
       function addExercise() { if (window.openExerciseLibrary) { window.openExerciseLibrary(); return; } addCustomExercise(); }
       function addCustomExercise(name) {
@@ -2905,9 +3236,9 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261202_v38"></script>
+    <script src="workout-extras.js?v=20261212_v43"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
-    <script src="workout-history.js?v=20261202_v33"></script>
+    <script src="workout-history.js?v=20261212_v43"></script>
     <script>
       if ('serviceWorker' in navigator) {
         // 首次访问时 controller 是空的（这一次装完不用刷新）；之后换成新版才自动刷新一次，

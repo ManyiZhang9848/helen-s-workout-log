@@ -137,7 +137,11 @@
       const lastSets = setsText(last.ex.sets, timed);
       const line = document.createElement('div');
       line.className = 'exercise-last';
-      line.innerHTML = '<span class="exercise-count">' + L('已练 ' + past.length + ' 次', past.length + (past.length === 1 ? ' time' : ' times')) + '</span><span>' + escapeHtml(L('上次 ' + shortDate(last.session.date), 'Last ' + shortDate(last.session.date)) + (lastSets ? '：' + lastSets : '')) + '</span>' + (ex.prefilledFrom ? '<span class="exercise-prefilled">' + L('已按上次填好', 'Prefilled') + '</span>' : '');
+      const freq = app().computeExerciseFrequency?.(state.sessions, ex);
+      const freqBadge = (freq && freq.level && freq.level !== 'none')
+        ? '<span class="exercise-freq is-' + freq.level + '">' + escapeHtml(freq.shortText) + '</span>'
+        : '';
+      line.innerHTML = '<span class="exercise-count">' + L('已练 ' + past.length + ' 次', past.length + (past.length === 1 ? ' time' : ' times')) + '</span>' + freqBadge + '<span>' + escapeHtml(L('上次 ' + shortDate(last.session.date), 'Last ' + shortDate(last.session.date)) + (lastSets ? '：' + lastSets : '')) + '</span>' + (ex.prefilledFrom ? '<span class="exercise-prefilled">' + L('已按上次填好', 'Prefilled') + '</span>' : '');
       card.querySelector('.exercise-head').after(line);
     });
   }

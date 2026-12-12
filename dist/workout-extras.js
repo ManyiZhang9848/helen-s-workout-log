@@ -103,6 +103,140 @@
     if (!out.length && GROUP_DEFAULT[m.group]) add(...GROUP_DEFAULT[m.group]);
     return out;
   }
+  // 单动作主练肌（primary）与协同辅助肌（secondary）区分：结合动作库 target 与动作类型推断
+  function splitPrimarySecondary(m) {
+    if (!m) return { primary: [], secondary: [] };
+    const name = String(m.name || '').toLowerCase();
+    const has = re => re.test(name);
+    const primary = [];
+    const secondary = [];
+    const pushP = (...ks) => ks.forEach(k => { if (MUSCLES[k] && !primary.includes(k)) primary.push(k); });
+    const pushS = (...ks) => ks.forEach(k => { if (MUSCLES[k] && !primary.includes(k) && !secondary.includes(k)) secondary.push(k); });
+    switch (m.target) {
+      case 'pectorals':
+        pushP(has(/incline/) ? 'upper_chest' : 'mid_chest');
+        if (has(/press|push-up|push up|dip/)) pushS('front_delt', 'triceps');
+        else if (has(/fly|cross-over|pec/)) pushS('front_delt');
+        break;
+      case 'serratus anterior':
+        pushP('mid_chest');
+        pushS('abs');
+        break;
+      case 'delts':
+        if (has(/rear|reverse fly|face pull|y raise/)) { pushP('rear_delt'); pushS('traps', 'lats'); }
+        else if (has(/lateral|side raise|upright row/)) { pushP('side_delt'); pushS('traps', 'front_delt'); }
+        else if (has(/front raise|front plate/)) { pushP('front_delt'); pushS('upper_chest'); }
+        else if (has(/press|arnold|military|push/)) { pushP('front_delt', 'side_delt'); pushS('triceps', 'traps'); }
+        else pushP('side_delt');
+        break;
+      case 'lats':
+        pushP('lats');
+        pushS('biceps', 'rear_delt', 'traps');
+        break;
+      case 'upper back':
+        pushP('lats');
+        if (has(/shrug|face pull|high row|upright/)) pushP('traps');
+        else pushS('traps');
+        pushS('rear_delt', 'biceps');
+        break;
+      case 'traps': case 'levator scapulae':
+        pushP('traps');
+        pushS('rear_delt');
+        break;
+      case 'spine':
+        pushP('lower_back');
+        pushS('glute_max', 'hamstrings');
+        break;
+      case 'biceps':
+        pushP('biceps');
+        if (has(/hammer|reverse|zottman/)) pushS('forearms');
+        break;
+      case 'triceps':
+        pushP('triceps');
+        if (has(/close-grip bench|dip/)) pushS('mid_chest', 'front_delt');
+        break;
+      case 'forearms':
+        pushP('forearms');
+        break;
+      case 'abs':
+        if (has(/twist|oblique|side|russian|wood ?chop|windshield|rotation/)) { pushP('obliques'); pushS('abs'); }
+        else if (has(/plank/)) { pushP('abs'); pushS('obliques', 'front_delt', 'glute_max'); }
+        else { pushP('abs'); pushS('obliques'); }
+        break;
+      case 'abductors':
+        pushP('glute_med');
+        pushS('glute_max');
+        break;
+      case 'adductors':
+        pushP('adductors');
+        pushS('quads');
+        break;
+      case 'quads':
+        pushP('quads');
+        if (has(/squat|lunge|leg press|split|step-up|step up|hack|pistol/)) pushS('glute_max', 'adductors');
+        break;
+      case 'hamstrings':
+        pushP('hamstrings');
+        if (has(/deadlift|good morning|romanian|stiff.leg/)) pushS('glute_max', 'lower_back');
+        break;
+      case 'calves':
+        pushP('calves');
+        break;
+      case 'glutes':
+        if (has(/abduct|clam|side lying|lateral walk|fire hydrant|side kick|side step/)) { pushP('glute_med'); pushS('glute_max'); }
+        else if (has(/thrust|bridge|glute|kickback|pull through/)) { pushP('glute_max'); pushS('hamstrings', 'glute_med'); }
+        else if (has(/deadlift|romanian|good morning|stiff.leg/)) { pushP('glute_max', 'hamstrings'); pushS('lower_back'); }
+        else { pushP('glute_max'); pushS('quads', 'hamstrings'); }
+        break;
+    }
+    if (!primary.length && GROUP_DEFAULT[m.group]) pushP(...GROUP_DEFAULT[m.group]);
+    return { primary, secondary };
+  }
+  function inferFallbackMusclesByName(ex) {
+    const raw = String(ex?.name || '').toLowerCase();
+    const hit = [];
+    const add = k => { if (MUSCLES[k] && !hit.includes(k)) hit.push(k); };
+    if (/上胸|incline/.test(raw)) add('upper_chest');
+    if (/胸|卧推|飞鸟|夹胸|俯卧撑|chest|bench|pec/.test(raw) && !hit.includes('upper_chest')) add('mid_chest');
+    if (/臀推|臀桥|后蹬|提臀|hip thrust|glute|桥/.test(raw)) add('glute_max');
+    if (/外展|臀中|abduct|clam/.test(raw)) add('glute_med');
+    if (/深蹲|腿举|腿屈伸|箭步|分腿蹲|登阶|保加利亚|squat|lunge|leg press|step/.test(raw)) { add('quads'); add('glute_max'); }
+    if (/硬拉|腿弯举|早安|deadlift|rdl|curl/.test(raw) && /腿|硬拉|早安|rdl|hamstring/.test(raw)) { add('hamstrings'); add('glute_max'); }
+    if (/内收|adduct/.test(raw)) add('adductors');
+    if (/小腿|提踵|calf/.test(raw)) add('calves');
+    if (/下拉|划船|引体|背|lat|row|pull/.test(raw)) add('lats');
+    if (/耸肩|面拉|斜方|shrug|face pull/.test(raw)) add('traps');
+    if (/山羊挺身|下背|腰|back extension/.test(raw)) add('lower_back');
+    if (/推肩|推举|前平举|shoulder press/.test(raw)) add('front_delt');
+    if (/侧平举|lateral/.test(raw)) add('side_delt');
+    if (/后束|反向飞鸟|面拉|rear delt|reverse fly/.test(raw)) add('rear_delt');
+    if (/二头|弯举|bicep|curl/.test(raw) && !/腿/.test(raw)) add('biceps');
+    if (/三头|下压|臂屈伸|tricep|pushdown/.test(raw)) add('triceps');
+    if (/平板|卷腹|仰卧起坐|腹|核心|plank|crunch|sit-up|core/.test(raw)) add('abs');
+    if (/转体|腹斜|俄式|twist|oblique/.test(raw)) add('obliques');
+    return hit;
+  }
+  function exerciseMuscleBreakdown(ex) {
+    const own = parseMuscles(ex?.muscles);
+    const matched = ex ? matchExercise(ex) : null;
+    const split = splitPrimarySecondary(matched);
+    if (own.length) {
+      return {
+        primary: own,
+        secondary: split.secondary.filter(k => !own.includes(k))
+      };
+    }
+    if (split.primary.length) return split;
+    const legacy = parseGroups(ex?.muscleGroup);
+    if (legacy.length) {
+      const p = [];
+      legacy.forEach(g => (GROUP_DEFAULT[g] || []).forEach(k => { if (!p.includes(k)) p.push(k); }));
+      return { primary: p, secondary: [] };
+    }
+    const byName = inferFallbackMusclesByName(ex);
+    if (byName.length) return { primary: [byName[0]], secondary: byName.slice(1) };
+    return { primary: [], secondary: [] };
+  }
   const catalogGroups = m => uniqueGroups(autoMuscles(m));
   // 动作练到的肌肉：自己选过的优先；旧数据只记了大肌群（如「腿,臀」），就在该肌群里取自动识别的那几块
   function exerciseMuscleKeys(ex) {
@@ -110,7 +244,7 @@
     if (own.length) return own;
     const auto = autoMuscles(matchExercise(ex));
     const legacy = parseGroups(ex.muscleGroup);
-    if (!legacy.length) return auto;
+    if (!legacy.length) return auto.length ? auto : inferFallbackMusclesByName(ex);
     const out = [];
     legacy.forEach(group => {
       const inGroup = auto.filter(key => MUSCLES[key].group === group);
@@ -166,10 +300,17 @@
       '<div id="machineList" class="machine-list"></div>' +
       '<div class="poster-zoom" id="machineZoom"><button class="poster-zoom-close" id="machineZoomClose" aria-label="关闭放大预览" data-en-aria="Close preview">×</button><img id="machineZoomImg" alt="器械图片放大预览" data-en-alt="Machine photo full screen"></div>' +
     '</dialog>' +
+    '<dialog class="extra-dialog anatomy-dialog" id="anatomyModal" aria-labelledby="anatomyModalTitle">' +
+      '<header class="extra-header">' +
+        '<div><h2 id="anatomyModalTitle" style="font-size:19px;margin:0;" data-en="Muscle Anatomy Breakdown">肌肉解剖图解</h2><span id="anatomyModalSub" style="font-size:12px;color:var(--muted);display:block;margin-top:2px;"></span></div>' +
+        '<button class="extra-close" id="closeAnatomyModal" aria-label="关闭肌肉图解" data-en-aria="Close">×</button>' +
+      '</header>' +
+      '<div class="anatomy-dialog-body" id="anatomyModalBody"></div>' +
+    '</dialog>' +
     '<dialog class="extra-dialog" id="posterDialog"><header class="extra-header"><h2 data-en="Workout Poster">训练打卡长图</h2><button class="extra-close" id="closePoster" aria-label="关闭打卡图" data-en-aria="Close poster">×</button></header><div class="poster-controls"><label><span data-en="Display name">显示名称</span><input id="posterName" maxlength="24" placeholder="我的训练" data-en-ph="My Workout"></label></div><img id="posterPreview" class="poster-preview" alt="训练打卡长图，包含肌群分布和动作明细" data-en-alt="Workout poster with muscle map and exercise details" title="点击可全屏放大" data-en-title="Tap to view full screen"><p class="poster-hint" data-en="Tap the image to view full screen">点一下图片可全屏放大查看</p><div class="poster-actions"><a class="extra-primary" id="downloadPoster" download="workout.png" data-en="Save to Photos">存到相册</a><button class="extra-secondary" id="sharePoster" data-en="Share image">分享图片</button></div><p class="poster-note" id="posterNote"></p><div class="poster-zoom" id="posterZoom"><button class="poster-zoom-close" id="posterZoomClose" aria-label="关闭放大预览" data-en-aria="Close preview">×</button><img id="posterZoomImg" alt="图片放大预览" data-en-alt="Full screen preview"></div></dialog>'
   );
-  const library = $('exerciseLibrary'), machineDialog = $('machineDialog'), poster = $('posterDialog');
-  I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster);
+  const library = $('exerciseLibrary'), machineDialog = $('machineDialog'), poster = $('posterDialog'), anatomyModal = $('anatomyModal');
+  I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster); I18N.apply(anatomyModal);
   function rebuildLibrarySelects() {
     const mSel = $('libraryMuscle'), gSel = $('libraryEquipment');
     if (mSel) { const v = mSel.value; mSel.innerHTML = optionList(groups, L('全部肌群', 'All muscles')); mSel.value = v; }
@@ -178,9 +319,10 @@
   window.addEventListener('workout-lang-change', () => {
     refreshLocaleMaps();
     rebuildLibrarySelects();
-    I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster);
+    I18N.apply(library); I18N.apply(machineDialog); I18N.apply(poster); I18N.apply(anatomyModal);
     if (library.open) renderLibrary();
     if (machineDialog.open) { renderMachineBrands(); renderMachines(); }
+    if (anatomyModal?.open && lastAnatomyArgs) openExerciseAnatomyModal(lastAnatomyArgs.ex, lastAnatomyArgs.opts);
     if (typeof window.renderVaultList === 'function' && $('vaultModal')?.open) window.renderVaultList();
   });
   let libraryLimit = 20;
@@ -229,7 +371,8 @@
   $('switchToMachines').onclick=()=>{ library.close(); openMachineAtlas(); };
   $('switchToLibrary').onclick=()=>{ machineDialog.close(); openLibrary(); };
   $('closePoster').onclick=()=>poster.close();
-  [library,machineDialog,poster].forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}}));
+  $('closeAnatomyModal').onclick=()=>anatomyModal.close();
+  [library,machineDialog,poster,anatomyModal].forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}}));
   const posterZoom = $('posterZoom');
   const openPosterZoom = () => { const source = $('posterPreview').src; if(!source) return; $('posterZoomImg').src = source; posterZoom.classList.add('show'); };
   $('posterPreview').addEventListener('click', openPosterZoom);
@@ -552,7 +695,7 @@
         '<strong>' + escapeHtml(title) + '</strong>' +
         '<span class="library-en">' + escapeHtml(subtitle) + '</span>' +
         '<span class="library-meta">' + escapeHtml(label) + ' · ' + escapeHtml(eqText) + '</span>' +
-        '<button type="button" class="extra-primary" data-library-add="' + ex.id + '">' + L('加入训练','Add') + '</button>' +
+        '<div class="library-card-actions"><button type="button" class="extra-primary" data-library-add="' + ex.id + '">' + L('加入训练','Add') + '</button><button type="button" class="library-anatomy-btn" data-library-anatomy="' + ex.id + '">' + L('肌肉图','Muscles') + '</button></div>' +
       '</article>';
     }).join('') + (list.length > libraryLimit ? '<button type="button" class="library-load-more" id="loadMoreExercises">' + L('查看更多动作（还有 ' + (list.length - libraryLimit) + ' 个）', 'Show more (' + (list.length - libraryLimit) + ' left)') + '</button>' : '') : '<p class="library-status" style="grid-column:1/-1;text-align:center;padding:24px 0;">' + L('没有匹配动作，' + (typed ? '点上方按钮直接用这个名字添加。' : '可以点击“自己填写动作”。'), 'No match — ' + (typed ? 'tap the button above to add it with this name.' : 'tap “Enter my own exercise”.')) + '</p>';
     $('libraryList').querySelectorAll('.library-media-wrap').forEach(wrap => {
@@ -575,6 +718,12 @@
       const ex=catalog.find(item=>item.id===button.dataset.libraryAdd);if(!ex)return;
       library.close();
       addExerciseFromCatalogOrMachine(ex);
+    });
+    $('libraryList').querySelectorAll('[data-library-anatomy]').forEach(button=>button.onclick=()=>{
+      const ex=catalog.find(item=>item.id===button.dataset.libraryAnatomy);if(!ex)return;
+      openExerciseAnatomyModal({ name: zhNameOf(ex, names), catalogId: ex.id, muscleGroup: ex.group || '' }, {
+        onAdd: () => { library.close(); addExerciseFromCatalogOrMachine(ex); }
+      });
     });
     const loadBtn = $('loadMoreExercises');
     if (loadBtn) loadBtn.onclick = () => { libraryLimit += 20; renderLibrary(); };
@@ -617,11 +766,12 @@
       const paint=()=>{
         const keys=exerciseMuscleKeys(ex), open=openPickers.has(ex.id);
         const picked=parseMuscles(ex.muscles).length>0||parseGroups(ex.muscleGroup).length>0;
-        row.innerHTML='<div class="muscle-edit-head"><span>'+L('训练部位','Muscles')+'</span><button type="button" class="muscle-toggle">'+(open?L('完成','Done'):L('修改','Edit'))+'</button></div>'+
+        row.innerHTML='<div class="muscle-edit-head"><span>'+L('训练部位','Muscles')+'</span><div class="muscle-head-btns"><button type="button" class="muscle-anatomy-btn" title="'+L('查看解剖图解','Anatomy diagram')+'">'+L('🫀 解剖图','🫀 Anatomy')+'</button><button type="button" class="muscle-toggle">'+(open?L('完成','Done'):L('修改','Edit'))+'</button></div></div>'+
           '<div class="muscle-summary'+(keys.length?'':' empty')+'">'+(keys.length?escapeHtml(keys.map(muscleName).join(' · '))+(picked?'':'<span class="muscle-auto">'+L('自动识别','auto')+'</span>'):escapeHtml(L('未识别，点「修改」选择练到的肌肉','Not recognized — tap Edit to pick muscles')))+'</div>'+
           (open?'<div class="muscle-picker">'+musclePicker(keys)+'</div>':'');
+        row.querySelector('.muscle-anatomy-btn').onclick=()=>openExerciseAnatomyModal(ex);
         row.querySelector('.muscle-toggle').onclick=()=>{if(open)openPickers.delete(ex.id);else openPickers.add(ex.id);paint();};
-        bindMuscleChips(row,()=>exerciseMuscleKeys(ex),next=>{setExerciseMuscles(ex,next);saveState();paint();});
+        bindMuscleChips(row,()=>exerciseMuscleKeys(ex),next=>{setExerciseMuscles(ex,next);saveState();paint();if(typeof window.renderReview==='function')window.renderReview();});
       };
       paint();card.appendChild(row);
       addMatchSuggestions(card, ex);
@@ -1137,6 +1287,116 @@
     });
     window.onVaultListRendered?.(vaultList);
   }
+
+  // ---------- 女性人体肌肉解剖 SVG 渲染与单动作图解弹窗 ----------
+  let anatomySeq = 0;
+  let lastAnatomyArgs = null;
+  function muscleLevelColor(level, mode) {
+    if (mode === 'heat') {
+      if (level >= 3) return '#4ade80';
+      if (level >= 2) return '#2fb864';
+      return '#1f7a44';
+    }
+    return level === 'primary' ? '#4ade80' : '#2d7a4f';
+  }
+  function renderFemaleBodySvg(side, muscleLevels, mode, uid) {
+    const model = window.WORKOUT_FEMALE_BODY?.[side];
+    if (!model) return '';
+    const [vx, vy, vw, vh] = model.viewBox;
+    const cx = side === 'front' ? 320 : 1142;
+    const hairClipId = 'anatHair_' + uid + '_' + side;
+    const upperClipId = 'anatUpper_' + uid + '_' + side;
+    const lowerClipId = 'anatLower_' + uid + '_' + side;
+    const litRules = [];
+    Object.entries(muscleLevels || {}).forEach(([mKey, val]) => {
+      if (!val) return;
+      (MUSCLES[mKey]?.parts || []).forEach(([view, slug, indices, clip]) => {
+        if (view === side) litRules.push({ mKey, val, slug, indices: indices || null, clip: clip || null });
+      });
+    });
+    const partsHtml = model.parts.map(part => {
+      if (part.slug === 'hair') {
+        return '<g clip-path="url(#' + hairClipId + ')" fill="#646b75">' +
+          part.paths.map(d => '<path d="' + d + '"/>').join('') +
+        '</g><ellipse cx="' + cx + '" cy="30" rx="31" ry="35" transform="rotate(-7 ' + cx + ' 30)" fill="#646b75"/>';
+      }
+      const baseFill = part.slug === 'head' ? '#343940' : '#4a515b';
+      const basePaths = part.paths.map(d => '<path d="' + d + '" fill="' + baseFill + '"/>').join('');
+      const overlayPaths = part.paths.map((d, idx) => {
+        const hits = litRules.filter(r => r.slug === part.slug && (!r.indices || r.indices.includes(idx)));
+        if (!hits.length) return '';
+        return hits.map(hit => {
+          const fill = muscleLevelColor(hit.val, mode);
+          const cp = hit.clip === 'upper' ? ' clip-path="url(#' + upperClipId + ')"' : hit.clip === 'lower' ? ' clip-path="url(#' + lowerClipId + ')"' : '';
+          return '<path class="anat-lit-path" data-anatomy-muscle="' + hit.mKey + '" d="' + d + '" fill="' + fill + '" fill-opacity="' + (hit.val === 'secondary' ? '0.78' : '0.95') + '"' + cp + '/>';
+        }).join('');
+      }).join('');
+      return basePaths + overlayPaths;
+    }).join('');
+    return '<svg class="anat-svg" viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" role="img" aria-label="' + L(side === 'front' ? '女性正面肌肉解剖图' : '女性背面肌肉解剖图', side === 'front' ? 'Front female muscle anatomy' : 'Back female muscle anatomy') + '">' +
+      '<defs>' +
+        '<clipPath id="' + hairClipId + '"><ellipse cx="' + cx + '" cy="130" rx="78" ry="98"/></clipPath>' +
+        '<clipPath id="' + upperClipId + '"><rect x="' + vx + '" y="' + vy + '" width="' + vw + '" height="' + (CHEST_SPLIT_Y - vy) + '"/></clipPath>' +
+        '<clipPath id="' + lowerClipId + '"><rect x="' + vx + '" y="' + CHEST_SPLIT_Y + '" width="' + vw + '" height="' + (vy + vh - CHEST_SPLIT_Y) + '"/></clipPath>' +
+      '</defs>' +
+      '<path d="' + model.outline + '" fill="#22252b" stroke="#5d656f" stroke-width="2.6"/>' +
+      partsHtml +
+    '</svg>';
+  }
+  function renderAnatomyFigurePair(muscleLevels, mode = 'breakdown') {
+    const uid = ++anatomySeq;
+    return '<div class="anat-pair">' +
+      '<div class="anat-side">' + renderFemaleBodySvg('front', muscleLevels, mode, uid) + '<span>' + L('正面', 'Front') + '</span></div>' +
+      '<div class="anat-side">' + renderFemaleBodySvg('back', muscleLevels, mode, uid) + '<span>' + L('背面', 'Back') + '</span></div>' +
+    '</div>';
+  }
+  function openExerciseAnatomyModal(ex, opts = {}) {
+    if (!anatomyModal || !ex) return;
+    lastAnatomyArgs = { ex, opts };
+    const matched = matchExercise(ex);
+    const breakdown = exerciseMuscleBreakdown(ex);
+    const levels = {};
+    breakdown.secondary.forEach(k => { levels[k] = 'secondary'; });
+    breakdown.primary.forEach(k => { levels[k] = 'primary'; });
+    const equipLabel = matched?.equipment ? (equipment[matched.equipment] || matched.equipment) : '';
+    const subParts = [matched?.name && I18N.mode !== 'en' ? matched.name : '', equipLabel].filter(Boolean);
+    $('anatomyModalTitle').textContent = ex.name || L('动作肌肉分解', 'Muscle Breakdown');
+    $('anatomyModalSub').textContent = subParts.join(' · ') || L('女性人体解剖肌肉图解', 'Female muscle anatomy');
+    const primaryNames = breakdown.primary.map(muscleName);
+    const secondaryNames = breakdown.secondary.map(muscleName);
+    const tipsText = String(ex.tips || '').trim();
+    $('anatomyModalBody').innerHTML =
+      renderAnatomyFigurePair(levels, 'breakdown') +
+      '<div class="anat-legend">' +
+        '<span><i class="anat-dot primary"></i>' + L('主要发力肌肉', 'Primary') + '</span>' +
+        '<span><i class="anat-dot secondary"></i>' + L('协同辅助肌群', 'Secondary') + '</span>' +
+      '</div>' +
+      '<div class="anat-breakdown-grid">' +
+        '<div class="anat-box primary">' +
+          '<span class="anat-box-label">' + L('🎯 主要锻炼部位', '🎯 Primary Muscles') + '</span>' +
+          '<strong>' + escapeHtml(primaryNames.length ? primaryNames.join(' · ') : L('尚未指定（可在动作卡中点修改标注）', 'Not tagged yet')) + '</strong>' +
+        '</div>' +
+        '<div class="anat-box secondary">' +
+          '<span class="anat-box-label">' + L('🤝 协同辅助肌群', '🤝 Synergists') + '</span>' +
+          '<strong>' + escapeHtml(secondaryNames.length ? secondaryNames.join(' · ') : L('孤立发力为主 / 无明显辅助肌', 'Isolation focus')) + '</strong>' +
+        '</div>' +
+      '</div>' +
+      (tipsText ? '<div class="anat-tips-box"><span>' + L('动作要领 & 口诀', 'Form cues') + '</span><p>' + escapeHtml(tipsText) + '</p></div>' : '') +
+      (typeof opts.onAdd === 'function' ? '<button type="button" class="extra-primary anat-add-btn" id="anatomyModalAddBtn">' + L('＋ 加入今日训练', '＋ Add to today') + '</button>' : '');
+    if (typeof opts.onAdd === 'function') {
+      $('anatomyModalAddBtn')?.addEventListener('click', () => { anatomyModal.close(); opts.onAdd(); });
+    }
+    if (!anatomyModal.open) anatomyModal.showModal();
+  }
+  window.workoutAnatomy = {
+    MUSCLES,
+    AREAS,
+    muscleName,
+    exerciseMuscleKeys,
+    exerciseMuscleBreakdown,
+    renderAnatomyFigurePair,
+    openExerciseAnatomyModal
+  };
 
   window.renderVaultList = renderVaultList;
 

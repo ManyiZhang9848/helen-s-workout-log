@@ -394,3 +394,87 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .pref-toggle-pill { padding:4px 10px; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap; flex-shrink:0; }
 .extra-dialog .pref-toggle-card.is-active .pref-toggle-pill { border-color:var(--green); background:var(--green); color:#102015; }
 .prefs-actions-footer { display:grid; padding-top:2px; }
+
+/* 动作频率徽章、今日动作按部位筛选、统计动作档案 */
+.exercise.is-filtered-out { display:none; }
+.draft-group-bar { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.archive-pill { border:1px solid var(--line); border-radius:999px; padding:6px 11px; background:#17171a; color:var(--muted); font-size:12px; font-weight:750; cursor:pointer; }
+.archive-pill span { opacity:.75; font-size:11px; }
+.archive-pill.active { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.exercise-freq { padding:1px 8px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap; }
+.exercise-freq.is-high { background:#183a22; color:var(--green); border:1px solid #356742; }
+.exercise-freq.is-mid { background:#1c2836; color:#93c5fd; border:1px solid #344e6e; }
+.exercise-freq.is-low { background:#242429; color:#9ca3af; border:1px solid #3c3c44; }
+.muscle-head-btns { display:flex; align-items:center; gap:6px; }
+.muscle-anatomy-btn { border:1px solid #3d634a; border-radius:999px; padding:3px 9px; background:#16231a; color:#9be2aa; font-size:11px; font-weight:800; cursor:pointer; }
+.muscle-anatomy-btn:hover { border-color:var(--green); color:var(--green); }
+.library-card-actions { display:flex; gap:6px; align-items:stretch; margin-top:auto; }
+.library-card-actions .extra-primary { flex:1; min-width:0; }
+.extra-dialog .library-anatomy-btn { min-height:40px; padding:8px 10px; border:1px solid #3d634a; border-radius:12px; background:#16231a; color:#9be2aa; font-size:12px; font-weight:800; white-space:nowrap; }
+
+.archive-section { margin-top:16px; display:grid; gap:10px; }
+.archive-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.archive-head h3 { margin:0; font-size:15px; font-weight:850; color:var(--text); }
+.archive-head span { font-size:12px; color:var(--muted); }
+.archive-group-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.archive-list { display:grid; gap:8px; }
+.archive-item { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:14px; background:#19191d; }
+.archive-item-main { display:grid; gap:5px; min-width:0; }
+.archive-item-top { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.archive-item-top strong { font-size:14px; font-weight:850; color:var(--text); overflow-wrap:anywhere; }
+.archive-count-tag { padding:1px 7px; border-radius:999px; background:#162b1c; color:var(--green); font-size:11px; font-weight:800; }
+.archive-item-sub { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:12px; color:var(--muted); }
+.archive-muscles { color:#a8d5b1; font-weight:700; }
+.archive-item-actions { display:flex; flex-direction:column; gap:5px; flex-shrink:0; }
+.archive-btn { min-height:32px; padding:5px 10px; border:1px solid #3c3c44; border-radius:9px; background:#202026; color:var(--text); font-size:12px; font-weight:750; white-space:nowrap; cursor:pointer; }
+.archive-btn.is-add { border-color:#447652; background:#17281c; color:var(--green); }
+
+/* 女性人体肌肉解剖 SVG 与复盘热力图 */
+.review-anatomy-card { display:grid; gap:10px; padding:12px; border:1px solid #354c3b; border-radius:16px; background:rgba(15,21,17,.75); }
+.review-anat-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.review-anat-head strong { font-size:14px; font-weight:850; color:var(--text); }
+.review-anat-tabs { display:inline-flex; padding:2px; border:1px solid #35473a; border-radius:999px; background:#121714; }
+.review-anat-tab { border:0; border-radius:999px; padding:5px 10px; background:transparent; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer; }
+.review-anat-tab.active { background:var(--green-dark); color:var(--green); }
+.review-anat-tab:disabled { opacity:.4; cursor:not-allowed; }
+.anat-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:center; }
+.anat-side { display:grid; justify-items:center; gap:4px; min-width:0; }
+.anat-side span { font-size:11px; font-weight:750; color:var(--muted); }
+.anat-svg { width:100%; max-width:168px; height:auto; max-height:228px; display:block; }
+.anat-lit-path { cursor:pointer; transition:opacity .15s ease; }
+.anat-lit-path:hover { opacity:1; }
+.anat-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; font-size:11px; color:var(--muted); font-weight:700; }
+.anat-legend span { display:inline-flex; align-items:center; gap:5px; }
+.anat-dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.anat-dot.primary { background:#4ade80; }
+.anat-dot.secondary { background:#2d7a4f; }
+.anat-dot.heat1 { background:#1f7a44; }
+.anat-dot.heat2 { background:#2fb864; }
+.review-anat-chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+.review-anat-chip { border:1px solid #35473a; border-radius:999px; padding:4px 9px; background:#141a16; color:#b8c7bc; font-size:11px; font-weight:750; cursor:pointer; }
+.review-anat-chip.is-strong { border-color:#447652; color:#cbe8d2; }
+.review-anat-chip.active { border-color:var(--green); background:var(--green); color:#102015; font-weight:850; }
+.review-anat-readout { padding:8px 10px; border-radius:10px; background:rgba(13,18,14,.8); border:1px solid #2d4032; font-size:12px; color:#cfe6d5; line-height:1.45; text-align:center; overflow-wrap:anywhere; }
+.review-anat-empty { font-size:12px; color:var(--muted); text-align:center; padding:4px 0; }
+
+/* 单动作解剖详情弹窗 */
+.anatomy-dialog { width:min(520px,calc(100% - 24px)); }
+.anatomy-dialog-body { padding:14px 16px 20px; display:grid; gap:12px; }
+.anatomy-dialog .anat-svg { max-width:190px; max-height:260px; }
+.anat-breakdown-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.anat-box { display:grid; gap:4px; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#19191d; }
+.anat-box.primary { border-color:#447652; background:#16231a; }
+.anat-box-label { font-size:11px; font-weight:800; color:var(--muted); }
+.anat-box.primary strong { font-size:13px; color:var(--green); line-height:1.4; }
+.anat-box.secondary strong { font-size:13px; color:#d2dfd6; line-height:1.4; }
+.anat-tips-box { display:grid; gap:4px; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#16161a; }
+.anat-tips-box span { font-size:11px; font-weight:800; color:var(--muted); }
+.anat-tips-box p { margin:0; font-size:12px; color:var(--text); line-height:1.5; }
+.anat-add-btn { width:100%; }
+
+@media (max-width:480px) {
+  .archive-item { grid-template-columns:minmax(0,1fr); }
+  .archive-item-actions { flex-direction:row; }
+  .archive-item-actions .archive-btn { flex:1; }
+  .anat-breakdown-grid { grid-template-columns:minmax(0,1fr); }
+}
