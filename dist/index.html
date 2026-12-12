@@ -324,6 +324,7 @@
 
       <section aria-labelledby="session-heading" data-page-node-id="Abtty86Jax8YK8r2fYPUKC">
         <div class="section-head" data-page-node-id="PGugAPksWhLdfHAiJU9oOr"><h2 id="session-heading" data-en="This Session" data-page-node-id="FknXrkEcP3DlkBNh2Hn1rb">本次训练</h2><button type="button" class="draft-pill-btn" id="openDraftModal" aria-label="查看草稿详情与管理" data-en-aria="View and manage draft"><span class="draft-dot"></span><span id="draftStatus">草稿会自动存在本机</span> <span style="font-size:10px; opacity:.7;">▾</span></button></div>
+        <div class="editing-banner" id="editingBanner" hidden><span id="editingBannerText"></span><button type="button" class="editing-cancel-btn" id="cancelEditBtn" data-en="Cancel edit">取消修改</button></div>
         <div class="type-row"><div class="type-switch" role="group" aria-label="训练类型" data-en-aria="Session type"><button type="button" data-session-type="coach" data-en="Coach session">教练课</button><button type="button" data-session-type="self" data-en="Self training">自主训练</button></div><span class="type-hint" id="typeHint"></span></div>
         <div class="meta-grid" data-page-node-id="KCC1yfbZp97zkEUD2nrr61">
           <div class="meta-field" data-page-node-id="60fSyQfXVon1zBHoqrSW73"><label for="dateInput" data-en="Date" data-page-node-id="kuoeccf3t3ln65HPsLdSrf">训练日期</label><input id="dateInput" type="date" data-page-node-id="B473UpmRivcD3VF81J176w" /></div>
@@ -494,7 +495,23 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261202_v38" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <dialog class="extra-dialog rec-dialog finish-check-dialog" id="finishCheckModal" aria-labelledby="finishCheckTitle">
+      <header class="extra-header">
+        <h2 id="finishCheckTitle" data-en="Unticked sets found">还有组数没打 ✓</h2>
+        <button class="extra-close" id="closeFinishCheckModal" aria-label="关闭检查弹窗" data-en-aria="Close">×</button>
+      </header>
+      <div class="rec-dialog-body">
+        <p class="rec-context-note" id="finishCheckSummary"></p>
+        <div class="finish-check-list" id="finishCheckList"></div>
+        <div class="finish-check-actions">
+          <button type="button" class="extra-primary" id="finishAutoTickBtn">✓ 自动全打勾并保存</button>
+          <button type="button" class="finish-fix-btn" id="finishGoFixBtn">✏️ 回去修正 / 补填</button>
+          <button type="button" class="finish-asis-btn" id="finishSaveAsIsBtn">保持原样直接保存（未打 ✓ 不计容量）</button>
+        </div>
+      </div>
+    </dialog>
+
+    <link rel="stylesheet" href="workout-extras.css?v=20261212_v41" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js"></script>
     <script src="vault-presets.js"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -806,10 +823,22 @@
       const STRENGTH_MET = 5.0;
       function estimatedCalories() { const minutes = Number(state.current.duration) || 0; const weight = Number(state.profile && state.profile.weight) || 0; if (!minutes || !weight) return ''; return Math.max(1, Math.round(STRENGTH_MET * weight * (minutes / 60))); }
       function completedSets() { return state.current.exercises.reduce((sum, exercise) => sum + exercise.sets.filter(set => set.done).length, 0); }
+      function isEditingSession() { return Number.isInteger(state.current?.editingIdx) && Boolean(state.sessions[state.current.editingIdx]); }
+      function renderEditingBanner() {
+        const banner = $('editingBanner'), txt = $('editingBannerText'), finishBtn = $('finishWorkout');
+        const editing = isEditingSession();
+        if (banner) banner.hidden = !editing;
+        if (editing && txt) {
+          const orig = state.sessions[state.current.editingIdx];
+          txt.textContent = L('正在修改 ' + formatDate(orig?.date) + ' 的已保存记录 · 改完点底部「保存修改」', 'Editing saved session from ' + formatDate(orig?.date) + ' — tap Save changes below');
+        }
+        if (finishBtn) finishBtn.textContent = editing ? L('💾 保存修改', 'Save changes') : L('完成本次训练', 'Finish session');
+      }
       function render() {
         const count = coachSessions().length, selfCount = state.sessions.length - count;
         $('goalNumber').textContent = count + ' / 20'; $('goalMeter').style.width = Math.min(count / 20 * 100, 100) + '%'; $('goalCaption').textContent = (count ? L('还差 ' + Math.max(20 - count, 0) + ' 次教练课', Math.max(20 - count, 0) + ' more coach sessions to go') : L('完成一次教练课后，再记为 1 次', 'Each coach session you finish counts as 1')) + (selfCount ? L(' · 另有自主训练 ' + selfCount + ' 次', ' · plus ' + selfCount + ' self-training') : '');
         renderTypeSwitch();
+        renderEditingBanner();
         $('dateInput').value = state.current.date || ''; $('durationInput').value = state.current.duration || ''; $('weightInput').value = state.profile.weight || ''; $('caloriesInput').value = estimatedCalories(); $('notesInput').value = state.current.notes || ''; $('volumeDisplay').value = totalVolume() ? totalVolume().toLocaleString() + ' kg' : '—';
         renderExercises(); renderHistory(); renderAi(); renderReport(); renderDraftStatus(); updateVaultBadge(); renderBackupCaption(); renderWeightField(); tickDuration();
         if (typeof updateRecommendButtons === 'function') updateRecommendButtons();
@@ -1372,8 +1401,11 @@
           const statText = session.volume
             ? Number(session.volume).toLocaleString() + ' kg' + (sec ? L(' · 计时 ' + sec + 's', ' · ' + sec + 's') : '')
             : (sec ? L('计时 ' + sec + 's', sec + 's timed') : L('容量未填', 'No volume'));
-          return '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + statText + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p><div class="history-card-actions"><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>';
+          return '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + statText + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p><div class="history-card-actions"><button type="button" class="history-edit-btn" data-edit-index="' + index + '">' + icon('edit') + ' ' + L('修改', 'Edit') + '</button><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>';
         }).join('') : '<div class="history-empty">' + L('完成并保存一次训练后，真实记录会显示在这里。', 'Your real sessions appear here once you finish and save one.') + '</div>';
+        $('historyList').querySelectorAll('[data-edit-index]').forEach(btn => {
+          btn.addEventListener('click', () => editSavedSession(Number(btn.dataset.editIndex)));
+        });
         $('historyList').querySelectorAll('[data-share-index]').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.shareIndex);
@@ -1388,11 +1420,55 @@
             if (!target) return;
             if (!window.confirm(isSelf(target) ? L('删除 ' + formatDate(target.date) + ' 这条自主训练记录？删除后无法恢复。', 'Delete the self-training session on ' + formatDate(target.date) + '? This can’t be undone.') : L('删除 ' + formatDate(target.date) + ' 这条训练记录？删除后无法恢复，20 次进度也会相应减少。', 'Delete the session on ' + formatDate(target.date) + '? This can’t be undone and your 20-session progress drops by one.'))) return;
             state.sessions.splice(idx, 1);
+            if (Number.isInteger(state.current?.editingIdx)) {
+              if (state.current.editingIdx === idx) delete state.current.editingIdx;
+              else if (state.current.editingIdx > idx) state.current.editingIdx -= 1;
+            }
             saveState();
             render();
             showToast(L('已删除该条记录', 'Session deleted'));
           });
         });
+      }
+      function editSavedSession(idx) {
+        const session = state.sessions[idx];
+        if (!session) return;
+        if (draftHasContent() && (!isEditingSession() || state.current.editingIdx !== idx)) {
+          if (!window.confirm(L('当前草稿里还有内容，载入这条历史记录进行修改会替换当前草稿。\n\n确定载入修改吗？', 'Loading this session for editing will replace your current draft. Continue?'))) return;
+        }
+        state.current = {
+          date: session.date || localDateStr(),
+          duration: String(session.duration || ''),
+          durationManual: Boolean(String(session.duration || '').trim()),
+          calories: String(session.calories || ''),
+          notes: session.notes || '',
+          type: session.type === 'self' ? 'self' : 'coach',
+          editingIdx: idx,
+          exercises: (session.exercises || []).map(ex => ({
+            ...JSON.parse(JSON.stringify(ex)),
+            id: ex.id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random())),
+            prefillDone: true,
+            sets: (ex.sets && ex.sets.length ? ex.sets : [{ weight: '', reps: '', seconds: '', done: false }]).map(s => ({
+              weight: String(s.weight ?? ''),
+              reps: String(s.reps ?? ''),
+              seconds: String(s.seconds ?? ''),
+              done: Boolean(s.done)
+            }))
+          }))
+        };
+        state.aiSummary = session.aiSummary || '';
+        saveState();
+        render();
+        $('session-heading')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        showToast(L('已载入该条记录，修正后点底部「保存修改」', 'Loaded for editing — tap “Save changes” when ready'));
+      }
+      function cancelEditSession() {
+        if (!isEditingSession()) return;
+        state.current = blankState().current;
+        state.aiSummary = '';
+        saveState();
+        render();
+        showToast(L('已取消修改，原训练记录保持不变', 'Edit canceled — original session unchanged'));
       }
       function buildLocalReviewData() {
         const source = summarySource();
@@ -1621,6 +1697,11 @@
         }
       });
       function clearDraft() {
+        if (isEditingSession()) {
+          if (!window.confirm(L('确定取消修改当前历史记录吗？原本已保存的记录不会被改动。', 'Exit editing this saved session? The original saved record will stay unchanged.'))) return;
+          cancelEditSession();
+          return;
+        }
         if (!draftHasContent()) { showToast(L('当前没有草稿内容', 'Nothing in the draft')); return; }
         const draftVideos = (state.current.exercises || []).reduce((sum, exercise) => sum + (exercise.videos || []).length, 0);
         if (!window.confirm(L('确定清空本次未保存的草稿吗？已经保存过的训练记录不受影响。', 'Clear the unsaved draft? Saved sessions are not affected.') + (draftVideos ? '\n\n' + L('本次录的 ' + draftVideos + ' 段动作视频也会一起删除。', 'The ' + draftVideos + ' form video(s) recorded in this draft will be deleted too.') : ''))) return;
@@ -1630,17 +1711,121 @@
         render();
         showToast(L('草稿已清空，可以重新开始', 'Draft cleared — start fresh'));
       }
-      function finishWorkout() {
-        tickDuration(); // 结束时间就是点「完成本次训练」的这一刻
-        syncMeta();
-        const validExercises = state.current.exercises.filter(exercise => exercise.name.trim() || exercise.sets.some(set => set.weight || set.reps || set.seconds));
-        if (!validExercises.length) { showToast(L('先添加至少一个真实动作', 'Add at least one real exercise first')); return; }
-        if (validExercises.some(exercise => !exercise.name.trim())) { showToast(L('请给每个动作填写名称', 'Please name every exercise')); return; }
-        // 容量和计时只算打 ✓ 的组。保存前提醒一次"填了数却没打勾"的组，免得忘了点完成、整次容量被算成 0。
-        const unticked = validExercises.reduce((sum, exercise) => sum + exercise.sets.filter(set => !set.done && (String(set.weight || '').trim() || String(set.reps || '').trim() || String(set.seconds || '').trim())).length, 0);
-        if (unticked && window.confirm(L('有 ' + unticked + ' 组填了重量/次数/秒数但没打 ✓。\n\n「确定」= 全部标记为完成，计入统计\n「取消」= 保持原样，只统计已打 ✓ 的组', unticked + ' set(s) have values entered but are not ticked ✓.\n\nOK = mark them done and count them\nCancel = keep as is; only ticked sets count'))) {
-          validExercises.forEach(exercise => exercise.sets.forEach(set => { if (String(set.weight || '').trim() || String(set.reps || '').trim() || String(set.seconds || '').trim()) set.done = true; }));
+      const setHasAnyValue = set => Boolean(String(set?.weight || '').trim() || String(set?.reps || '').trim() || String(set?.seconds || '').trim());
+      function collectFinishIssues(validExercises) {
+        const untickedGroups = [];
+        const emptyExercises = [];
+        let untickedCount = 0;
+        validExercises.forEach(ex => {
+          const timed = isTimedEx(ex);
+          const setsInfo = [];
+          (ex.sets || []).forEach((set, idx) => {
+            if (!set.done && setHasAnyValue(set)) {
+              untickedCount += 1;
+              const desc = timed
+                ? (String(set.seconds || '').trim() || '—') + 's'
+                : (String(set.weight || '').trim() || '—') + '×' + (String(set.reps || '').trim() || '—');
+              setsInfo.push(L('第' + (idx + 1) + '组 ', '#' + (idx + 1) + ' ') + desc);
+            }
+          });
+          if (setsInfo.length) {
+            untickedGroups.push({ ex, setsInfo });
+          } else if (String(ex.name || '').trim() && !(ex.sets || []).some(s => s.done || setHasAnyValue(s))) {
+            emptyExercises.push(ex);
+          }
+        });
+        return { untickedCount, untickedGroups, emptyExercises };
+      }
+      function focusExerciseToFix(targetEx) {
+        if (!targetEx) return;
+        const card = document.querySelector('[data-exercise="' + targetEx.id + '"]');
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'auto', block: 'center' });
+        card.classList.add('just-moved');
+        setTimeout(() => card.classList.remove('just-moved'), 1400);
+      }
+      function openFinishCheckModal() {
+        const dialog = $('finishCheckModal');
+        const validExercises = (state.current.exercises || []).filter(exercise => exercise.name.trim() || exercise.sets.some(setHasAnyValue));
+        const { untickedCount, untickedGroups, emptyExercises } = collectFinishIssues(validExercises);
+        if (!dialog || (!untickedCount && !emptyExercises.length)) return false;
+        const summaryEl = $('finishCheckSummary');
+        const listEl = $('finishCheckList');
+        const autoBtn = $('finishAutoTickBtn');
+        const fixBtn = $('finishGoFixBtn');
+        const asIsBtn = $('finishSaveAsIsBtn');
+        const editing = isEditingSession();
+        if ($('finishCheckTitle')) {
+          $('finishCheckTitle').textContent = untickedCount
+            ? L('还有组数没打 ✓', 'Unticked sets found')
+            : L('有动作还没填组数', 'Exercises with no sets logged');
         }
+        if (summaryEl) {
+          summaryEl.textContent = untickedCount
+            ? L('有 ' + untickedCount + ' 组已填数字但没打 ✓（太累忘了点也没关系，点绿键直接帮你全打勾再保存；或者点「回去修正」返回改一下）：', untickedCount + ' logged set(s) are not ticked ✓. Auto-tick them all and save, or go back to fix:')
+            : L('有 ' + emptyExercises.length + ' 个动作还没填任何重量/次数/秒数，你可以回去补填或删掉，也可以直接保存：', emptyExercises.length + ' exercise(s) have no numbers logged yet. Go back to edit/remove or save as is:');
+        }
+        const itemsHtml = untickedGroups.map(g =>
+          '<button type="button" class="finish-check-item" data-fix-ex="' + escapeHtml(g.ex.id) + '">' +
+            '<div class="finish-check-item-head"><strong>' + escapeHtml(g.ex.name || L('未命名动作', 'Untitled')) + '</strong><span class="finish-check-badge">' + L('未打 ✓', 'Unticked') + '</span></div>' +
+            '<div class="finish-check-item-sub">' + escapeHtml(g.setsInfo.join(' · ')) + '</div>' +
+          '</button>'
+        ).concat(emptyExercises.map(ex =>
+          '<button type="button" class="finish-check-item empty-warn" data-fix-ex="' + escapeHtml(ex.id) + '">' +
+            '<div class="finish-check-item-head"><strong>' + escapeHtml(ex.name) + '</strong><span class="finish-check-badge warn">' + L('未填组数', 'Empty') + '</span></div>' +
+            '<div class="finish-check-item-sub">' + L('点此定位去补填或点 × 删除该动作', 'Tap to jump there and log or delete') + '</div>' +
+          '</button>'
+        )).join('');
+        if (listEl) {
+          listEl.innerHTML = itemsHtml;
+          listEl.querySelectorAll('[data-fix-ex]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              dialog.close();
+              const target = (state.current.exercises || []).find(ex => ex.id === btn.dataset.fixEx);
+              focusExerciseToFix(target);
+            });
+          });
+        }
+        if (autoBtn) {
+          autoBtn.hidden = untickedCount === 0;
+          autoBtn.textContent = editing
+            ? L('✓ 自动全打勾并保存修改', '✓ Auto-tick all & save changes')
+            : L('✓ 自动全打勾并保存', '✓ Auto-tick all & save');
+          autoBtn.onclick = () => {
+            (state.current.exercises || []).forEach(ex => (ex.sets || []).forEach(set => {
+              if (!set.done && setHasAnyValue(set)) set.done = true;
+            }));
+            saveState();
+            dialog.close();
+            commitWorkoutSave();
+          };
+        }
+        if (fixBtn) {
+          fixBtn.textContent = L('✏️ 回去修正 / 补填', '✏️ Go back & fix');
+          fixBtn.onclick = () => {
+            dialog.close();
+            const firstTarget = untickedGroups[0]?.ex || emptyExercises[0];
+            focusExerciseToFix(firstTarget);
+          };
+        }
+        if (asIsBtn) {
+          asIsBtn.textContent = untickedCount
+            ? L('保持原样直接保存（未打 ✓ 不计容量）', 'Save as is (unticked not counted)')
+            : L('忽略空动作，直接保存', 'Save anyway');
+          asIsBtn.onclick = () => {
+            dialog.close();
+            commitWorkoutSave();
+          };
+        }
+        if (!dialog.open) dialog.showModal();
+        return true;
+      }
+      function commitWorkoutSave() {
+        tickDuration(); // 结束时间就是确认保存的这一刻
+        syncMeta();
+        const validExercises = state.current.exercises.filter(exercise => exercise.name.trim() || exercise.sets.some(setHasAnyValue));
+        if (!validExercises.length) { showToast(L('先添加至少一个真实动作', 'Add at least one real exercise first')); return; }
+        const editIdx = isEditingSession() ? state.current.editingIdx : -1;
         const savedSession = {
           date: state.current.date,
           duration: state.current.duration,
@@ -1664,7 +1849,8 @@
           }),
           aiSummary: state.aiSummary
         };
-        state.sessions.unshift(savedSession);
+        if (editIdx >= 0) state.sessions.splice(editIdx, 1, savedSession);
+        else state.sessions.unshift(savedSession);
         sortSessions(state.sessions);
         try { localStorage.setItem(SESSION_TYPE_KEY, savedSession.type); } catch (e) {}
 
@@ -1702,7 +1888,18 @@
         state.aiSummary = '';
         saveState();
         render();
-        showToast(isSelf(savedSession) && !syncedCount ? L('自主训练已保存（不计入 20 次）', 'Self training saved (not counted toward the 20)') : syncedCount ? L('训练已保存！已同步 ' + syncedCount + ' 条教学要领至动作宝典', 'Session saved! ' + syncedCount + ' cue(s) synced to your playbook') : L('本次训练已保存！点击顶部【分享给教练】', 'Session saved! Tap “Share with coach” at the top'));
+        showToast(editIdx >= 0
+          ? L('已保存对该条训练记录的修改', 'Session changes saved')
+          : isSelf(savedSession) && !syncedCount ? L('自主训练已保存（不计入 20 次）', 'Self training saved (not counted toward the 20)') : syncedCount ? L('训练已保存！已同步 ' + syncedCount + ' 条教学要领至动作宝典', 'Session saved! ' + syncedCount + ' cue(s) synced to your playbook') : L('本次训练已保存！点击顶部【分享给教练】', 'Session saved! Tap “Share with coach” at the top'));
+      }
+      function finishWorkout() {
+        tickDuration(); // 结束时间就是点「完成本次训练」的这一刻
+        syncMeta();
+        const validExercises = state.current.exercises.filter(exercise => exercise.name.trim() || exercise.sets.some(setHasAnyValue));
+        if (!validExercises.length) { showToast(L('先添加至少一个真实动作', 'Add at least one real exercise first')); return; }
+        if (validExercises.some(exercise => !exercise.name.trim())) { showToast(L('请给每个动作填写名称', 'Please name every exercise')); return; }
+        if (openFinishCheckModal()) return;
+        commitWorkoutSave();
       }
       function summarySource() { if (state.current.exercises.length) return { ...state.current, volume:totalVolume(), completedSets:completedSets() }; return state.sessions[0] || null; }
       async function generateSummary() { syncMeta(); syncAiConfig(); const source = summarySource(); if (!source || !source.exercises?.length) { showToast(L('先添加真实训练内容', 'Add real workout data first')); return; } const config = activeAiConfig(); const key = $('aiKey').value.trim(); if (!config.endpoint) { showToast(L('请先填写接口地址', 'Enter the endpoint first')); return; } if (aiConfig.mode === 'remote' && !key) { showToast(L('请先配置 API Key', 'Set your API key first')); document.querySelector('.ai-settings').open = true; $('aiKey').focus(); return; } const button = $('generateSummary'); button.disabled = true; button.innerHTML = L('生成中…', 'Generating…'); $('aiOutput').hidden = false; $('aiContent').textContent = L('正在根据你的真实记录整理…', 'Summarizing your actual log…'); const prompt = I18N.mode === 'en' ? 'Based on the following real strength-training log, write a concise, objective summary in English. Do not invent exercises, weights, reps or feelings that were not provided; write "not recorded" for missing data. Use four sections: 1. Overview; 2. Completion; 3. Worth keeping; 4. Focus for next time. No medical diagnosis, and do not prescribe a full training plan.\n\nWorkout log: ' + JSON.stringify(source) : '请根据以下真实力量训练记录，生成一份简洁、客观、中文的训练总结。不要编造未提供的动作、重量、次数或身体感受；缺少的数据就明确写“未记录”。用四段输出：1. 本次训练概览；2. 完成情况；3. 值得保持；4. 下一次可关注。不要做医疗诊断，不要擅自安排完整训练计划。' + '\n\n训练记录：' + JSON.stringify(source); try { const response = await fetch(config.endpoint, { method:'POST', headers:{'Content-Type':'application/json', ...(aiConfig.mode === 'remote' && key ? {Authorization:'Bearer ' + key} : {})}, body:JSON.stringify({model:config.model || (aiConfig.mode === 'local' ? 'deepseek-r1:7b' : 'deepseek-v4-flash'), messages:[{role:'system',content:I18N.mode === 'en' ? 'You are a careful workout-log assistant. Summarize only the data the user provides.' : '你是一个谨慎的训练日志分析助手，只总结用户提供的数据。'},{role:'user',content:prompt}], temperature:0.3}) }); const data = await response.json(); if (!response.ok) throw new Error(data.error?.message || L('模型服务返回错误', 'Model service returned an error')); const rawContent = data.choices?.[0]?.message?.content || data.choices?.[0]?.text; // deepseek-r1 等推理模型会把思考过程包在 <think> 里一起返回，只保留结论
@@ -2448,6 +2645,14 @@
           if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $('recommendModal').close();
         }
       });
+      $('closeFinishCheckModal')?.addEventListener('click', () => $('finishCheckModal')?.close());
+      $('finishCheckModal')?.addEventListener('click', event => {
+        if (event.target === $('finishCheckModal')) {
+          const box = $('finishCheckModal').getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $('finishCheckModal').close();
+        }
+      });
+      $('cancelEditBtn')?.addEventListener('click', cancelEditSession);
       $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
       if (typeof document.modelContext?.registerTool === 'function') { document.modelContext.registerTool({ name:'read_workout_log', title:'读取训练日志', description:'读取当前训练草稿和已保存的真实训练记录。', inputSchema:{type:'object',properties:{},additionalProperties:false}, annotations:{readOnlyHint:true,untrustedContentHint:true}, execute(){ return { completedCount:state.sessions.length, current:state.current, sessions:state.sessions.slice(0,10) }; } }); document.modelContext.registerTool({ name:'save_workout_session', title:'保存训练记录', description:'保存一条由用户提供的真实训练记录。不会创建预设动作或虚构数据。', inputSchema:{type:'object',properties:{date:{type:'string'},duration:{type:'string'},calories:{type:'string'},notes:{type:'string'},exercises:{type:'array'}},required:['exercises'],additionalProperties:false}, annotations:{readOnlyHint:false,untrustedContentHint:false}, execute(input){ if(!Array.isArray(input.exercises)||!input.exercises.length) throw new Error('至少需要一个真实动作'); const session={date:String(input.date||''),duration:String(input.duration||''),calories:String(input.calories||''),notes:String(input.notes||''),volume:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).reduce((a,set)=>a+(Number(set.weight)||0)*(Number(set.reps)||0),0),0),completedSets:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).filter(set=>set.done).length,0),exercises:input.exercises}; state.sessions.unshift(session); sortSessions(state.sessions); saveState(); render(); return {status:'saved',completedCount:state.sessions.length}; } }); }
       applyBuiltinSeed();
@@ -2457,6 +2662,7 @@
         renderAiConfig();
         render();
         if ($('recommendModal')?.open) openRecommendModal();
+        if ($('finishCheckModal')?.open) openFinishCheckModal();
         if ($('coachViewer') && !$('coachViewer').hidden) checkAndRenderViewer();
       });
     </script>
