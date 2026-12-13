@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v46 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v47 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -344,15 +344,22 @@
 
       <section class="feel-card" id="bodyFeedbackCard" aria-labelledby="feel-heading">
         <div class="feel-head">
-          <strong id="feel-heading" data-en="Body Feel &amp; Symmetry">身体感受与对称度</strong>
+          <div>
+            <strong id="feel-heading" data-en="Post-Session Body Response">本次练后整体感受</strong>
+            <p class="feel-sub" data-en="Log after finishing: which muscles felt pumped/sore, balance &amp; joint comfort — helps tailor next session's picks and cues.">整套练完后记一下：今天哪里更有酸胀感、稳不稳，用来侧面判断状态并生成下一次改进建议。</p>
+          </div>
           <span class="feel-local-tag" data-en="Local only · private">仅存本机 · 不外传</span>
         </div>
         <div class="feel-row">
-          <span class="feel-row-label" data-en="L/R Balance">左右对称</span>
+          <span class="feel-row-label" data-en="Soreness / Pump">练后哪里更酸</span>
+          <div class="feel-chips" id="feelSoreChips"></div>
+        </div>
+        <div class="feel-row">
+          <span class="feel-row-label" data-en="Stability &amp; Balance">稳定与平衡</span>
           <div class="feel-chips" id="feelSymChips"></div>
         </div>
         <div class="feel-row">
-          <span class="feel-row-label" data-en="Joint comfort">部位感受</span>
+          <span class="feel-row-label" data-en="Joint comfort">关节信号</span>
           <div class="feel-chips" id="feelAreaChips"></div>
         </div>
       </section>
@@ -571,8 +578,8 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261213_v46" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
-    <script src="catalog-data.js"></script>
+    <link rel="stylesheet" href="workout-extras.css?v=20261213_v47" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <script src="catalog-data.js?v=20261213_v47"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
     <script src="machines-data.js?v=20261202_v38"></script>
@@ -763,8 +770,8 @@
       function sessionSeconds(session) {
         return (session?.exercises || []).reduce((sum, ex) => sum + exerciseSeconds(ex), 0);
       }
-      const blankExercise = () => ({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), name: '', tips: '', metricType: '', sets: [{ weight: '', reps: '', seconds: '', done: false }] });
-      const blankState = () => ({ profile: { weight: '' }, current: { date: localDateStr(), duration: '', calories: '', notes: '', feel: { sym: '', areas: [] }, exercises: [] }, sessions: [], aiSummary: '' });
+      const blankExercise = () => ({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), name: '', tips: '', metricType: '', sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false })) });
+      const blankState = () => ({ profile: { weight: '' }, current: { date: localDateStr(), duration: '', calories: '', notes: '', feel: { sore: [], sym: '', areas: [] }, exercises: [] }, sessions: [], aiSummary: '' });
       let state = loadState();
       let aiConfig = loadAiConfig();
       let reportView = 'history';
@@ -1436,7 +1443,7 @@
       let lastRecPlanKey = '';
       let recBatchIndex = 0;
       let draftPrefs = null;
-      function scoreCatalogIdForPrefs(id, prefs, catalog) {
+      function scoreCatalogIdForPrefs(id, prefs, catalog, dynProfile) {
         const item = (catalog || []).find(c => c.id === id);
         if (!item) return -99999;
         const eq = String(item.equipment || '').toLowerCase();
@@ -1459,17 +1466,38 @@
           if (POSTURE_PRIORITY_IDS.has(id)) score += 260;
           if (POSTURE_DEPRIORITIZED_IDS.has(id)) score -= 180;
         }
+        if (dynProfile) {
+          if (dynProfile.needAnkleCore) {
+            if (['1387', '0409', '0276', '3013', '3561'].includes(id)) score += 160;
+            if (['0410', '0768', '0054'].includes(id)) score -= 90;
+          }
+          if (dynProfile.quadDominant) {
+            if (['0432', '1757', '0756', '0196'].includes(id)) score += 150;
+            if (['1760', '0770', '0043', '0413'].includes(id)) score -= 160;
+          }
+          if (dynProfile.needWristSafe) {
+            if (['0576', '0596', '0155', '0154', '0588'].includes(id)) score += 140;
+            if (['0289', '0314', '0662'].includes(id)) score -= 160;
+          }
+          if (dynProfile.needLowBackSafe) {
+            if (['0276', '0756', '0588', '3013'].includes(id)) score += 140;
+            if (['0432', '0761'].includes(id)) score -= 120;
+          }
+          if (dynProfile.needNeckPosture && ['0154', '0383', '0359'].includes(id)) score += 140;
+          if (dynProfile.needLrBalance && ['1757', '0292', '0359', '0410', '3561', '1387'].includes(id)) score += 120;
+        }
         return score;
       }
       function selectPlanIds(plan, batchOffset, prefs) {
         const p = prefs || loadPrefs();
+        const dyn = typeof computeDynamicFeedbackProfile === 'function' ? computeDynamicFeedbackProfile() : null;
         const catalog = window.WORKOUT_CATALOG || [];
         const slots = plan?.slots || [];
         const used = new Set();
         return slots.map(slotIds => {
-          const ranked = [...slotIds].sort((a, b) => scoreCatalogIdForPrefs(b, p, catalog) - scoreCatalogIdForPrefs(a, p, catalog));
-          const positive = ranked.filter(id => scoreCatalogIdForPrefs(id, p, catalog) > 0);
-          const pool = positive.length ? positive : ranked.filter(id => scoreCatalogIdForPrefs(id, p, catalog) > -10000);
+          const ranked = [...slotIds].sort((a, b) => scoreCatalogIdForPrefs(b, p, catalog, dyn) - scoreCatalogIdForPrefs(a, p, catalog, dyn));
+          const positive = ranked.filter(id => scoreCatalogIdForPrefs(id, p, catalog, dyn) > 0);
+          const pool = positive.length ? positive : ranked.filter(id => scoreCatalogIdForPrefs(id, p, catalog, dyn) > -10000);
           const safePool = pool.length ? pool : ranked;
           const start = safePool.length ? ((Number(batchOffset) || 0) % safePool.length) : 0;
           for (let step = 0; step < safePool.length; step++) {
@@ -1510,10 +1538,14 @@
         const suggestedKey = pickInitialPlanKey();
         const last = state.sessions[0];
         const lastMuscles = last ? dayMuscleLabels([last]).fullText : '';
+        const dyn = computeDynamicFeedbackProfile();
         if (note) {
-          note.textContent = last
-            ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已按个人偏好为你标出优先建议；也可自选部位：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
-            : L('选一个今天想练的方向，马上按你的器械偏好配好 4 个动作（之后还能点「换一批」微调）：', 'Choose what you want to train today and we’ll queue 4 exercises matched to your gear:');
+          const baseNote = last
+            ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已按个人偏好为你标出优先建议：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
+            : L('选一个今天想练的方向，马上按你的器械偏好配好动作（每个动作默认 4 组）：', 'Choose what you want to train today and we’ll queue exercises (4 sets each):');
+          note.textContent = dyn.hasAnyAdaptation
+            ? baseNote + L(' · 已结合近期身体反馈动态微调动作权重', ' · Dynamically tuned from recent feedback')
+            : baseNote;
         }
         const catalog = window.WORKOUT_CATALOG || [];
         const namesById = catalogNamesMap();
@@ -1649,7 +1681,7 @@
             metricType: timed ? 'seconds' : 'reps',
             isRecommended: true,
             userEdited: false,
-            sets: Array.from({ length: 3 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
+            sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
           });
         });
         state.current.exercises = kept.concat(generated);
@@ -1668,6 +1700,13 @@
         });
         return out;
       }
+      const EX_FEEL_TAGS = [
+        ['hit', '发力很准', 'Great mind-muscle', 'good'],
+        ['wobbly', '站不稳/晃', 'Wobbly', 'warn'],
+        ['forefoot', '前脚掌不着地', 'Forefoot lifts', 'warn'],
+        ['lr_diff', '左右不均', 'Uneven L/R', 'warn'],
+        ['joint', '腕/腰/膝代偿', 'Joint strain', 'warn']
+      ];
       function renderExercises() {
         updateRecommendButtons();
         if (!state.current.exercises.length) {
@@ -1710,6 +1749,10 @@
             '</div>';
           }).join('');
           const canSwipeHint = (exercise.sets || []).length > 1;
+          const exFeelList = Array.isArray(exercise.feelTags) ? exercise.feelTags : [];
+          const exFeelHtml = '<div class="ex-feel-row"><span class="ex-feel-label">' + L('动作反馈', 'Feel') + '</span><div class="ex-feel-chips">' + EX_FEEL_TAGS.map(([k, zh, en, tone]) =>
+            '<button type="button" class="ex-feel-chip is-' + tone + (exFeelList.includes(k) ? ' active' : '') + '" data-action="ex-feel" data-ex-feel="' + k + '">' + escapeHtml(L(zh, en)) + '</button>'
+          ).join('') + '</div></div>';
           return '<article class="exercise' + (isFilteredOut ? ' is-filtered-out' : '') + '" data-exercise="' + exercise.id + '">' +
             '<div class="exercise-head">' +
               '<div class="exercise-index">' + String(exerciseIndex + 1).padStart(2,'0') + '</div>' +
@@ -1730,6 +1773,7 @@
             '</div>' +
             setsHead + setsRows +
             '<div class="set-actions"><div class="set-actions-left"><button type="button" class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button>' + (canSwipeHint ? '<span class="swipe-hint">' + L('左右滑可删组', 'Swipe set to delete') + '</span>' : '') + '</div><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
+            exFeelHtml +
             '<div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div>' +
           '</article>';
         }).join('') + '</div>';
@@ -1781,6 +1825,25 @@
               saveState();
             });
           }
+          card.querySelectorAll('[data-action="ex-feel"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const key = btn.dataset.exFeel;
+              const set = new Set(Array.isArray(exercise.feelTags) ? exercise.feelTags : []);
+              if (key === 'hit') {
+                if (set.has('hit')) set.delete('hit');
+                else { set.clear(); set.add('hit'); }
+              } else {
+                set.delete('hit');
+                if (set.has(key)) set.delete(key);
+                else set.add(key);
+              }
+              exercise.feelTags = [...set];
+              card.querySelectorAll('[data-action="ex-feel"]').forEach(b => b.classList.toggle('active', set.has(b.dataset.exFeel)));
+              markEdited();
+              saveState();
+              renderReview();
+            });
+          });
           card.querySelector('[data-action="move-up"]')?.addEventListener('click', () => moveExercise(exercise.id, -1));
           card.querySelector('[data-action="move-down"]')?.addEventListener('click', () => moveExercise(exercise.id, 1));
           card.querySelectorAll('[data-action="metric"]').forEach(btn => {
@@ -1970,8 +2033,17 @@
       function exerciseVolume(exercise) { if (isTimedEx(exercise)) return 0; return (exercise.sets || []).reduce((sum, set) => sum + setVolume(set), 0); }
       function updateVolumeOnly() { const volume = totalVolume(); $('volumeDisplay').value = volume ? volume.toLocaleString() + ' kg' : '—'; document.querySelectorAll('.volume').forEach((node, index) => { const ex = state.current.exercises[index]; if (ex) node.textContent = exerciseMetricLabel(ex); }); }
       function updateCaloriesOnly() { const value = estimatedCalories(); state.current.calories = String(value); $('caloriesInput').value = value; saveState(); }
+      const SORE_OPTIONS = [
+        ['glutes', '臀部更有感', 'Glutes pumped', 'good'],
+        ['quads', '大腿前侧偏酸', 'Quads tight/sore', 'warn'],
+        ['back_rear', '背/后束有感', 'Back / rear delts', 'good'],
+        ['side_delt', '肩中束酸胀', 'Side delts', 'good'],
+        ['core', '核心紧实', 'Core engaged', 'good'],
+        ['lowback_fatigue', '腰/下背略累', 'Low back tired', 'warn']
+      ];
       const SYM_OPTIONS = [
-        ['even', '左右均衡', 'L/R balanced'],
+        ['even', '稳且左右均衡', 'Steady & balanced'],
+        ['unstable', '站立略晃/飘', 'Unsteady / wobbly'],
         ['left_weak', '左侧略弱/偏', 'Left felt off'],
         ['right_weak', '右侧略弱/偏', 'Right felt off']
       ];
@@ -1979,22 +2051,73 @@
         ['ok', '全程舒适', 'Felt good'],
         ['wrist', '手腕略酸', 'Wrists'],
         ['lowback', '腰/尾骨', 'Low back'],
-        ['ankle', '脚踝/足底', 'Ankle/foot'],
+        ['ankle', '脚踝/前足不稳', 'Ankle / forefoot'],
         ['knee', '膝盖', 'Knees'],
         ['neck', '颈肩', 'Neck/shldr']
       ];
       function normalizeFeel(raw) {
+        const soreSet = new Set(SORE_OPTIONS.map(x => x[0]));
         const symSet = new Set(SYM_OPTIONS.map(x => x[0]));
         const areaSet = new Set(FEEL_AREAS.map(x => x[0]));
+        const sore = Array.isArray(raw?.sore) ? [...new Set(raw.sore.filter(k => soreSet.has(k)))] : [];
         const sym = symSet.has(raw?.sym) ? raw.sym : '';
         const areas = Array.isArray(raw?.areas) ? [...new Set(raw.areas.filter(k => areaSet.has(k)))] : [];
-        return { sym, areas };
+        return { sore, sym, areas };
+      }
+      function computeDynamicFeedbackProfile() {
+        const recent = (state.sessions || []).slice(0, 6);
+        const samples = [];
+        if ((state.current?.exercises || []).length || state.current?.feel?.sym || state.current?.feel?.areas?.length || state.current?.feel?.sore?.length) {
+          samples.push(state.current);
+        }
+        recent.forEach(s => samples.push(s));
+        const flagSet = new Set();
+        const flaggedMap = new Map();
+        samples.forEach((sess, sIdx) => {
+          const f = normalizeFeel(sess?.feel);
+          f.sore.forEach(k => flagSet.add('sore:' + k));
+          if (f.sym) flagSet.add('sym:' + f.sym);
+          f.areas.forEach(k => { if (k !== 'ok') flagSet.add('area:' + k); });
+          (sess?.exercises || []).forEach(ex => {
+            const tags = Array.isArray(ex?.feelTags) ? ex.feelTags.filter(t => t !== 'hit') : [];
+            tags.forEach(t => flagSet.add('ex:' + t));
+            if (sIdx === 0 && tags.length && ex.name) {
+              flaggedMap.set(ex.name, tags);
+            }
+          });
+        });
+        return {
+          needAnkleCore: flagSet.has('ex:forefoot') || flagSet.has('ex:wobbly') || flagSet.has('area:ankle') || flagSet.has('sym:unstable'),
+          quadDominant: flagSet.has('sore:quads') && !flagSet.has('sore:glutes'),
+          needWristSafe: flagSet.has('area:wrist'),
+          needLowBackSafe: flagSet.has('area:lowback') || flagSet.has('sore:lowback_fatigue') || flagSet.has('ex:joint'),
+          needNeckPosture: flagSet.has('area:neck'),
+          needLrBalance: flagSet.has('ex:lr_diff') || flagSet.has('sym:left_weak') || flagSet.has('sym:right_weak'),
+          flaggedExercises: [...flaggedMap.entries()].map(([name, tags]) => ({ name, tags })),
+          hasAnyAdaptation: flagSet.has('ex:forefoot') || flagSet.has('ex:wobbly') || flagSet.has('area:ankle') || flagSet.has('sym:unstable') ||
+            (flagSet.has('sore:quads') && !flagSet.has('sore:glutes')) || flagSet.has('area:wrist') || flagSet.has('area:lowback') ||
+            flagSet.has('sore:lowback_fatigue') || flagSet.has('area:neck') || flagSet.has('ex:lr_diff') || flagSet.has('sym:left_weak') || flagSet.has('sym:right_weak')
+        };
       }
       function renderBodyFeedback() {
-        const symWrap = $('feelSymChips'), areaWrap = $('feelAreaChips');
+        const soreWrap = $('feelSoreChips'), symWrap = $('feelSymChips'), areaWrap = $('feelAreaChips');
         if (!symWrap || !areaWrap) return;
         const feel = normalizeFeel(state.current.feel);
         state.current.feel = feel;
+        if (soreWrap) {
+          soreWrap.innerHTML = SORE_OPTIONS.map(([k, zh, en, tone]) =>
+            '<button type="button" class="feel-chip is-' + tone + (feel.sore.includes(k) ? ' active' : '') + '" data-feel-sore="' + k + '">' + escapeHtml(L(zh, en)) + '</button>'
+          ).join('');
+          soreWrap.querySelectorAll('[data-feel-sore]').forEach(btn => btn.addEventListener('click', () => {
+            const k = btn.dataset.feelSore;
+            const set = new Set(state.current.feel.sore || []);
+            if (set.has(k)) set.delete(k); else set.add(k);
+            state.current.feel.sore = [...set];
+            saveState();
+            renderBodyFeedback();
+            renderReview();
+          }));
+        }
         symWrap.innerHTML = SYM_OPTIONS.map(([k, zh, en]) =>
           '<button type="button" class="feel-chip' + (feel.sym === k ? ' active' : '') + '" data-feel-sym="' + k + '">' + escapeHtml(L(zh, en)) + '</button>'
         ).join('');
@@ -2028,6 +2151,10 @@
       function feelSummaryTags(feel) {
         const f = normalizeFeel(feel);
         const out = [];
+        f.sore.forEach(s => {
+          const obj = SORE_OPTIONS.find(x => x[0] === s);
+          if (obj) out.push({ text: L(obj[1], obj[2]), tone: obj[3] });
+        });
         const symObj = SYM_OPTIONS.find(x => x[0] === f.sym);
         if (symObj) out.push({ text: L(symObj[1], symObj[2]), tone: f.sym === 'even' ? 'good' : 'warn' });
         f.areas.forEach(a => {
@@ -2116,6 +2243,75 @@
         saveState();
         render();
         showToast(L('已取消修改，原训练记录保持不变', 'Edit canceled — original session unchanged'));
+      }
+      function buildPostureInsights(source, dyn) {
+        const insights = [];
+        const named = (source?.exercises || []).filter(ex => String(ex?.name || '').trim());
+        const feel = normalizeFeel(source?.feel);
+        const ankleHits = named.filter(ex => (ex.feelTags || []).some(t => t === 'forefoot' || t === 'wobbly'));
+        if (ankleHits.length || feel.areas.includes('ankle') || feel.sym === 'unstable' || dyn?.needAnkleCore) {
+          const names = ankleHits.map(e => e.name).join('、');
+          insights.push({
+            tone: 'warn',
+            title: names
+              ? L('「' + names + '」反馈站不稳 / 前脚掌易飘', names + ' felt wobbly / forefoot lifted')
+              : L('近期下肢出现发飘 / 足底支撑偏弱信号', 'Recent foot & ankle stability signal'),
+            body: L('动作时前脚掌大脚趾球踩不住、容易晃动，说明足弓抓地与核心提前稳定还不够。下次主项可先略降重量或单手轻扶稳固物，并在开练前加 1–2 组「徒手单腿提踵」唤醒前足抓地；今日推荐已动态提升核心与足踝稳定优先级。', 'Root your big-toe ball & forefoot tripod before lifting; try slightly lighter weight or a finger touch for balance, and warm up with 1–2 sets of single-leg heel raises.'),
+            actionId: '1387',
+            actionLabel: L('＋ 加入单腿提踵激活', '＋ Add heel raise prep')
+          });
+        }
+        if (feel.sore.includes('quads') && !feel.sore.includes('glutes')) {
+          insights.push({
+            tone: 'warn',
+            title: L('练后反馈「大腿前侧偏酸」、臀部体感弱于股四头', 'Quads fatigued more than glutes'),
+            body: L('下次练臀腿已动态调低双侧深蹲比重，优先推荐「哑铃直腿硬拉、单腿硬拉、史密斯臀推、绳索髋后拉」等纯伸髋动作，蹲类放最后或减至 2–3 组。', 'Next leg session automatically prioritizes hip hinges & thrusts (RDL, single-leg RDL, Smith thrust) over squats.'),
+            actionId: '0756',
+            actionLabel: L('＋ 加入史密斯臀推', '＋ Add hip thrust')
+          });
+        }
+        if (feel.areas.includes('lowback') || feel.sore.includes('lowback_fatigue') || named.some(ex => (ex.feelTags || []).includes('joint'))) {
+          insights.push({
+            tone: 'warn',
+            title: L('出现腰/尾骨或关节代偿信号，建议先锁住腹内压', 'Core bracing & joint protection reminder'),
+            body: L('疲劳后容易由下背或关节替核心兜底。下次硬拉或臀推前先做 1 组「死虫（下背贴地慢呼气）」，推拉动作保持脊柱中立与肋骨下沉；「今日推荐」已同步减少大腰部剪切动作。', 'Pre-activate diaphragmatic bracing with Dead Bugs (1–2 sets) and keep ribs stacked before heavy hinges.'),
+            actionId: '0276',
+            actionLabel: L('＋ 加入死虫激活', '＋ Add Dead Bug prep')
+          });
+        }
+        if (feel.areas.includes('wrist') || dyn?.needWristSafe) {
+          insights.push({
+            tone: 'warn',
+            title: L('手腕出现负荷不适信号', 'Wrist comfort adjustment active'),
+            body: L('已动态调整推荐权重：推胸日优先推送中立握把的「器械推胸 / 蝴蝶机夹胸 / 绳索夹胸」，避开折腕撑地；握持哑铃时注意拳眼朝上、腕关节保持中立直线。', 'Neutral-grip machines & cables are now prioritized over wrist-heavy dumbbell or floor presses.')
+          });
+        }
+        if (feel.areas.includes('neck') || dyn?.needNeckPosture) {
+          insights.push({
+            tone: 'warn',
+            title: L('颈肩出现紧绷或上斜方代偿', 'Neck / upper-trap tension check'),
+            body: L('建议先沉肩远离耳朵再启动拉力，并在上肢日优先「绳索面拉 / 反向飞鸟」强化肩后束与中下斜方，帮胸廓与颈肩回到中立位。', 'Depress shoulders before pulling and add Cable Face Pulls to strengthen rear delts & lower traps.'),
+            actionId: '0154',
+            actionLabel: L('＋ 加入绳索面拉', '＋ Add face pulls')
+          });
+        }
+        const lrHits = named.filter(ex => (ex.feelTags || []).includes('lr_diff')).map(e => e.name);
+        if (lrHits.length || feel.sym === 'left_weak' || feel.sym === 'right_weak') {
+          const sideTip = feel.sym === 'left_weak' ? L('（偏弱侧：左侧）', ' (Left side focus)') : feel.sym === 'right_weak' ? L('（偏弱侧：右侧）', ' (Right side focus)') : '';
+          insights.push({
+            tone: 'info',
+            title: L('左右发力不均反馈' + sideTip, 'Left / Right balance focus' + sideTip),
+            body: L('已为您提升单侧动作权重：单腿硬拉、保加利亚分腿蹲、单臂划船全部「先练弱侧，强侧严格做同样次数」，不让强侧继续拉开差距。', 'Start unilateral sets with the weaker side first and match exact reps on the stronger side.')
+          });
+        }
+        if (!insights.length && (named.some(ex => (ex.feelTags || []).includes('hit')) || feel.areas.includes('ok') || feel.sym === 'even')) {
+          insights.push({
+            tone: 'good',
+            title: L('当前动作控制与关节舒适度良好', 'Clean control & joint comfort'),
+            body: L('发力目标清晰且身体稳定无代偿，下一次可放心按节奏稳步微调重量或次数。', 'Movement quality & stability feel solid — safe to progress gradually next session.')
+          });
+        }
+        return insights.slice(0, 4);
       }
       function buildLocalReviewData() {
         const source = summarySource();
@@ -2238,20 +2434,33 @@
         const vol = Number(source.volume) || 0;
         const muscles = dayMuscleLabels([source]).fullText;
         const doneSets = (source.exercises || []).reduce((sum, ex) => sum + (ex.sets || []).filter(s => s.done).length, 0);
-        const recentWarnCounts = {};
-        recentSessions.forEach(s => {
-          normalizeFeel(s.feel).areas.forEach(a => {
-            if (a !== 'ok') recentWarnCounts[a] = (recentWarnCounts[a] || 0) + 1;
+        const muscleSetCounts = {};
+        if (anatomy?.exerciseMuscleBreakdown) {
+          namedEx.forEach(ex => {
+            const cnt = (ex.sets || []).filter(s => s.done).length || (ex.sets || []).length || 0;
+            if (!cnt) return;
+            const bd = anatomy.exerciseMuscleBreakdown(ex);
+            bd.primary.forEach(mKey => { muscleSetCounts[mKey] = (muscleSetCounts[mKey] || 0) + cnt; });
           });
-        });
-        const topWarn = Object.entries(recentWarnCounts).sort((a, b) => b[1] - a[1])[0];
-        const topWarnObj = topWarn ? FEEL_AREAS.find(x => x[0] === topWarn[0]) : null;
+        }
+        const primaryTargetsList = Object.entries(muscleSetCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4)
+          .map(([k, setsCnt]) => ({
+            key: k,
+            name: anatomy?.muscleName ? anatomy.muscleName(k) : k,
+            sets: setsCnt
+          }));
+        const gainsList = comparisons.filter(c => c.tone === 'up').map(c => c.name + ' ' + c.diffText);
+        const newList = comparisons.filter(c => c.isNew).map(c => c.name);
+        const dynProfile = computeDynamicFeedbackProfile();
+        const insights = buildPostureInsights(source, dynProfile);
         return {
           hasSource: true, isDraft, date: source.date, muscles, vol, timedSec, doneSets,
           exCount: namedEx.length, comparisons: comparisons.slice(0, 6),
           recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast,
           feelTags: feelSummaryTags(source.feel),
-          recentFeelAlert: topWarnObj ? L('近30天有 ' + topWarn[1] + ' 次标注「' + topWarnObj[1] + '」，可结合护腕/稳控动作留意', topWarn[1] + 'x recent "' + topWarnObj[2] + '" note in 30d') : '',
+          primaryTargetsList, gainsList, newList, insights, dynProfile,
           todayMuscleLevels, todayMuscleSources, monthMuscleLevels, monthMuscleExamples
         };
       }
@@ -2361,14 +2570,50 @@
                 '</div>'
               ).join('') + '</div>'
             : '';
-          const feelBarHtml = (data.feelTags?.length || data.recentFeelAlert)
+          const targetsSummary = (data.primaryTargetsList || []).length
+            ? data.primaryTargetsList.map(t => t.name + ' ' + t.sets + L('组', 's')).join(' · ')
+            : (data.muscles || L('待标注部位', 'Untagged'));
+          const gainsSummary = (data.gainsList || []).length
+            ? data.gainsList.slice(0, 3).join(' · ')
+            : ((data.newList || []).length
+                ? L('新增解锁：', 'New lifts: ') + data.newList.slice(0, 2).join('、')
+                : L('稳步积累容量（可加组或微增负荷解锁新高）', 'Consistent output — nudge weight or reps next time'));
+          const gainsCardHtml = '<div class="review-gains-card">' +
+            '<div class="review-gain-row"><span class="review-gain-lbl">' + L('本次练了哪里', 'Targets Hit') + '</span><strong>' + escapeHtml(targetsSummary) + '</strong></div>' +
+            '<div class="review-gain-row"><span class="review-gain-lbl">' + L('本次显著提升', 'Notable Gains') + '</span><strong class="' + ((data.gainsList || []).length ? 'is-up' : '') + '">' + escapeHtml(gainsSummary) + '</strong></div>' +
+          '</div>';
+          const feelBarHtml = (data.feelTags?.length)
             ? '<div class="review-feel-bar">' +
                 (data.feelTags || []).map(t => '<span class="history-feel-pill is-' + t.tone + '">' + escapeHtml(t.text) + '</span>').join('') +
-                (data.recentFeelAlert ? '<span class="review-feel-alert">' + escapeHtml(data.recentFeelAlert) + '</span>' : '') +
               '</div>'
             : '';
-          panel.innerHTML = kpis + feelBarHtml + anatomyHtml + compHtml + pillsHtml + nextBar;
+          const insightsHtml = (data.insights || []).length
+            ? '<div class="review-insights">' +
+                '<div class="review-insights-head"><strong>' + L('动态反馈与动作改进建议', 'Dynamic Feedback & Adjustments') + '</strong></div>' +
+                data.insights.map(ins =>
+                  '<div class="review-insight-item is-' + ins.tone + '">' +
+                    '<strong>' + escapeHtml(ins.title) + '</strong>' +
+                    '<p>' + escapeHtml(ins.body) + '</p>' +
+                    (ins.actionId ? '<button type="button" class="review-insight-btn" data-insight-add="' + ins.actionId + '">' + escapeHtml(ins.actionLabel) + '</button>' : '') +
+                  '</div>'
+                ).join('') +
+              '</div>'
+            : '';
+          panel.innerHTML = kpis + gainsCardHtml + feelBarHtml + anatomyHtml + insightsHtml + compHtml + pillsHtml + nextBar;
         }
+        panel.querySelectorAll('[data-insight-add]').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.dataset.insightAdd;
+          const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === id);
+          if (!catItem) return;
+          const displayName = resolvePlanExerciseName(catItem, catalogNamesMap());
+          addArchiveExerciseToDraft({
+            name: displayName,
+            catalogId: catItem.id,
+            muscleGroup: catItem.group || '',
+            metricType: isTimedDefault(displayName) || isTimedDefault(catItem.name) ? 'seconds' : 'reps',
+            sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
+          }, localDateStr());
+        }));
         panel.querySelectorAll('[data-anat-mode]').forEach(btn => btn.addEventListener('click', () => {
           if (btn.disabled) return;
           reviewAnatomyMode = btn.dataset.anatMode === 'month' ? 'month' : 'today';
@@ -2400,7 +2645,7 @@
       function syncMeta() { state.current.date = $('dateInput').value; state.current.duration = $('durationInput').value; state.current.calories = String(estimatedCalories()); state.current.notes = $('notesInput').value; saveState(); }
       function draftHasContent() {
         const current = state.current || {};
-        const hasFeel = Boolean(current.feel?.sym || (current.feel?.areas || []).length);
+        const hasFeel = Boolean(current.feel?.sym || (current.feel?.areas || []).length || (current.feel?.sore || []).length);
         const hasMeta = Boolean(String(current.duration || '').trim()) || Boolean(String(current.notes || '').trim()) || Boolean(current.date && current.date !== blankState().current.date);
         const hasExercises = (current.exercises || []).some(exercise => String(exercise.name || '').trim() || (exercise.sets || []).some(set => String(set.weight || '').trim() || String(set.reps || '').trim() || String(set.seconds || '').trim() || set.done));
         return hasMeta || hasExercises || hasFeel;
@@ -2592,7 +2837,7 @@
           duration: state.current.duration,
           calories: state.current.calories,
           notes: state.current.notes,
-          ...(cleanFeel.sym || cleanFeel.areas.length ? { feel: cleanFeel } : {}),
+          ...(cleanFeel.sym || cleanFeel.areas.length || cleanFeel.sore.length ? { feel: cleanFeel } : {}),
           volume: totalVolume(),
           timedSeconds: validExercises.reduce((sum, ex) => sum + exerciseSeconds(ex), 0),
           completedSets: completedSets(),
@@ -3430,7 +3675,7 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261213_v46"></script>
+    <script src="workout-extras.js?v=20261213_v47"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261212_v43"></script>
     <script>

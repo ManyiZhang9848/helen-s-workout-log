@@ -87,7 +87,10 @@
       case 'biceps': add('biceps'); if (has(/hammer|reverse|zottman/)) add('forearms'); break;
       case 'triceps': add('triceps'); break;
       case 'forearms': add('forearms'); break;
-      case 'abs': add(has(/twist|oblique|side|russian|wood ?chop|windshield|rotation/) ? 'obliques' : 'abs'); break;
+      case 'abs':
+        if (m.id === '0756' || /smith hip (raise|thrust)|hip thrust/i.test(name)) add('glute_max', 'hamstrings');
+        else add(has(/twist|oblique|side|russian|wood ?chop|windshield|rotation/) ? 'obliques' : 'abs');
+        break;
       case 'abductors': add('glute_med'); break;
       case 'adductors': add('adductors'); break;
       case 'quads': add('quads'); break;
@@ -159,7 +162,8 @@
         pushP('forearms');
         break;
       case 'abs':
-        if (has(/twist|oblique|side|russian|wood ?chop|windshield|rotation/)) { pushP('obliques'); pushS('abs'); }
+        if (m.id === '0756' || /smith hip (raise|thrust)|hip thrust/i.test(name)) { pushP('glute_max'); pushS('hamstrings', 'glute_med'); }
+        else if (has(/twist|oblique|side|russian|wood ?chop|windshield|rotation/)) { pushP('obliques'); pushS('abs'); }
         else if (has(/plank/)) { pushP('abs'); pushS('obliques', 'front_delt', 'glute_max'); }
         else { pushP('abs'); pushS('obliques'); }
         break;
@@ -242,9 +246,11 @@
   function exerciseMuscleKeys(ex) {
     const own = parseMuscles(ex.muscles);
     if (own.length) return own;
-    const auto = autoMuscles(matchExercise(ex));
+    const matched = matchExercise(ex);
+    const auto = autoMuscles(matched);
     const legacy = parseGroups(ex.muscleGroup);
-    if (!legacy.length) return auto.length ? auto : inferFallbackMusclesByName(ex);
+    const fix0756 = matched && (matched.id === '0756' || /smith hip (raise|thrust)|hip thrust/i.test(matched.name || '')) && legacy.every(g => g === 'core');
+    if (!legacy.length || fix0756) return auto.length ? auto : inferFallbackMusclesByName(ex);
     const out = [];
     legacy.forEach(group => {
       const inGroup = auto.filter(key => MUSCLES[key].group === group);

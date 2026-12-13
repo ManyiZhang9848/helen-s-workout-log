@@ -484,15 +484,38 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 
 /* 身体感受与左右对称度快记（仅存本机） */
 .feel-card { margin:0 0 18px; padding:14px; border:1px solid var(--line); border-radius:18px; background:var(--panel); display:grid; gap:10px; }
-.feel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.feel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
 .feel-head strong { font-size:14px; font-weight:850; color:var(--text); }
-.feel-local-tag { padding:2px 8px; border-radius:999px; border:1px solid #35473a; background:#141b16; color:#9fb5a4; font-size:11px; font-weight:750; }
+.feel-sub { margin:4px 0 0; font-size:12px; color:var(--muted); line-height:1.45; }
+.feel-local-tag { flex-shrink:0; padding:2px 8px; border-radius:999px; border:1px solid #35473a; background:#141b16; color:#9fb5a4; font-size:11px; font-weight:750; white-space:nowrap; }
 .feel-row { display:grid; gap:6px; }
 .feel-row-label { font-size:12px; font-weight:750; color:var(--muted); }
 .feel-chips { display:flex; flex-wrap:wrap; gap:6px; }
 .feel-chip { min-height:34px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; background:#19191d; color:var(--muted); font-size:12px; font-weight:750; cursor:pointer; }
 .feel-chip.active { border-color:#fbbf24; background:#2b2212; color:#fde68a; }
-.feel-chip.is-ok.active,.feel-chip[data-feel-sym="even"].active { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.feel-chip.is-ok.active,.feel-chip.is-good.active,.feel-chip[data-feel-sym="even"].active { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.ex-feel-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; padding-top:10px; border-top:1px dashed #2e2e34; }
+.ex-feel-label { font-size:11px; font-weight:800; color:var(--muted); margin-right:2px; }
+.ex-feel-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.ex-feel-chip { border:1px solid var(--line); border-radius:999px; padding:4px 9px; background:#17171b; color:var(--muted); font-size:11px; font-weight:750; cursor:pointer; }
+.ex-feel-chip.is-good.active { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.ex-feel-chip.is-warn.active { border-color:#fbbf24; background:#2b2212; color:#fde68a; }
+.review-gains-card { display:grid; gap:6px; padding:11px 12px; border:1px solid #3c5d45; border-radius:14px; background:rgba(20,34,24,.65); }
+.review-gain-row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; font-size:12px; }
+.review-gain-lbl { color:#9fb3a3; font-weight:750; flex-shrink:0; }
+.review-gain-row strong { color:var(--text); font-weight:800; line-height:1.45; }
+.review-gain-row strong.is-up { color:var(--green); }
+.review-insights { display:grid; gap:8px; }
+.review-insights-head strong { font-size:13px; font-weight:850; color:var(--text); }
+.review-insight-item { display:grid; gap:5px; padding:11px 12px; border-radius:13px; border:1px solid #3c3c44; background:rgba(22,22,26,.85); }
+.review-insight-item.is-warn { border-color:#6e5322; background:rgba(36,27,14,.75); }
+.review-insight-item.is-info { border-color:#35516d; background:rgba(19,29,40,.75); }
+.review-insight-item.is-good { border-color:#3b6847; background:rgba(19,33,23,.75); }
+.review-insight-item strong { font-size:13px; font-weight:850; color:var(--text); }
+.review-insight-item.is-warn strong { color:#fbbf24; }
+.review-insight-item.is-good strong { color:var(--green); }
+.review-insight-item p { margin:0; font-size:12px; color:#c8d0ca; line-height:1.5; }
+.review-insight-btn { justify-self:start; border:1px solid #447652; border-radius:999px; padding:5px 11px; background:#182b1d; color:var(--green); font-size:11px; font-weight:800; cursor:pointer; }
 .history-feel-tags,.review-feel-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
 .history-feel-pill { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:750; border:1px solid #3c3c44; background:#202026; color:#d2d2d8; }
 .history-feel-pill.is-good { border-color:#3b6847; background:#15251a; color:#8ce0a2; }
