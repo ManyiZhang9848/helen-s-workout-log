@@ -553,7 +553,7 @@
     const zh = overrideName || (ex ? zhNameOf(ex, customZhNames()) : '');
     const catId = ex ? ex.id : '';
     const key = app().findVaultKey(vault, zh, catId);
-    const prevTips = vault[key]?.tips || '';
+    const prevTips = vault[key]?.tips || app().getPostureCue?.(catId, zh) || '';
     const timed = app().isTimedDefault ? (app().isTimedDefault(zh) || (ex && app().isTimedDefault(ex.name))) : false;
     const item = { ...app().blankExercise(), name: zh, catalogId: catId, muscleGroup: '', tips: prevTips, metricType: timed ? 'seconds' : '' };
     app().getState().current.exercises.push(item);

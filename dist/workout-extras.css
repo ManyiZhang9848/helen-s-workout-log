@@ -481,6 +481,23 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .muscle-anatomy-btn .icon { width:13px; height:13px; color:#6ee7b7; }
 .machine-setup strong { display:inline-flex; align-items:center; gap:4px; }
 .machine-setup strong .icon { width:13px; height:13px; color:#93c5fd; }
+
+/* 身体感受与左右对称度快记（仅存本机） */
+.feel-card { margin:0 0 18px; padding:14px; border:1px solid var(--line); border-radius:18px; background:var(--panel); display:grid; gap:10px; }
+.feel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.feel-head strong { font-size:14px; font-weight:850; color:var(--text); }
+.feel-local-tag { padding:2px 8px; border-radius:999px; border:1px solid #35473a; background:#141b16; color:#9fb5a4; font-size:11px; font-weight:750; }
+.feel-row { display:grid; gap:6px; }
+.feel-row-label { font-size:12px; font-weight:750; color:var(--muted); }
+.feel-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.feel-chip { min-height:34px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; background:#19191d; color:var(--muted); font-size:12px; font-weight:750; cursor:pointer; }
+.feel-chip.active { border-color:#fbbf24; background:#2b2212; color:#fde68a; }
+.feel-chip.is-ok.active,.feel-chip[data-feel-sym="even"].active { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.history-feel-tags,.review-feel-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
+.history-feel-pill { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:750; border:1px solid #3c3c44; background:#202026; color:#d2d2d8; }
+.history-feel-pill.is-good { border-color:#3b6847; background:#15251a; color:#8ce0a2; }
+.history-feel-pill.is-warn { border-color:#785b22; background:#261e11; color:#fbbf24; }
+.review-feel-alert { font-size:11px; color:#fbbf24; line-height:1.4; }
 @media (max-width:480px) {
   .archive-item { grid-template-columns:minmax(0,1fr); }
   .archive-item-actions { flex-direction:row; }
