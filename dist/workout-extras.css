@@ -474,6 +474,13 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .anat-tips-box p { margin:0; font-size:12px; color:var(--text); line-height:1.5; }
 .anat-add-btn { width:100%; }
 
+.rec-button,.prefs-trigger-btn,.machine-trigger-btn,.lib-switch-btn,.muscle-anatomy-btn,.anat-box-label,.extra-dialog .finish-fix-btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; }
+.anat-box-label { justify-content:flex-start; }
+.anat-box.primary .anat-box-label .icon { color:var(--green); }
+.anat-box.secondary .anat-box-label .icon { color:#93c5fd; }
+.muscle-anatomy-btn .icon { width:13px; height:13px; color:#6ee7b7; }
+.machine-setup strong { display:inline-flex; align-items:center; gap:4px; }
+.machine-setup strong .icon { width:13px; height:13px; color:#93c5fd; }
 @media (max-width:480px) {
   .archive-item { grid-template-columns:minmax(0,1fr); }
   .archive-item-actions { flex-direction:row; }

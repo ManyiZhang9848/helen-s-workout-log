@@ -276,7 +276,7 @@
   document.body.insertAdjacentHTML('beforeend',
     '<dialog class="extra-dialog" id="exerciseLibrary">' +
       '<header class="extra-header">' +
-        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines" data-en="🏋️ Switch to Machines">🏋️ 换看固定器械图鉴</button></div>' +
+        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines">' + icon('dumbbell') + ' <span data-en="Switch to Machines">换看固定器械图鉴</span></button></div>' +
         '<button class="extra-close" id="closeLibrary" aria-label="关闭动作库" data-en-aria="Close library">×</button>' +
       '</header>' +
       '<div class="library-controls"><input id="librarySearch" type="search" placeholder="中英文都能搜，例如：lat pulldown、pec deck、卧推、蝴蝶机" data-en-ph="Search EN or ZH, e.g. lat pulldown, pec deck, 卧推" aria-label="搜索动作" data-en-aria="Search exercises"><div class="library-filters"><select id="libraryMuscle" aria-label="按肌群筛选" data-en-aria="Filter by muscle">' + optionList(groups, L('全部肌群', 'All muscles')) + '</select><select id="libraryEquipment" aria-label="按器械筛选" data-en-aria="Filter by equipment">' + optionList(equipment, L('全部器械', 'All equipment')) + '</select></div><p class="library-status" id="libraryStatus"></p><button class="extra-secondary" id="libraryCustom" data-en="＋ Enter my own exercise">＋ 自己填写动作</button></div>' +
@@ -620,7 +620,7 @@
           '</div>' +
         '</div>' +
         '<div class="machine-aliases"><span>' + escapeHtml(L('常见叫法：', 'Also called: ') + (m.aliases || []).slice(0, 5).join(' / ')) + '</span></div>' +
-        '<div class="machine-setup"><strong>' + L('🛠 调节提示：', '🛠 Setup: ') + '</strong>' + escapeHtml(L(m.setupZh, m.setupEn)) + '</div>' +
+        '<div class="machine-setup"><strong>' + icon('wrench') + ' ' + L('调节提示：', 'Setup: ') + '</strong>' + escapeHtml(L(m.setupZh, m.setupEn)) + '</div>' +
         '<div class="machine-ex-list"><div class="machine-ex-head">' + L('这台机器可做的动作', 'Exercises on this machine') + '</div>' + exHtml + '</div>' +
       '</article>';
     }).join('');
@@ -766,7 +766,7 @@
       const paint=()=>{
         const keys=exerciseMuscleKeys(ex), open=openPickers.has(ex.id);
         const picked=parseMuscles(ex.muscles).length>0||parseGroups(ex.muscleGroup).length>0;
-        row.innerHTML='<div class="muscle-edit-head"><span>'+L('训练部位','Muscles')+'</span><div class="muscle-head-btns"><button type="button" class="muscle-anatomy-btn" title="'+L('查看解剖图解','Anatomy diagram')+'">'+L('🫀 解剖图','🫀 Anatomy')+'</button><button type="button" class="muscle-toggle">'+(open?L('完成','Done'):L('修改','Edit'))+'</button></div></div>'+
+        row.innerHTML='<div class="muscle-edit-head"><span>'+L('训练部位','Muscles')+'</span><div class="muscle-head-btns"><button type="button" class="muscle-anatomy-btn" title="'+L('查看解剖图解','Anatomy diagram')+'">'+icon('anatomy')+' <span>'+L('解剖图','Anatomy')+'</span></button><button type="button" class="muscle-toggle">'+(open?L('完成','Done'):L('修改','Edit'))+'</button></div></div>'+
           '<div class="muscle-summary'+(keys.length?'':' empty')+'">'+(keys.length?escapeHtml(keys.map(muscleName).join(' · '))+(picked?'':'<span class="muscle-auto">'+L('自动识别','auto')+'</span>'):escapeHtml(L('未识别，点「修改」选择练到的肌肉','Not recognized — tap Edit to pick muscles')))+'</div>'+
           (open?'<div class="muscle-picker">'+musclePicker(keys)+'</div>':'');
         row.querySelector('.muscle-anatomy-btn').onclick=()=>openExerciseAnatomyModal(ex);
@@ -1373,11 +1373,11 @@
       '</div>' +
       '<div class="anat-breakdown-grid">' +
         '<div class="anat-box primary">' +
-          '<span class="anat-box-label">' + L('🎯 主要锻炼部位', '🎯 Primary Muscles') + '</span>' +
+          '<span class="anat-box-label">' + icon('target') + ' <span>' + L('主要锻炼部位', 'Primary Muscles') + '</span></span>' +
           '<strong>' + escapeHtml(primaryNames.length ? primaryNames.join(' · ') : L('尚未指定（可在动作卡中点修改标注）', 'Not tagged yet')) + '</strong>' +
         '</div>' +
         '<div class="anat-box secondary">' +
-          '<span class="anat-box-label">' + L('🤝 协同辅助肌群', '🤝 Synergists') + '</span>' +
+          '<span class="anat-box-label">' + icon('synergy') + ' <span>' + L('协同辅助肌群', 'Synergists') + '</span></span>' +
           '<strong>' + escapeHtml(secondaryNames.length ? secondaryNames.join(' · ') : L('孤立发力为主 / 无明显辅助肌', 'Isolation focus')) + '</strong>' +
         '</div>' +
       '</div>' +
