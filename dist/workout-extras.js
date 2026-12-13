@@ -561,7 +561,8 @@
     const key = app().findVaultKey(vault, zh, catId);
     const prevTips = vault[key]?.tips || app().getPostureCue?.(catId, zh) || '';
     const timed = app().isTimedDefault ? (app().isTimedDefault(zh) || (ex && app().isTimedDefault(ex.name))) : false;
-    const item = { ...app().blankExercise(), name: zh, catalogId: catId, muscleGroup: '', tips: prevTips, metricType: timed ? 'seconds' : '' };
+    const item = { ...app().blankExercise(), name: zh, catalogId: catId, muscleGroup: ex?.group || '', tips: prevTips, metricType: timed ? 'seconds' : '' };
+    app().applyProgressiveTarget?.(item);
     app().getState().current.exercises.push(item);
     saveState();
     render();

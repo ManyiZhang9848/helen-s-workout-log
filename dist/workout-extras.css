@@ -521,6 +521,26 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .history-feel-pill.is-good { border-color:#3b6847; background:#15251a; color:#8ce0a2; }
 .history-feel-pill.is-warn { border-color:#785b22; background:#261e11; color:#fbbf24; }
 .review-feel-alert { font-size:11px; color:#fbbf24; line-height:1.4; }
+.exercise-target-bar { margin:8px 0 6px; padding:8px 10px; border:1px solid #35523d; border-radius:12px; background:rgba(19,32,22,.65); display:grid; gap:3px; }
+.target-bar-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+.target-main strong { font-size:12px; font-weight:850; color:var(--green); line-height:1.35; }
+.target-reason { font-size:11px; color:#a8bdb0; line-height:1.4; }
+.target-status-pill { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap; border:1px solid #3c5d45; background:#15251a; color:#9de8b0; }
+.target-status-pill.is-good { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.target-status-pill.is-warn { border-color:#785b22; background:#2b2212; color:#fbbf24; }
+.target-apply-btn { border:1px solid #447652; border-radius:999px; padding:3px 9px; background:#182b1d; color:var(--green); font-size:11px; font-weight:800; cursor:pointer; }
+.review-readiness-card { display:grid; gap:7px; padding:12px; border-radius:14px; border:1px solid #3c5d45; background:rgba(20,33,24,.7); }
+.review-readiness-card.is-warn { border-color:#785b22; background:rgba(36,27,14,.72); }
+.review-readiness-card.is-info { border-color:#35516d; background:rgba(18,28,39,.72); }
+.readiness-head strong { font-size:13px; font-weight:850; color:var(--text); }
+.review-readiness-card.is-good .readiness-head strong { color:var(--green); }
+.review-readiness-card.is-warn .readiness-head strong { color:#fbbf24; }
+.readiness-bullets { display:grid; gap:4px; }
+.readiness-bullets p { margin:0; font-size:12px; color:#ced6d0; line-height:1.48; }
+.readiness-rows { display:grid; gap:5px; padding-top:4px; border-top:1px dashed rgba(255,255,255,.1); }
+.readiness-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; font-size:11px; }
+.readiness-ex { font-weight:800; color:var(--text); }
+.readiness-vs { color:var(--muted); margin-right:auto; }
 @media (max-width:480px) {
   .archive-item { grid-template-columns:minmax(0,1fr); }
   .archive-item-actions { flex-direction:row; }

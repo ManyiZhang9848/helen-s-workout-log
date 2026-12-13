@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v47 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v48 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -578,8 +578,8 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261213_v47" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
-    <script src="catalog-data.js?v=20261213_v47"></script>
+    <link rel="stylesheet" href="workout-extras.css?v=20261213_v48" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
     <script src="machines-data.js?v=20261202_v38"></script>
@@ -807,7 +807,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { node.classList.remove('show', 'has-action'); }, (action && action.duration) || (action ? 4200 : 2600));
       }
-      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, getPostureCue, render: () => render() };
+      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, getPostureCue, sameExercise, computeExerciseTarget, applyProgressiveTarget, assessExerciseExecution, evaluateSessionReadiness, render: () => render() };
       // 已保存的训练按训练日期从新到旧排。补录前几天的训练时，它会落到正确的位置，
       // 日历、「第 N 次」编号和默认分享的"最新一次"都不会错。同一天的按保存先后（sort 是稳定排序）。
       function sortSessions(list) { return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
@@ -1147,7 +1147,6 @@
         const vault = loadVault();
         const vKey = findVaultKey(vault, sample.name, sample.catalogId);
         const timed = isTimedEx(sample);
-        const sets = (sample.sets || []).filter(s => timed ? String(s.seconds || '').trim() : (String(s.weight || '').trim() || String(s.reps || '').trim())).map(s => ({ weight: String(s.weight || ''), reps: String(s.reps || ''), seconds: String(s.seconds || ''), done: false }));
         const nextEx = {
           ...blankExercise(),
           name: sample.name,
@@ -1155,11 +1154,17 @@
           tips: vault[vKey]?.tips || sample.tips || getPostureCue(sample.catalogId, sample.name),
           muscles: sample.muscles || '',
           muscleGroup: sample.muscleGroup || '',
-          metricType: sample.metricType || (timed ? 'seconds' : ''),
-          sets: sets.length ? sets : blankExercise().sets,
-          prefillDone: true,
-          prefilledFrom: lastDate || sample.date || ''
+          metricType: sample.metricType || (timed ? 'seconds' : '')
         };
+        applyProgressiveTarget(nextEx, { forceFill: true });
+        if (!nextEx.targetPlan && (sample.sets || []).length) {
+          const sets = (sample.sets || []).filter(s => timed ? String(s.seconds || '').trim() : (String(s.weight || '').trim() || String(s.reps || '').trim())).map(s => ({ weight: String(s.weight || ''), reps: String(s.reps || ''), seconds: String(s.seconds || ''), done: false }));
+          if (sets.length) {
+            nextEx.sets = sets;
+            nextEx.prefillDone = true;
+          }
+        }
+        nextEx.prefilledFrom = lastDate || sample.date || '';
         state.current.exercises.push(nextEx);
         saveState();
         render();
@@ -1543,9 +1548,12 @@
           const baseNote = last
             ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已按个人偏好为你标出优先建议：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
             : L('选一个今天想练的方向，马上按你的器械偏好配好动作（每个动作默认 4 组）：', 'Choose what you want to train today and we’ll queue exercises (4 sets each):');
-          note.textContent = dyn.hasAnyAdaptation
-            ? baseNote + L(' · 已结合近期身体反馈动态微调动作权重', ' · Dynamically tuned from recent feedback')
-            : baseNote;
+          const rNote = dyn.readiness === 'recover'
+            ? L(' · 结合你近期实际表现有局部疲劳/未满组，已自动稳控负荷', ' · Tuned for recovery based on recent actual sets')
+            : dyn.readiness === 'peak'
+              ? L(' · 近期实际完成超目标且稳定，今日推荐可放心稳步进阶', ' · Strong recent output — ready for gentle progression')
+              : (dyn.hasAnyAdaptation ? L(' · 已结合近期身体反馈动态微调动作权重', ' · Dynamically tuned from recent feedback') : '');
+          note.textContent = baseNote + rNote;
         }
         const catalog = window.WORKOUT_CATALOG || [];
         const namesById = catalogNamesMap();
@@ -1662,6 +1670,7 @@
         const usedNames = new Set(kept.map(ex => cleanName(ex.name)).filter(Boolean));
         const vault = loadVault();
         const namesById = catalogNamesMap();
+        const dyn = computeDynamicFeedbackProfile();
         const generated = [];
         batchIds.forEach(id => {
           const item = catalog.find(entry => entry.id === id);
@@ -1672,7 +1681,7 @@
           usedNames.add(cleanName(displayName));
           const vKey = findVaultKey(vault, displayName, item.id);
           const timed = isTimedDefault(displayName) || isTimedDefault(item.name);
-          generated.push({
+          const recEx = {
             id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
             name: displayName,
             catalogId: item.id,
@@ -1682,7 +1691,9 @@
             isRecommended: true,
             userEdited: false,
             sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
-          });
+          };
+          applyProgressiveTarget(recEx, { dyn });
+          generated.push(recEx);
         });
         state.current.exercises = kept.concat(generated);
         saveState();
@@ -1707,6 +1718,41 @@
         ['lr_diff', '左右不均', 'Uneven L/R', 'warn'],
         ['joint', '腕/腰/膝代偿', 'Joint strain', 'warn']
       ];
+      function renderExerciseTargetBar(exercise) {
+        if (!String(exercise?.name || '').trim()) return '';
+        const plan = exercise.targetPlan || computeExerciseTarget(exercise, { skipDyn: false });
+        if (!plan) return '';
+        const exec = assessExerciseExecution({ ...exercise, targetPlan: plan });
+        const targetLabel = plan.timed
+          ? (plan.seconds + 's × ' + (plan.setsCount || 4) + L(' 组', ' sets'))
+          : ((plan.weight ? plan.weight + 'kg × ' : L('自重 × ', 'BW × ')) + plan.reps + L(' 次（', ' reps (') + (plan.setsCount || 4) + L('组）', ' sets)'));
+        const prefix = plan.isNew ? L('🆕 新动作推荐', '🆕 Starter target') : L('🎯 进阶目标', '🎯 Goal');
+        const reason = I18N.mode === 'en' ? (plan.reasonEn || '') : (plan.reasonZh || '');
+        const statusHtml = exec.status !== 'pending'
+          ? '<span class="target-status-pill is-' + (exec.tone || 'good') + '" data-target-status>' + escapeHtml(L(exec.badgeZh, exec.badgeEn)) + '</span>'
+          : '<span class="target-status-pill is-pending" data-target-status hidden></span>';
+        const isBlank = (exercise.sets || []).every(s => !String(s?.weight || '').trim() && !String(s?.reps || '').trim() && !String(s?.seconds || '').trim() && !s?.done);
+        const refillBtn = isBlank ? '<button type="button" class="target-apply-btn" data-action="apply-target">' + escapeHtml(L('填入推荐值', 'Apply target')) + '</button>' : '';
+        return '<div class="exercise-target-bar">' +
+          '<div class="target-bar-top"><span class="target-main"><strong>' + escapeHtml(prefix) + '：' + escapeHtml(targetLabel) + '</strong></span>' + statusHtml + refillBtn + '</div>' +
+          (reason ? '<div class="target-reason">' + escapeHtml(reason) + '</div>' : '') +
+        '</div>';
+      }
+      function refreshCardTargetStatus(card, exercise) {
+        const pill = card?.querySelector('[data-target-status]');
+        if (!pill) return;
+        const plan = exercise?.targetPlan || computeExerciseTarget(exercise);
+        const exec = assessExerciseExecution({ ...exercise, targetPlan: plan });
+        if (exec.status === 'pending') {
+          pill.hidden = true;
+          pill.className = 'target-status-pill is-pending';
+          pill.textContent = '';
+          return;
+        }
+        pill.hidden = false;
+        pill.className = 'target-status-pill is-' + (exec.tone || 'good');
+        pill.textContent = L(exec.badgeZh, exec.badgeEn);
+      }
       function renderExercises() {
         updateRecommendButtons();
         if (!state.current.exercises.length) {
@@ -1765,6 +1811,7 @@
                 '<button class="remove" data-action="remove-exercise" aria-label="' + L('删除动作', 'Delete exercise') + '">×</button>' +
               '</div>' +
             '</div>' +
+            renderExerciseTargetBar(exercise) +
             '<div class="exercise-mode-row">' +
               '<div class="metric-toggle" role="group" aria-label="' + L('计量方式', 'Tracking mode') + '">' +
                 '<button type="button" class="metric-btn' + (timed ? '' : ' active') + '" data-action="metric" data-metric="reps">' + L('按次数', 'Reps') + '</button>' +
@@ -1808,13 +1855,21 @@
           });
           nameInput.addEventListener('change', () => {
             const hasNumbers = (exercise.sets || []).some(s => String(s.weight || '').trim() || String(s.reps || '').trim() || String(s.seconds || '').trim());
+            let changed = false;
             if (!exercise.metricManual && !hasNumbers) {
               const wantTimed = isTimedDefault(exercise.name);
               if ((wantTimed ? 'seconds' : 'reps') !== metricOf(exercise)) {
                 exercise.metricType = wantTimed ? 'seconds' : '';
-                saveState();
-                render();
+                changed = true;
               }
+            }
+            if (!hasNumbers && String(exercise.name || '').trim()) {
+              const applied = applyProgressiveTarget(exercise);
+              if (applied) changed = true;
+            }
+            if (changed) {
+              saveState();
+              render();
             }
           });
           const tipsInput = card.querySelector('[data-field="tips"]');
@@ -1866,6 +1921,13 @@
               render();
             });
           });
+          card.querySelector('[data-action="apply-target"]')?.addEventListener('click', () => {
+            if (applyProgressiveTarget(exercise, { forceFill: true })) {
+              saveState();
+              render();
+              showToast(L('已填入推荐重量与次数', 'Applied recommended weight & reps'));
+            }
+          });
           card.querySelector('[data-action="remove-exercise"]').addEventListener('click', () => { state.current.exercises = state.current.exercises.filter(item => item.id !== exercise.id); saveState(); render(); });
           card.querySelector('[data-action="add-set"]').addEventListener('click', () => {
             const lastSet = exercise.sets[exercise.sets.length - 1];
@@ -1885,9 +1947,9 @@
             const weightEl = row.querySelector('[data-field="weight"]');
             const repsEl = row.querySelector('[data-field="reps"]');
             const secEl = row.querySelector('[data-field="seconds"]');
-            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); renderReview(); });
-            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); renderReview(); });
-            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); renderReview(); });
+            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); renderReview(); });
+            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); renderReview(); });
+            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); renderReview(); });
             row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); if (set.done) startTimerOnSetLog(); saveState(); render(); });
             wrap.querySelectorAll('[data-action="delete-set"]').forEach(delBtn => delBtn.addEventListener('click', () => deleteSetAt(exercise, setIndex)));
             bindSetSwipe(wrap, exercise, setIndex);
@@ -2064,6 +2126,462 @@
         const areas = Array.isArray(raw?.areas) ? [...new Set(raw.areas.filter(k => areaSet.has(k)))] : [];
         return { sore, sym, areas };
       }
+      const GYM_DB_STEPS = [1, 2, 2.5, 3, 4, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30];
+      function sameExercise(a, b) {
+        if (!a || !b) return false;
+        if (a.catalogId && b.catalogId && a.catalogId === b.catalogId) return true;
+        const na = cleanName(a.name), nb = cleanName(b.name);
+        return Boolean(na && nb && na === nb);
+      }
+      function medianNum(list) {
+        const vals = (list || []).filter(n => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+        if (!vals.length) return 0;
+        const mid = Math.floor(vals.length / 2);
+        return vals.length % 2 ? vals[mid] : Number(((vals[mid - 1] + vals[mid]) / 2).toFixed(1));
+      }
+      function roundGymWeight(raw, eq) {
+        if (!(raw > 0)) return 0;
+        if (eq === 'dumbbell') {
+          let best = GYM_DB_STEPS[0], minD = Math.abs(raw - best);
+          GYM_DB_STEPS.forEach(step => {
+            const d = Math.abs(raw - step);
+            if (d < minD) { minD = d; best = step; }
+          });
+          return raw > 30 ? Math.round(raw / 2.5) * 2.5 : best;
+        }
+        if (raw <= 7.5) return Math.max(1, Math.round(raw * 2) / 2);
+        return Math.max(2.5, Math.round(raw / 2.5) * 2.5);
+      }
+      function stepWeightUp(w, eq, primaryMuscle) {
+        if (!(w > 0)) return 0;
+        if (eq === 'dumbbell') {
+          const fineSmall = ['side_delt', 'rear_delt', 'biceps', 'triceps', 'forearms'].includes(primaryMuscle);
+          const steps = fineSmall ? GYM_DB_STEPS : [1, 2, 2.5, 4, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30];
+          const next = steps.find(s => s > w + 0.05);
+          return next || (w + 2.5);
+        }
+        if (w < 7.5) return Math.min(10, Math.round((w + 2.5) * 2) / 2);
+        const bigMove = w >= 35 && ['glute_max', 'quads', 'hamstrings', 'lats'].includes(primaryMuscle);
+        return w + (bigMove ? 5 : 2.5);
+      }
+      function stepWeightDown(w, eq) {
+        if (!(w > 0)) return 0;
+        return Math.max(eq === 'dumbbell' ? 1 : 2.5, roundGymWeight(w * 0.88, eq));
+      }
+      function matchCatalogItem(ex) {
+        if (!ex) return null;
+        const cat = window.WORKOUT_CATALOG || [];
+        if (ex.catalogId) {
+          const hit = cat.find(c => c.id === ex.catalogId);
+          if (hit) return hit;
+        }
+        const key = cleanName(ex.name);
+        if (!key) return null;
+        return cat.find(c => cleanName(c.zh) === key || cleanName(c.name) === key) || window.workoutAnatomy?.matchExercise?.(ex) || null;
+      }
+      function inferEquipmentByName(name) {
+        const n = String(name || '');
+        if (/史密斯|smith/i.test(n)) return 'smith machine';
+        if (/哑铃|高脚杯|保加利亚|dumbbell|goblet/i.test(n)) return 'dumbbell';
+        if (/绳索|龙门架|高位下拉|面拉|cable|pulldown/i.test(n)) return 'cable';
+        if (/蝴蝶机|坐姿推|坐姿划船|固定器械|哈克|倒蹬|腿举|lever|machine/i.test(n)) return 'leverage machine';
+        if (/杠铃|barbell/i.test(n) && !/臀桥|哑铃/.test(n)) return 'barbell';
+        if (/徒手|自重|俯卧撑|平板支撑|死虫|仰卧起坐|臀桥保持|引体/.test(n)) return 'body weight';
+        return '';
+      }
+      function inferSubPattern(text, primaryMuscle, isUni) {
+        const s = String(text || '').toLowerCase();
+        if (/臀推|臀桥|hip thrust|hip raise|glute bridge|bridge march/.test(s)) return 'hip_thrust';
+        if (/硬拉|早安|deadlift|rdl|good morning/.test(s)) return 'hip_hinge';
+        if (isUni && /蹲|箭步|登阶|分腿|保加利亚|lunge|split squat|step/.test(s)) return 'uni_leg';
+        if (/深蹲|腿举|仰卧蹲|哈克|squat|leg press|hack/.test(s)) return 'squat';
+        if (/下拉|引体|pulldown|pull-up|chin/.test(s)) return 'vert_pull';
+        if (/划船|row/.test(s)) return 'row';
+        if (/推肩|肩推|前平举|shoulder press|arnold|military/.test(s)) return 'shoulder_press';
+        if (/侧平举|lateral/.test(s)) return 'side_delt';
+        if (/面拉|反向飞鸟|后束|face pull|reverse fly|rear/.test(s)) return 'rear_delt';
+        if (/飞鸟|夹胸|pec|fly|cross-over/.test(s)) return 'chest_fly';
+        if (/推胸|卧推|俯卧撑|chest press|bench|push-up|push up/.test(s)) return 'chest_press';
+        if (/提踵|小腿|calf/.test(s)) return 'calves';
+        if (/二头|弯举|bicep|curl/.test(s) && primaryMuscle === 'biceps') return 'biceps';
+        if (/三头|下压|臂屈伸|tricep|pushdown/.test(s) || primaryMuscle === 'triceps') return 'triceps';
+        return primaryMuscle || 'general';
+      }
+      function inferExProfile(ex) {
+        const cat = matchCatalogItem(ex);
+        const text = (String(ex?.name || '') + ' ' + String(cat?.name || '') + ' ' + String(cat?.zh || '')).trim();
+        const timed = isTimedEx(ex);
+        const eqRaw = String(cat?.equipment || inferEquipmentByName(ex?.name) || '').toLowerCase();
+        const eq = /杠铃/.test(ex?.name || '') && eqRaw === '' ? 'barbell' : eqRaw;
+        const explicitTool = /哑铃|杠铃|史密斯|绳索|器械|蝴蝶机|dumbbell|barbell|smith|cable|machine|lever|kettlebell/.test(text.toLowerCase());
+        const isBodyweight = eq === 'body weight' || (!explicitTool && /徒手|自重|死虫|平板|俯卧撑|仰卧起坐|提踵|卷腹|臀桥/.test(text));
+        const isUnilateral = /单腿|单臂|单侧|保加利亚|分腿|交替|single[- ]leg|single[- ]arm|one[- ]arm|one[- ]leg|split squat|bulgarian/i.test(text);
+        const bd = window.workoutAnatomy?.exerciseMuscleBreakdown?.(ex);
+        const primaryMuscle = bd?.primary?.[0] || cat?.target || '';
+        const group = window.workoutAnatomy?.exerciseGroups?.(ex)?.[0] || cat?.group || fallbackExerciseGroups(ex)[0] || '';
+        const subPattern = inferSubPattern(text, primaryMuscle, isUnilateral);
+        return { cat, timed, eq: isBodyweight ? 'body weight' : (eq || 'dumbbell'), isBodyweight, isUnilateral, primaryMuscle, group, subPattern };
+      }
+      function analyzeSetsStats(exObj, timed) {
+        const sets = Array.isArray(exObj?.sets) ? exObj.sets : [];
+        const hasVal = s => timed ? String(s?.seconds || '').trim() !== '' : (String(s?.weight || '').trim() !== '' || String(s?.reps || '').trim() !== '');
+        const doneSets = sets.filter(s => s?.done && hasVal(s));
+        const active = doneSets.length ? doneSets : sets.filter(hasVal);
+        if (!active.length) return null;
+        const plannedCount = sets.length || 4;
+        const doneCount = sets.filter(s => s?.done).length;
+        const completionRate = plannedCount ? (doneCount / plannedCount) : 1;
+        if (timed) {
+          const secs = active.map(s => Number(s.seconds) || 0).filter(v => v > 0);
+          const workSec = Math.round(medianNum(secs) || 30);
+          const maxSec = secs.length ? Math.max(...secs) : 30;
+          const hasDropOff = (secs.length >= 2 && secs.slice(1).some(v => v < secs[0] * 0.7)) || (doneCount > 0 && plannedCount >= 3 && doneCount <= plannedCount * 0.5);
+          return { timed: true, workW: 0, workReps: 0, workSec, maxSec, plannedCount, doneCount, completionRate, hasDropOff };
+        }
+        const weights = active.map(s => Number(s.weight) || 0);
+        const maxW = weights.length ? Math.max(...weights) : 0;
+        const hasWarmupFirst = active.length >= 2 && weights[0] > 0 && maxW > 0 && weights[0] < maxW * 0.72;
+        const working = hasWarmupFirst ? active.slice(1) : active;
+        const workWeights = working.map(s => Number(s.weight) || 0).filter(v => v > 0);
+        const workRepsList = working.map(s => Number(s.reps) || 0).filter(v => v > 0);
+        const workW = workWeights.length ? medianNum(workWeights) : 0;
+        const workReps = workRepsList.length ? Math.round(medianNum(workRepsList)) : 12;
+        let hasDropOff = doneCount > 0 && plannedCount >= 3 && (doneCount / plannedCount) < 0.7;
+        if (!hasDropOff && working.length >= 2) {
+          const firstW = Number(working[0].weight) || 0;
+          const firstR = Number(working[0].reps) || 0;
+          for (let i = 1; i < working.length; i++) {
+            const wi = Number(working[i].weight) || 0;
+            const ri = Number(working[i].reps) || 0;
+            if ((firstW > 0 && wi > 0 && wi < firstW * 0.85) || (firstR >= 6 && ri > 0 && ri <= firstR - 3 && ri <= firstR * 0.75)) {
+              hasDropOff = true;
+              break;
+            }
+          }
+        }
+        return { timed: false, workW, maxW, workReps, maxReps: workRepsList.length ? Math.max(...workRepsList) : workReps, plannedCount, doneCount, completionRate, hasDropOff };
+      }
+      function getExCautionReason(profile, dyn) {
+        if (!dyn) return '';
+        if (dyn.needAnkleCore && (profile.group === 'legs' || profile.group === 'glutes') && profile.isUnilateral) {
+          return L('近期下肢偏晃，单腿稳控优先', 'Prioritizing ankle & single-leg stability');
+        }
+        if (dyn.needWristSafe && (profile.subPattern === 'chest_press' || profile.subPattern === 'shoulder_press')) {
+          return L('近期手腕反馈偏紧，不盲目加重', 'Holding load for wrist comfort');
+        }
+        if (dyn.needLowBackSafe && (profile.subPattern === 'hip_hinge' || profile.subPattern === 'squat' || profile.primaryMuscle === 'lower_back')) {
+          return L('出现下背/关节代偿信号，先锁核心', 'Protecting low back — prioritize bracing');
+        }
+        if (dyn.quadDominant && profile.subPattern === 'squat') {
+          return L('近期前侧易先酸，蹲类温和控量', 'Quads fatigued recently — controlled volume');
+        }
+        if (dyn.cautiousMuscles && profile.primaryMuscle && dyn.cautiousMuscles.has(profile.primaryMuscle)) {
+          return L('上次该肌群表现有疲劳迹象，先稳固再加', 'Muscular fatigue detected recently — consolidate');
+        }
+        return '';
+      }
+      function findTransferReference(ex, profile, sessions) {
+        const list = [];
+        const seen = new Set();
+        (sessions || []).forEach(s => {
+          (s.exercises || []).forEach(item => {
+            if (!String(item?.name || '').trim() || sameExercise(item, ex)) return;
+            const key = item.catalogId || cleanName(item.name);
+            if (seen.has(key)) return;
+            const st = analyzeSetsStats(item, isTimedEx(item));
+            if (!st) return;
+            if (profile.timed && st.timed) {
+              seen.add(key);
+              list.push({ item, prof: inferExProfile(item), stats: st, date: s.date || '' });
+            } else if (!profile.timed && !profile.isBodyweight && !st.timed && st.workW > 0) {
+              seen.add(key);
+              list.push({ item, prof: inferExProfile(item), stats: st, date: s.date || '' });
+            }
+          });
+        });
+        if (!list.length) return null;
+        if (profile.timed) {
+          const pick = list[0];
+          return { ref: pick, score: 50, estSec: Math.min(60, Math.max(20, pick.stats.workSec)) };
+        }
+        let best = null;
+        list.forEach(cand => {
+          let score = 0;
+          if (cand.prof.subPattern === profile.subPattern) score += 70;
+          if (cand.prof.primaryMuscle && cand.prof.primaryMuscle === profile.primaryMuscle) score += 45;
+          else if (cand.prof.group && cand.prof.group === profile.group) score += 25;
+          else if (
+            (['glutes', 'legs'].includes(cand.prof.group) && ['glutes', 'legs'].includes(profile.group)) ||
+            (['chest', 'shoulders'].includes(cand.prof.group) && ['chest', 'shoulders'].includes(profile.group)) ||
+            (['back', 'biceps'].includes(cand.prof.group) && ['back', 'biceps'].includes(profile.group))
+          ) score += 10;
+          if (cand.prof.isUnilateral === profile.isUnilateral) score += 15;
+          if (cand.prof.eq === profile.eq) score += 10;
+          if (score < 20) return;
+
+          let factor = 0.88;
+          if (cand.prof.isUnilateral !== profile.isUnilateral) {
+            factor *= profile.isUnilateral ? 0.5 : 1.65;
+          }
+          if (cand.prof.eq !== profile.eq) {
+            const cEq = cand.prof.eq, tEq = profile.eq;
+            if (cEq === 'dumbbell' && ['barbell', 'smith machine', 'leverage machine', 'cable'].includes(tEq)) factor *= 1.35;
+            else if (['barbell', 'smith machine', 'leverage machine', 'cable'].includes(cEq) && tEq === 'dumbbell') factor *= 0.45;
+            else if (cEq === 'shoulder_press' || tEq === 'chest_press') factor *= 1.1;
+          }
+          if (cand.prof.subPattern === 'shoulder_press' && profile.subPattern === 'chest_press') factor *= 1.6;
+          if (cand.prof.group === 'shoulders' && profile.subPattern === 'triceps' && profile.eq === 'dumbbell') factor = 0.45;
+          let estW = roundGymWeight(cand.stats.workW * factor, profile.eq);
+          if (profile.eq === 'dumbbell' && ['side_delt', 'rear_delt', 'biceps', 'triceps'].includes(profile.subPattern)) {
+            estW = Math.min(3, Math.max(2, estW || 2.5));
+          }
+          if (cand.prof.subPattern !== profile.subPattern && cand.prof.primaryMuscle !== profile.primaryMuscle && cand.prof.group !== profile.group) {
+            estW = Math.min(estW, profile.eq === 'dumbbell' ? 5 : 12.5);
+          }
+          if (!best || score > best.score) best = { ref: cand, score, estW };
+        });
+        return best;
+      }
+      function defaultStarterTarget(profile) {
+        if (profile.timed) return { weight: '', reps: '', seconds: '30', mode: 'starter' };
+        if (profile.isBodyweight) return { weight: '', reps: '12', seconds: '', mode: 'starter' };
+        const eq = profile.eq;
+        let w = eq === 'dumbbell' ? 4 : 10, r = 12;
+        if (profile.subPattern === 'side_delt' || profile.subPattern === 'rear_delt') { w = eq === 'dumbbell' ? 2.5 : 12.5; r = 12; }
+        else if (profile.subPattern === 'biceps' || profile.subPattern === 'triceps') { w = eq === 'dumbbell' ? 2.5 : 7.5; r = 12; }
+        else if (profile.subPattern === 'chest_press' || profile.subPattern === 'chest_fly') { w = eq === 'dumbbell' ? 4 : (profile.subPattern === 'chest_fly' ? 7.5 : 10); r = 12; }
+        else if (profile.subPattern === 'hip_thrust' || profile.subPattern === 'squat') { w = eq === 'dumbbell' ? 7.5 : 15; r = 12; }
+        else if (profile.subPattern === 'uni_leg') { w = eq === 'dumbbell' ? 5 : 10; r = 10; }
+        else if (profile.subPattern === 'hip_hinge') { w = profile.isUnilateral ? 5 : (eq === 'dumbbell' ? 10 : 15); r = 10; }
+        else if (profile.group === 'back') { w = eq === 'dumbbell' ? 5 : 20; r = 12; }
+        return { weight: String(w), reps: String(r), seconds: '', mode: 'starter' };
+      }
+      function computeExerciseTarget(ex, opts = {}) {
+        if (!ex || !String(ex.name || '').trim()) return null;
+        const profile = inferExProfile(ex);
+        const sessions = (state.sessions || []).filter((s, idx) => !(opts.excludeEditingIdx >= 0 && idx === opts.excludeEditingIdx));
+        const dyn = opts.dyn || (opts.skipDyn ? null : (typeof computeDynamicFeedbackProfile === 'function' ? computeDynamicFeedbackProfile() : null));
+        const caution = getExCautionReason(profile, dyn);
+        const past = [];
+        sessions.forEach(s => {
+          const hit = (s.exercises || []).find(item => sameExercise(item, ex));
+          if (hit) {
+            const st = analyzeSetsStats(hit, profile.timed);
+            if (st) past.push({ session: s, ex: hit, stats: st });
+          }
+        });
+        if (past.length) {
+          const last = past[0];
+          const st = last.stats;
+          const prevDate = last.session.date ? String(last.session.date).slice(5).replace('-', '/') : '';
+          if (profile.timed) {
+            const hold = Boolean(caution || st.hasDropOff || st.completionRate < 0.75 || dyn?.readiness === 'recover');
+            const sec = hold ? Math.max(15, st.workSec) : Math.min(120, Math.max(20, st.workSec + 5));
+            return {
+              isNew: false, timed: true, isBodyweight: true, setsCount: 4,
+              weight: '', reps: '', seconds: String(sec),
+              mode: hold ? 'stabilize' : 'up_time',
+              baselineText: st.workSec + 's',
+              reasonZh: caution ? caution : hold ? ('上次保持/完成度有波动，先拿稳 ' + sec + 's×4组') : ('较上次（' + st.workSec + 's）稳步 +5 秒'),
+              reasonEn: caution ? caution : hold ? ('Consolidate ' + sec + 's × 4 before adding time') : ('+5s over last session (' + st.workSec + 's)')
+            };
+          }
+          if (profile.isBodyweight || st.workW === 0) {
+            const hold = Boolean(caution || st.hasDropOff || st.completionRate < 0.75 || dyn?.readiness === 'recover');
+            const reps = hold ? Math.max(8, st.workReps) : Math.min(25, Math.max(8, st.workReps + 2));
+            return {
+              isNew: false, timed: false, isBodyweight: true, setsCount: 4,
+              weight: '', reps: String(reps), seconds: '',
+              mode: hold ? 'stabilize' : 'up_reps',
+              baselineText: st.workReps + '次',
+              reasonZh: caution ? caution : hold ? ('先巩固自重 ' + reps + ' 次×4组与节奏控制') : ('较上次每组 +2 次，稳定不借力'),
+              reasonEn: caution ? caution : hold ? ('Lock in ' + reps + ' clean reps × 4 sets') : ('+2 reps per set over last session')
+            };
+          }
+          const isSmallDb = profile.eq === 'dumbbell' && st.workW < 5;
+          if (caution || st.hasDropOff || st.completionRate < 0.75 || dyn?.readiness === 'recover') {
+            const shouldStepDown = dyn?.readiness === 'recover' && st.completionRate < 0.7;
+            const targetW = shouldStepDown ? stepWeightDown(st.workW, profile.eq) : st.workW;
+            const targetReps = Math.max(8, st.workReps);
+            return {
+              isNew: false, timed: false, isBodyweight: false, setsCount: 4,
+              weight: String(targetW), reps: String(targetReps), seconds: '',
+              mode: shouldStepDown ? 'recover' : 'stabilize',
+              baselineText: st.workW + 'kg×' + st.workReps,
+              reasonZh: caution || (shouldStepDown ? ('近期恢复槽偏紧，轻降至 ' + targetW + 'kg 保动作质量') : ('上次末段有掉次/未满组，先稳拿 ' + targetW + 'kg×' + targetReps + '×4组')),
+              reasonEn: caution || (shouldStepDown ? ('Ease to ' + targetW + 'kg today for cleaner recovery') : ('Lock in ' + targetW + 'kg × ' + targetReps + ' for 4 full sets first'))
+            };
+          }
+          const readyWeightUp = (!isSmallDb && st.workReps >= 13) || (!isSmallDb && profile.eq !== 'dumbbell' && st.workReps >= 12 && st.completionRate >= 1) || (isSmallDb && st.workReps >= 17);
+          if (readyWeightUp) {
+            const nextW = stepWeightUp(st.workW, profile.eq, profile.primaryMuscle);
+            const nextReps = st.workReps >= 15 ? 12 : Math.max(10, st.workReps);
+            return {
+              isNew: false, timed: false, isBodyweight: false, setsCount: 4,
+              weight: String(nextW), reps: String(nextReps), seconds: '',
+              mode: 'up_weight',
+              baselineText: st.workW + 'kg×' + st.workReps,
+              reasonZh: '上次' + (prevDate ? ' ' + prevDate : '') + '已稳拿 ' + st.workW + 'kg×' + st.workReps + '，今天升至 ' + nextW + 'kg',
+              reasonEn: 'Clean ' + st.workW + 'kg × ' + st.workReps + ' last time — step up to ' + nextW + 'kg'
+            };
+          }
+          const addReps = st.workReps <= 10 ? 2 : 1;
+          const nextReps = Math.min(18, st.workReps + addReps);
+          return {
+            isNew: false, timed: false, isBodyweight: false, setsCount: 4,
+            weight: String(st.workW), reps: String(nextReps), seconds: '',
+            mode: 'up_reps',
+            baselineText: st.workW + 'kg×' + st.workReps,
+            reasonZh: '保持 ' + st.workW + 'kg，较上次每组 +' + addReps + ' 次做到 ' + nextReps + ' 次',
+            reasonEn: 'Keep ' + st.workW + 'kg and push +' + addReps + ' reps (' + nextReps + ' reps)'
+          };
+        }
+        // 新动作：按历史相近动作力量水平推算保守起步目标
+        const refMatch = findTransferReference(ex, profile, sessions);
+        if (profile.isBodyweight) {
+          const base = defaultStarterTarget(profile);
+          return {
+            isNew: true, timed: profile.timed, isBodyweight: true, setsCount: 4,
+            ...base,
+            reasonZh: profile.timed ? '新计时动作，建议先做 30s×4组 找准核心呼吸' : '新自重动作，先用 ' + base.reps + ' 次×4组 建立标准轨迹',
+            reasonEn: profile.timed ? 'New timed drill — start cleanly at 30s × 4' : 'New bodyweight drill — build form at ' + base.reps + ' reps × 4'
+          };
+        }
+        if (refMatch && !profile.timed && refMatch.estW > 0) {
+          let w = refMatch.estW;
+          if (caution || dyn?.readiness === 'recover') w = stepWeightDown(w, profile.eq) || w;
+          const r = profile.subPattern === 'uni_leg' || profile.subPattern === 'hip_hinge' ? 10 : 12;
+          const refLabel = refMatch.ref.item.name + ' ' + refMatch.ref.stats.workW + 'kg×' + refMatch.ref.stats.workReps;
+          return {
+            isNew: true, timed: false, isBodyweight: false, setsCount: 4,
+            weight: String(w), reps: String(r), seconds: '',
+            mode: 'starter',
+            refName: refMatch.ref.item.name,
+            reasonZh: '新动作 · 参考「' + refLabel + '」按适应负荷起步',
+            reasonEn: 'New lift — scaled safely from ' + refLabel
+          };
+        }
+        const fb = defaultStarterTarget(profile);
+        return {
+          isNew: true, timed: profile.timed, isBodyweight: false, setsCount: 4,
+          ...fb,
+          reasonZh: '新动作首次尝试，已按当前部位与器械配好稳妥起点',
+          reasonEn: 'New lift — calibrated starter load for your equipment'
+        };
+      }
+      function applyProgressiveTarget(ex, opts = {}) {
+        if (!ex || !String(ex.name || '').trim()) return false;
+        const plan = computeExerciseTarget(ex, opts);
+        if (!plan) return false;
+        ex.targetPlan = plan;
+        const isBlankSets = (ex.sets || []).every(s => !String(s?.weight || '').trim() && !String(s?.reps || '').trim() && !String(s?.seconds || '').trim() && !s?.done);
+        if ((!ex.prefillDone && isBlankSets) || opts.forceFill) {
+          const count = Math.max(4, (ex.sets || []).length || 0);
+          ex.sets = Array.from({ length: count }, () => ({
+            weight: plan.timed ? '' : String(plan.weight || ''),
+            reps: plan.timed ? '' : String(plan.reps || ''),
+            seconds: plan.timed ? String(plan.seconds || '') : '',
+            done: false
+          }));
+          if (!ex.metricManual && plan.timed) ex.metricType = 'seconds';
+          ex.prefillDone = true;
+          return true;
+        }
+        return false;
+      }
+      function assessExerciseExecution(ex) {
+        const plan = ex?.targetPlan || null;
+        const timed = isTimedEx(ex);
+        const sets = ex?.sets || [];
+        const hasVal = s => timed ? String(s?.seconds || '').trim() !== '' : (String(s?.weight || '').trim() !== '' || String(s?.reps || '').trim() !== '');
+        const doneSets = sets.filter(s => s?.done && hasVal(s));
+        const profile = inferExProfile(ex);
+        const targetText = plan
+          ? (plan.timed ? (plan.seconds + 's×' + (plan.setsCount || 4)) : ((plan.weight ? plan.weight + 'kg×' : L('自重×', 'BW×')) + plan.reps))
+          : '';
+        if (!doneSets.length) {
+          return { status: 'pending', targetText, actualText: '', primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        const st = analyzeSetsStats(ex, timed);
+        if (!st) return { status: 'pending', targetText, actualText: '', primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        const actualText = timed
+          ? (st.workSec + 's×' + doneSets.length)
+          : ((st.workW ? st.workW + 'kg×' : L('自重×', 'BW×')) + st.workReps + '×' + doneSets.length);
+        if (timed) {
+          const tSec = Number(plan?.seconds) || 0;
+          if (st.hasDropOff || (tSec > 0 && st.workSec < tSec * 0.8)) {
+            return { status: 'fatigue_drop', tone: 'warn', badgeZh: '耐力略降/未满组（偏累）', badgeEn: 'Fatigue / cut short', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+          }
+          if (tSec > 0 && st.workSec >= tSec + 5 && st.completionRate >= 0.9) {
+            return { status: 'exceeded', tone: 'good', badgeZh: '超目标完成 · 核心耐力在线', badgeEn: 'Beat target — solid endurance', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+          }
+          return { status: 'hit', tone: 'good', badgeZh: '达标完成', badgeEn: 'On target', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        const tW = Number(plan?.weight) || 0;
+        const tR = Number(plan?.reps) || 0;
+        if (st.hasDropOff) {
+          return { status: 'fatigue_drop', tone: 'warn', badgeZh: '后段掉次/降重 · 局部有疲劳信号', badgeEn: 'Late-set drop-off (fatigue)', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        if (plan && ((tW > 0 && st.workW > tW + 0.4 && st.workReps >= Math.max(8, tR - 2)) || (st.workW >= tW && tR > 0 && st.workReps >= tR + 2 && st.completionRate >= 0.75))) {
+          const delta = st.workW > tW ? ('+' + Number((st.workW - tW).toFixed(1)) + 'kg') : ('+' + (st.workReps - tR) + '次');
+          return { status: 'exceeded', tone: 'good', badgeZh: '状态充沛 · 超目标（' + delta + '）', badgeEn: 'Strong · beat target (' + delta + ')', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        if (plan && ((tW > 0 && st.workW > 0 && st.workW < tW * 0.9) || (tR > 0 && st.workReps <= tR - 3))) {
+          return { status: 'lighter', tone: 'warn', badgeZh: '主动减负执行 · 今日以稳控为主', badgeEn: 'Scaled down — prioritizing control', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        return { status: 'hit', tone: 'good', badgeZh: '按计划达标', badgeEn: 'Hit target', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+      }
+      function evaluateSessionReadiness(source) {
+        const named = (source?.exercises || []).filter(ex => String(ex?.name || '').trim());
+        const feel = normalizeFeel(source?.feel);
+        const rows = [];
+        let exceeded = 0, hit = 0, dropCount = 0, lighterCount = 0, activeCount = 0, doneSets = 0, plannedSets = 0;
+        const dropExercises = [], peakExercises = [];
+        let uniDrop = false;
+        named.forEach(ex => {
+          const res = assessExerciseExecution(ex);
+          plannedSets += (ex.sets || []).length || 0;
+          doneSets += (ex.sets || []).filter(s => s?.done).length;
+          if (res.status !== 'pending') {
+            activeCount += 1;
+            rows.push({ name: ex.name, ...res });
+            if (res.status === 'exceeded') { exceeded += 1; peakExercises.push(ex.name); }
+            else if (res.status === 'hit') hit += 1;
+            else if (res.status === 'fatigue_drop') {
+              dropCount += 1;
+              dropExercises.push(ex.name);
+              if (res.isUnilateral) uniDrop = true;
+            } else if (res.status === 'lighter') {
+              lighterCount += 1;
+              dropExercises.push(ex.name);
+              if (res.isUnilateral) uniDrop = true;
+            }
+          }
+        });
+        if (!activeCount) return null;
+        const rate = plannedSets ? (doneSets / plannedSets) : 1;
+        const bullets = [];
+        let readiness = 'steady';
+        if (dropCount >= 2 || (dropCount + lighterCount >= 2) || (activeCount >= 2 && rate < 0.62) || (dropCount >= 1 && (feel.sore.includes('lowback_fatigue') || feel.sym === 'unstable'))) {
+          readiness = 'recover';
+          bullets.push(L('实际执行中「' + dropExercises.slice(0, 2).join('、') + '」出现后段掉次、减负或未满组，反映今日局部肌力或整体恢复槽偏紧。', dropExercises.slice(0, 2).join(', ') + ' showed late-set drop-off or reduced load — local fatigue or lower recovery today.'));
+          if (uniDrop) bullets.push(L('单侧下肢动作实做吃力，往往与足踝/核心稳定先疲劳有关；系统下次将自动稳控重量、先补稳控动作。', 'Unilateral lower-body drop-off points to stability fatigue; next plan will prioritize ankle/core prep.'));
+        } else if (exceeded >= 1 && dropCount === 0 && lighterCount === 0) {
+          readiness = 'peak';
+          bullets.push(L('「' + peakExercises.slice(0, 2).join('、') + '」实际完成超出推荐目标且全程未掉次，说明神经募集与恢复状态很在线，下次可按建议继续小步进阶。', peakExercises.slice(0, 2).join(', ') + ' exceeded target cleanly without fatigue — great readiness to progress next session.'));
+        } else {
+          bullets.push(L('已完成 ' + doneSets + '/' + plannedSets + ' 组，负荷执行与目标节奏吻合，身体正稳步消化当前训练量。', 'Completed ' + doneSets + '/' + plannedSets + ' sets cleanly on target — steady adaptation.'));
+          if (dropCount === 1) bullets.push(L('仅「' + dropExercises[0] + '」末段略有掉次，属正常力竭边界，下次先稳拿同重量满组再加。', 'Minor late fatigue on ' + dropExercises[0] + ' — lock in full sets at this load before stepping up.'));
+        }
+        return {
+          readiness,
+          tone: readiness === 'peak' ? 'good' : readiness === 'recover' ? 'warn' : 'info',
+          titleZh: readiness === 'peak' ? '🟢 今日身体状态：充沛在线 · 建议继续进阶' : readiness === 'recover' ? '🟠 今日身体状态：恢复偏紧 / 易疲劳 · 建议稳控' : '🟡 今日身体状态：平稳正常 · 按节奏消化',
+          titleEn: readiness === 'peak' ? '🟢 Readiness: Peak · Ready to progress' : readiness === 'recover' ? '🟠 Readiness: Fatigued · Consolidate next' : '🟡 Readiness: Steady · Solid pace',
+          bullets,
+          rows
+        };
+      }
       function computeDynamicFeedbackProfile() {
         const recent = (state.sessions || []).slice(0, 6);
         const samples = [];
@@ -2073,30 +2591,51 @@
         recent.forEach(s => samples.push(s));
         const flagSet = new Set();
         const flaggedMap = new Map();
+        const cautiousMuscles = new Set();
+        const strongMuscles = new Set();
+        let recoverHits = 0, peakHits = 0;
         samples.forEach((sess, sIdx) => {
           const f = normalizeFeel(sess?.feel);
           f.sore.forEach(k => flagSet.add('sore:' + k));
           if (f.sym) flagSet.add('sym:' + f.sym);
           f.areas.forEach(k => { if (k !== 'ok') flagSet.add('area:' + k); });
+          let sessDrops = 0, sessPeaks = 0;
           (sess?.exercises || []).forEach(ex => {
             const tags = Array.isArray(ex?.feelTags) ? ex.feelTags.filter(t => t !== 'hit') : [];
             tags.forEach(t => flagSet.add('ex:' + t));
             if (sIdx === 0 && tags.length && ex.name) {
               flaggedMap.set(ex.name, tags);
             }
+            if (sIdx <= 3 && String(ex?.name || '').trim()) {
+              const res = assessExerciseExecution(ex);
+              if (res.status === 'fatigue_drop' || res.status === 'lighter') {
+                sessDrops += 1;
+                if (res.primaryMuscle) cautiousMuscles.add(res.primaryMuscle);
+                if (res.isUnilateral && (res.group === 'legs' || res.group === 'glutes')) flagSet.add('perf:uni_leg_drop');
+              } else if (res.status === 'exceeded') {
+                sessPeaks += 1;
+                if (res.primaryMuscle) strongMuscles.add(res.primaryMuscle);
+              }
+            }
           });
+          if (sessDrops >= 2 || (f.sore.includes('lowback_fatigue') && sessDrops >= 1)) recoverHits += 1;
+          else if (sessPeaks >= 1 && sessDrops === 0) peakHits += 1;
         });
+        const readiness = recoverHits >= 1 ? 'recover' : peakHits >= 1 ? 'peak' : 'steady';
         return {
-          needAnkleCore: flagSet.has('ex:forefoot') || flagSet.has('ex:wobbly') || flagSet.has('area:ankle') || flagSet.has('sym:unstable'),
+          readiness,
+          cautiousMuscles,
+          strongMuscles,
+          needAnkleCore: flagSet.has('ex:forefoot') || flagSet.has('ex:wobbly') || flagSet.has('area:ankle') || flagSet.has('sym:unstable') || flagSet.has('perf:uni_leg_drop'),
           quadDominant: flagSet.has('sore:quads') && !flagSet.has('sore:glutes'),
           needWristSafe: flagSet.has('area:wrist'),
           needLowBackSafe: flagSet.has('area:lowback') || flagSet.has('sore:lowback_fatigue') || flagSet.has('ex:joint'),
           needNeckPosture: flagSet.has('area:neck'),
           needLrBalance: flagSet.has('ex:lr_diff') || flagSet.has('sym:left_weak') || flagSet.has('sym:right_weak'),
           flaggedExercises: [...flaggedMap.entries()].map(([name, tags]) => ({ name, tags })),
-          hasAnyAdaptation: flagSet.has('ex:forefoot') || flagSet.has('ex:wobbly') || flagSet.has('area:ankle') || flagSet.has('sym:unstable') ||
+          hasAnyAdaptation: flagSet.has('ex:forefoot') || flagSet.has('ex:wobbly') || flagSet.has('area:ankle') || flagSet.has('sym:unstable') || flagSet.has('perf:uni_leg_drop') ||
             (flagSet.has('sore:quads') && !flagSet.has('sore:glutes')) || flagSet.has('area:wrist') || flagSet.has('area:lowback') ||
-            flagSet.has('sore:lowback_fatigue') || flagSet.has('area:neck') || flagSet.has('ex:lr_diff') || flagSet.has('sym:left_weak') || flagSet.has('sym:right_weak')
+            flagSet.has('sore:lowback_fatigue') || flagSet.has('area:neck') || flagSet.has('ex:lr_diff') || flagSet.has('sym:left_weak') || flagSet.has('sym:right_weak') || readiness !== 'steady'
         };
       }
       function renderBodyFeedback() {
@@ -2244,10 +2783,20 @@
         render();
         showToast(L('已取消修改，原训练记录保持不变', 'Edit canceled — original session unchanged'));
       }
-      function buildPostureInsights(source, dyn) {
+      function buildPostureInsights(source, dyn, readinessReport) {
         const insights = [];
         const named = (source?.exercises || []).filter(ex => String(ex?.name || '').trim());
         const feel = normalizeFeel(source?.feel);
+        const dropUni = (readinessReport?.rows || []).filter(r => (r.status === 'fatigue_drop' || r.status === 'lighter') && r.isUnilateral).map(r => r.name);
+        if (dropUni.length && !named.some(ex => (ex.feelTags || []).some(t => t === 'forefoot' || t === 'wobbly'))) {
+          insights.push({
+            tone: 'warn',
+            title: L('实做数据提示：' + dropUni.join('、') + ' 后段稳控偏吃力', 'Set data check: ' + dropUni.join(', ') + ' slowed late sets'),
+            body: L('系统从你的实际重量/次数检测到单侧下肢动作后段掉次或降重，若同时感到晃动或前脚掌飘，建议在动作卡顺手点一下反馈标签，并先补 1–2 组「徒手单腿提踵」稳住抓地。', 'Your actual sets dipped on unilateral leg work — if it felt wobbly, tag it on the card and prep with single-leg heel raises.'),
+            actionId: '1387',
+            actionLabel: L('＋ 加入单腿提踵激活', '＋ Add heel raise prep')
+          });
+        }
         const ankleHits = named.filter(ex => (ex.feelTags || []).some(t => t === 'forefoot' || t === 'wobbly'));
         if (ankleHits.length || feel.areas.includes('ankle') || feel.sym === 'unstable' || dyn?.needAnkleCore) {
           const names = ankleHits.map(e => e.name).join('、');
@@ -2454,13 +3003,14 @@
         const gainsList = comparisons.filter(c => c.tone === 'up').map(c => c.name + ' ' + c.diffText);
         const newList = comparisons.filter(c => c.isNew).map(c => c.name);
         const dynProfile = computeDynamicFeedbackProfile();
-        const insights = buildPostureInsights(source, dynProfile);
+        const readinessReport = evaluateSessionReadiness(source);
+        const insights = buildPostureInsights(source, dynProfile, readinessReport);
         return {
           hasSource: true, isDraft, date: source.date, muscles, vol, timedSec, doneSets,
           exCount: namedEx.length, comparisons: comparisons.slice(0, 6),
           recentCount: recentSessions.length, areaOrder, areaCounts, nextPlan, leastAreas: fallbackLeast,
           feelTags: feelSummaryTags(source.feel),
-          primaryTargetsList, gainsList, newList, insights, dynProfile,
+          primaryTargetsList, gainsList, newList, insights, dynProfile, readinessReport,
           todayMuscleLevels, todayMuscleSources, monthMuscleLevels, monthMuscleExamples
         };
       }
@@ -2582,6 +3132,20 @@
             '<div class="review-gain-row"><span class="review-gain-lbl">' + L('本次练了哪里', 'Targets Hit') + '</span><strong>' + escapeHtml(targetsSummary) + '</strong></div>' +
             '<div class="review-gain-row"><span class="review-gain-lbl">' + L('本次显著提升', 'Notable Gains') + '</span><strong class="' + ((data.gainsList || []).length ? 'is-up' : '') + '">' + escapeHtml(gainsSummary) + '</strong></div>' +
           '</div>';
+          const rr = data.readinessReport;
+          const readinessHtml = rr
+            ? '<div class="review-readiness-card is-' + rr.tone + '">' +
+                '<div class="readiness-head"><strong>' + escapeHtml(L(rr.titleZh, rr.titleEn)) + '</strong></div>' +
+                '<div class="readiness-bullets">' + rr.bullets.map(b => '<p>' + escapeHtml(b) + '</p>').join('') + '</div>' +
+                (rr.rows.length ? '<div class="readiness-rows">' + rr.rows.slice(0, 5).map(row =>
+                  '<div class="readiness-row">' +
+                    '<span class="readiness-ex">' + escapeHtml(row.name) + '</span>' +
+                    '<span class="readiness-vs">' + escapeHtml((row.targetText ? L('目标 ', 'Goal ') + row.targetText + ' → ' : '') + L('实做 ', 'Done ') + row.actualText) + '</span>' +
+                    '<span class="target-status-pill is-' + (row.tone || 'good') + '">' + escapeHtml(L(row.badgeZh, row.badgeEn)) + '</span>' +
+                  '</div>'
+                ).join('') + '</div>' : '') +
+              '</div>'
+            : '';
           const feelBarHtml = (data.feelTags?.length)
             ? '<div class="review-feel-bar">' +
                 (data.feelTags || []).map(t => '<span class="history-feel-pill is-' + t.tone + '">' + escapeHtml(t.text) + '</span>').join('') +
@@ -2599,7 +3163,7 @@
                 ).join('') +
               '</div>'
             : '';
-          panel.innerHTML = kpis + gainsCardHtml + feelBarHtml + anatomyHtml + insightsHtml + compHtml + pillsHtml + nextBar;
+          panel.innerHTML = kpis + readinessHtml + gainsCardHtml + feelBarHtml + anatomyHtml + insightsHtml + compHtml + pillsHtml + nextBar;
         }
         panel.querySelectorAll('[data-insight-add]').forEach(btn => btn.addEventListener('click', () => {
           const id = btn.dataset.insightAdd;
@@ -2770,12 +3334,13 @@
             ? L('有 ' + untickedCount + ' 组已填数字但没打 ✓（太累忘了点也没关系，点绿键直接帮你全打勾再保存；或者点「回去修正」返回改一下）：', untickedCount + ' logged set(s) are not ticked ✓. Auto-tick them all and save, or go back to fix:')
             : L('有 ' + emptyExercises.length + ' 个动作还没填任何重量/次数/秒数，你可以回去补填或删掉，也可以直接保存：', emptyExercises.length + ' exercise(s) have no numbers logged yet. Go back to edit/remove or save as is:');
         }
-        const itemsHtml = untickedGroups.map(g =>
-          '<button type="button" class="finish-check-item" data-fix-ex="' + escapeHtml(g.ex.id) + '">' +
-            '<div class="finish-check-item-head"><strong>' + escapeHtml(g.ex.name || L('未命名动作', 'Untitled')) + '</strong><span class="finish-check-badge">' + L('未打 ✓', 'Unticked') + '</span></div>' +
+        const itemsHtml = untickedGroups.map(g => {
+          const allUncheckedPre = Boolean(g.ex?.targetPlan && (g.ex.sets || []).every(s => !s.done));
+          return '<button type="button" class="finish-check-item" data-fix-ex="' + escapeHtml(g.ex.id) + '">' +
+            '<div class="finish-check-item-head"><strong>' + escapeHtml(g.ex.name || L('未命名动作', 'Untitled')) + '</strong><span class="finish-check-badge">' + (allUncheckedPre ? L('预填未打 ✓', 'Prefilled unticked') : L('未打 ✓', 'Unticked')) + '</span></div>' +
             '<div class="finish-check-item-sub">' + escapeHtml(g.setsInfo.join(' · ')) + '</div>' +
-          '</button>'
-        ).concat(emptyExercises.map(ex =>
+          '</button>';
+        }).concat(emptyExercises.map(ex =>
           '<button type="button" class="finish-check-item empty-warn" data-fix-ex="' + escapeHtml(ex.id) + '">' +
             '<div class="finish-check-item-head"><strong>' + escapeHtml(ex.name) + '</strong><span class="finish-check-badge warn">' + L('未填组数', 'Empty') + '</span></div>' +
             '<div class="finish-check-item-sub">' + L('点此定位去补填或点 × 删除该动作', 'Tap to jump there and log or delete') + '</div>' +
@@ -3675,9 +4240,9 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261213_v47"></script>
+    <script src="workout-extras.js?v=20261213_v48"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
-    <script src="workout-history.js?v=20261212_v43"></script>
+    <script src="workout-history.js?v=20261213_v48"></script>
     <script>
       if ('serviceWorker' in navigator) {
         // 首次访问时 controller 是空的（这一次装完不用刷新）；之后换成新版才自动刷新一次，

@@ -37,11 +37,19 @@
   }
   const groupsText = groups => groups.map(muscles().groupLabel).join(' · ') || L('训练', 'Session');
 
-  // 刚加进来、组数还空着的动作：按上一次的重量次数或秒数填好（不打勾）。每个动作只自动填一次，之后你清空了也不会再填。
+  // 刚加进来、组数还空着的动作：按渐进目标（有历史按上次微升，新动作按相近历史估算起步）填好 4 组（不打勾）。每个动作只自动填一次，之后你清空了也不会再填。
   function prefill() {
     let changed = false;
     app().getState().current.exercises.forEach(ex => {
-      if (ex.prefillDone || !isBlank(ex)) return;
+      if (!named(ex) || ex.prefillDone || !isBlank(ex)) return;
+      if (typeof app().applyProgressiveTarget === 'function') {
+        if (app().applyProgressiveTarget(ex)) {
+          const last = history(ex)[0];
+          ex.prefilledFrom = last?.session?.date || 'starter';
+          changed = true;
+        }
+        return;
+      }
       const last = history(ex)[0];
       if (!last) return;
       const timed = isTimed(last.ex);
@@ -141,7 +149,10 @@
       const freqBadge = (freq && freq.level && freq.level !== 'none')
         ? '<span class="exercise-freq is-' + freq.level + '">' + escapeHtml(freq.shortText) + '</span>'
         : '';
-      line.innerHTML = '<span class="exercise-count">' + L('已练 ' + past.length + ' 次', past.length + (past.length === 1 ? ' time' : ' times')) + '</span>' + freqBadge + '<span>' + escapeHtml(L('上次 ' + shortDate(last.session.date), 'Last ' + shortDate(last.session.date)) + (lastSets ? '：' + lastSets : '')) + '</span>' + (ex.prefilledFrom ? '<span class="exercise-prefilled">' + L('已按上次填好', 'Prefilled') + '</span>' : '');
+      const prefillTag = ex.prefilledFrom
+        ? '<span class="exercise-prefilled">' + (ex.targetPlan ? L('已填进阶目标', 'Target filled') : L('已按上次填好', 'Prefilled')) + '</span>'
+        : '';
+      line.innerHTML = '<span class="exercise-count">' + L('已练 ' + past.length + ' 次', past.length + (past.length === 1 ? ' time' : ' times')) + '</span>' + freqBadge + '<span>' + escapeHtml(L('上次 ' + shortDate(last.session.date), 'Last ' + shortDate(last.session.date)) + (lastSets ? '：' + lastSets : '')) + '</span>' + prefillTag;
       card.querySelector('.exercise-head').after(line);
     });
   }
