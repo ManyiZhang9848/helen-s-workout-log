@@ -543,6 +543,9 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .readiness-vs { color:var(--muted); margin-right:auto; }
 .ai-status-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
 .ai-status-bar .ai-status { margin-bottom:0; }
+.ai-status-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.ai-stale-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding:7px 10px; border-radius:10px; border:1px solid #785b22; background:rgba(43,34,18,.78); font-size:11px; color:#fde68a; line-height:1.4; }
+.ai-stale-bar button { flex-shrink:0; border:1px solid #96722b; border-radius:999px; padding:2px 9px; background:#3a2c12; color:#fde68a; font-size:11px; font-weight:800; cursor:pointer; }
 .ai-copy-btn { border:1px solid #3c5d45; border-radius:999px; padding:3px 10px; background:#17281c; color:var(--green); font-size:11px; font-weight:800; cursor:pointer; }
 .ai-content { white-space:normal !important; display:grid; gap:6px; }
 .ai-content p { margin:0; font-size:14px; line-height:1.68; color:#e3e7e1; }
