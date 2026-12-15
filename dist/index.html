@@ -212,7 +212,7 @@
       .history-card p { grid-column:1 / -1; margin:0; color:var(--muted); font-size:13px; }
       .history-card time { color:var(--muted); font-size:12px; }
       .history-card .history-stats { color:var(--green); font-size:13px; font-weight:750; }
-      .history-card-actions { grid-column:1 / -1; display:flex; justify-content:flex-end; gap:8px; padding-top:4px; }
+      .history-card-actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; padding-top:4px; }
       .history-share-btn { border:1px solid #3c5442; border-radius:8px; padding:4px 10px; background:#1b241e; color:var(--green); font-size:12px; font-weight:800; cursor:pointer; }
       .history-share-btn:hover { border-color:var(--green); }
       .history-del-btn { border:1px solid #5a3c3c; border-radius:8px; padding:4px 10px; background:#241b1b; color:#e08a8a; font-size:12px; font-weight:800; cursor:pointer; }
@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v50 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v51 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -369,8 +369,24 @@
       <section class="ai-card" id="reviewCard" aria-labelledby="ai-heading" data-page-node-id="dBwlZrzEyxv849HVxbbeYi">
         <div class="ai-head" data-page-node-id="IECsHFv9ypPo0rO9JGOnXL"><div data-page-node-id="oxFcPXgzGlfgItRpUP3pdo"><div class="ai-kicker" data-en="Workout Review" data-page-node-id="Crz4oeYToJtp8R7qo6AhFK">智能训练复盘</div><h2 id="ai-heading" data-en="Instant progress & next-session insights" data-page-node-id="a3fJXX8vPwSxjBEZ63muAG">自动对比历史进步与下次建议</h2><p data-en="Computed locally from your real logs — compares personal bests, 30-day muscle balance, and what to train next with zero setup." data-page-node-id="seKjLz6y2gkby1IVg2YAF8">免配置、零等待，直接基于你的真实记录生成进度对比、近 30 天部位分布与下次优先部位。</p></div><div class="review-head-actions"><button type="button" class="ai-button" id="copyReviewBtn" data-en="Copy">复制复盘</button></div></div>
         <div class="review-panel" id="reviewPanel"></div>
+        <details class="coach-feed-details" id="coachFeedDetails">
+          <summary><span data-en="Feed real coach replies to AI (make it know you better)">喂真实教练回复给 AI · 让它越来越懂你</span><span class="coach-mem-badge" id="coachMemBadge">去记录</span></summary>
+          <div class="coach-feed-body">
+            <p class="coach-feed-hint" data-en="Paste what your real coach told you. AI learns your coach’s cues, load rules, and corrections over time (stored locally only).">把真实教练对动作、重量或体态的原话/微信回复贴进来，AI 会长期记住你教练的思路，以后连你自主训练都会顺着教练风格帮把关（仅存本机）。</p>
+            <div class="coach-quick-chips" id="coachQuickChips"></div>
+            <label for="coachReplyInput" id="coachReplyLabel" data-en="Real coach’s reply for this session">真实教练对这节课的点评 / 原话</label>
+            <textarea id="coachReplyInput" rows="2" maxlength="400" placeholder="例如：上斜推胸肘稍微内收别架太平；5kg太轻了下次上7.5kg；臀推前先做两组骨盆呼吸" data-en-ph="e.g. Tuck elbows slightly on incline press; 5kg is light, try 7.5kg next time"></textarea>
+            <label for="coachPinnedInput" data-en="Standing coach preferences &amp; rules (always remembered)">长期教练习惯 / 核心要求（每次 AI 分析都会优先遵守）</label>
+            <textarea id="coachPinnedInput" rows="2" maxlength="400" placeholder="例如：我教练看重慢放控制和沉肩呼吸，不盲目冲大重量；练臀腿前必先激活足踝与核心" data-en-ph="e.g. Coach prioritizes controlled eccentrics and bracing over heavy ego weights"></textarea>
+            <div class="coach-feed-actions">
+              <button type="button" class="coach-save-btn" id="saveCoachMemBtn" data-en="Save coach feedback">记住反馈</button>
+              <button type="button" class="ai-button ai-sub-btn" id="saveCoachAndAiBtn" data-en="Save &amp; rewrite AI review">记住并让 AI 按教练重评</button>
+            </div>
+            <div class="coach-mem-list" id="coachMemHistoryList"></div>
+          </div>
+        </details>
         <details class="ai-settings" data-page-node-id="lawR4DBFhZqMAaFBDbGDHj"><summary data-page-node-id="SLH2rS5PzioBJF8YNq1f5T"><span data-en="Optional: External AI polish (DeepSeek or local Ollama)" style="display:inline-block; vertical-align:top;">进阶：外接 DeepSeek / 本地 Ollama AI 润色（可选）</span></summary><div class="ai-config" data-page-node-id="iJLH2obhtPx8ghetOxwHHP"><div class="ai-mode" role="group" aria-label="模型模式" data-en-aria="Model mode" data-page-node-id="lwGnoIXz5aINZNHjnJnCaM"><button type="button" class="mode-button active" data-mode="remote" data-en="DeepSeek cloud" data-page-node-id="3UBOTFsbYfOHehMxjHdMEX">DeepSeek 云端</button><button type="button" class="mode-button" data-mode="local" data-en="Local Ollama" data-page-node-id="3sfYM7RKAgAjFMGgpsU6ZB">电脑本地 Ollama</button></div><p class="ai-mode-note" id="aiModeNote" data-page-node-id="bKZQYoXxgCu3GTjxmhyLHF"></p><label for="aiEndpoint" data-en="Endpoint" data-page-node-id="fGhItlTxAMEq3hN6u9xcu2">接口地址</label><input id="aiEndpoint" inputmode="url" data-page-node-id="55FjBYYSUHUHI4wgFsw6jw" /><label for="aiModel" data-en="Model" data-page-node-id="v08AAjtsEH7Fr0OuohSocQ">模型名称</label><input id="aiModel" data-page-node-id="vBXdOQ9gSy0DvhQ5EhrE28" /><label for="aiKey" data-page-node-id="PaFKYKVzsPHepUY86GNZ4E">API Key <span id="aiKeyHint" data-page-node-id="WbDPHzht7o568Fwrd3WbR4">（云端需要）</span></label><input id="aiKey" type="password" autocomplete="off" placeholder="只保存在当前页面，不写入训练记录" data-en-ph="Kept on this page only, never saved to your log" data-page-node-id="niacD2R3jIFYlsUP2gSgxd" /><details class="local-setup" id="localSetup" hidden data-page-node-id="OCbW4PR6BBnDfJyZEDbjfg"><summary data-page-node-id="5Q4wIZKkU36VEZVE6oDzQ6"><span data-en="How to start local mode" style="display:inline-block; vertical-align:top;">本地模式怎么启动</span></summary><strong data-en="Works while Ollama is running on your computer" data-page-node-id="DpEVICyVzk3gbwO7fTTKZ9">电脑开着 Ollama 时可用</strong><span data-en="When restarting the local service, run:" data-page-node-id="Y7Q1qXqDQCMAlIHVJetjBC">重新启动本地服务时运行：</span><code id="localOriginHint" data-page-node-id="neql2nF8E99n1asD4crif4">OLLAMA_ORIGINS="https://你的网站地址" ollama serve</code><code data-page-node-id="MVSkgrUYUYETSk77Rmbbp1">ollama run deepseek-r1:7b</code></details>        <div class="ai-extra-actions"><button type="button" class="local-test" id="testLocal" hidden data-en="Test local service" data-page-node-id="kc22lQdlrczLr1NF4rjQo5">检测本地服务</button><button type="button" class="ai-button ai-sub-btn" id="generateSummary" data-en="Deep AI Coach Review" data-page-node-id="tBLKmwyM9oq5mwKYcebtwz">生成 AI 深度教练复盘</button></div><p class="ai-disclosure" data-en="When you generate an external AI summary, your workout data is sent to the selected model. The API key stays on this page only — re-enter it after a refresh." data-page-node-id="BL482umimuSyfmbMMn8CGI">只有当你主动点击上方 AI 按钮时才会发送数据；API Key 只保留在当前页面内，刷新后需要重新输入。</p></div></details>
-        <div class="ai-output" id="aiOutput" hidden data-page-node-id="V4w8NBCwBSxN9Sg4Iyekag"><div class="ai-status-bar"><div class="ai-status" data-en="AI Coach Deep Review" data-page-node-id="lSQ2YanfJLPF9h29nkAX4c">AI 教练划重点复盘</div><div class="ai-status-actions"><button type="button" class="ai-copy-btn" id="regenAiBtn" data-en="Rewrite">重生成</button><button type="button" class="ai-copy-btn" id="copyAiBtn" data-en="Copy">复制</button></div></div><div class="ai-stale-bar" id="aiStaleBar" hidden><span data-en="Old template summary · tap Rewrite with your Key for coach style">旧版模板总结 · 填好 Key 点「重生成」即换新版人话教练点评</span><button type="button" id="clearStaleAiBtn" data-en="Clear">清掉</button></div><div class="ai-content" id="aiContent" data-page-node-id="hUIs39XgriQCmZYOMgy4cF"></div></div>
+        <div class="ai-output" id="aiOutput" hidden data-page-node-id="V4w8NBCwBSxN9Sg4Iyekag"><div class="ai-status-bar"><div class="ai-status-left"><div class="ai-status" data-en="AI Coach Deep Review" data-page-node-id="lSQ2YanfJLPF9h29nkAX4c">AI 教练划重点复盘</div><span class="ai-coach-sync-pill" id="aiCoachMemPill" hidden></span></div><div class="ai-status-actions"><button type="button" class="ai-copy-btn" id="regenAiBtn" data-en="Rewrite">重生成</button><button type="button" class="ai-copy-btn" id="copyAiBtn" data-en="Copy">复制</button></div></div><div class="ai-stale-bar" id="aiStaleBar" hidden><span data-en="Old template summary · tap Rewrite with your Key for coach style">旧版模板总结 · 填好 Key 点「重生成」即换新版人话教练点评</span><button type="button" id="clearStaleAiBtn" data-en="Clear">清掉</button></div><div class="ai-content" id="aiContent" data-page-node-id="hUIs39XgriQCmZYOMgy4cF"></div></div>
       </section>
 
       <section class="report-card" aria-labelledby="report-heading" data-page-node-id="W2oiLhlq6bf8Ep5OhYe9Eu">
@@ -578,7 +594,24 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261214_v50" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <dialog class="extra-dialog rec-dialog coach-dialog" id="coachReplyModal" aria-labelledby="coachModalTitle">
+      <header class="extra-header">
+        <h2 id="coachModalTitle" data-en="Save Real Coach Reply">记录真实教练反馈</h2>
+        <button class="extra-close" id="closeCoachModal" aria-label="关闭教练反馈弹窗" data-en-aria="Close">×</button>
+      </header>
+      <div class="rec-dialog-body coach-modal-body">
+        <p class="rec-context-note" id="coachModalMeta"></p>
+        <label class="coach-modal-lbl" for="coachModalText" data-en="Coach’s message or corrections">教练微信回复 / 本节课纠正要点</label>
+        <textarea id="coachModalText" class="coach-modal-textarea" rows="4" maxlength="400" placeholder="粘贴教练回复，比如哪几个动作姿势要调、哪个重量该加或先稳住..." data-en-ph="Paste your coach's feedback, form cues, or load adjustments..."></textarea>
+        <label class="coach-pin-check"><input type="checkbox" id="coachModalPinCheck" /> <span data-en="Also pin to standing coach preferences for future AI reviews">同时总结追加进「长期教练习惯」，以后每次 AI 点评都会记住</span></label>
+        <div class="coach-modal-actions">
+          <button type="button" class="coach-save-btn" id="coachModalSaveOnly" data-en="Save &amp; learn">保存并让 AI 记住</button>
+          <button type="button" class="extra-primary" id="coachModalSaveAndAi" data-en="Save &amp; rewrite AI review">保存并重评当前训练</button>
+        </div>
+      </div>
+    </dialog>
+
+    <link rel="stylesheet" href="workout-extras.css?v=20261215_v51" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -2713,10 +2746,16 @@
           const feelHtml = feelTags.length
             ? '<div class="history-feel-tags">' + feelTags.map(t => '<span class="history-feel-pill is-' + t.tone + '">' + escapeHtml(t.text) + '</span>').join('') + '</div>'
             : '';
-          return '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + statText + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p>' + feelHtml + '<div class="history-card-actions"><button type="button" class="history-edit-btn" data-edit-index="' + index + '">' + icon('edit') + ' ' + L('修改', 'Edit') + '</button><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>';
+          const coachHtml = session.coachReply
+            ? '<div class="history-coach-note"><strong>' + L('教练反馈', 'Coach reply') + '：</strong>' + escapeHtml(session.coachReply) + '</div>'
+            : '';
+          return '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + statText + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p>' + feelHtml + coachHtml + '<div class="history-card-actions"><button type="button" class="history-edit-btn" data-edit-index="' + index + '">' + icon('edit') + ' ' + L('修改', 'Edit') + '</button><button type="button" class="history-coach-btn" data-coach-index="' + index + '">' + L('记教练反馈', 'Coach note') + '</button><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>';
         }).join('') : '<div class="history-empty">' + L('完成并保存一次训练后，真实记录会显示在这里。', 'Your real sessions appear here once you finish and save one.') + '</div>';
         $('historyList').querySelectorAll('[data-edit-index]').forEach(btn => {
           btn.addEventListener('click', () => editSavedSession(Number(btn.dataset.editIndex)));
+        });
+        $('historyList').querySelectorAll('[data-coach-index]').forEach(btn => {
+          btn.addEventListener('click', () => openCoachReplyModal(Number(btn.dataset.coachIndex)));
         });
         $('historyList').querySelectorAll('[data-share-index]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2754,6 +2793,7 @@
           durationManual: Boolean(String(session.duration || '').trim()),
           calories: String(session.calories || ''),
           notes: session.notes || '',
+          coachReply: session.coachReply || '',
           feel: normalizeFeel(session.feel),
           type: session.type === 'self' ? 'self' : 'coach',
           editingIdx: idx,
@@ -3232,13 +3272,169 @@
         flushBullets();
         return blocks.join('');
       }
+      const COACH_MEMORY_KEY = 'strength-coach-memory-v1';
+      const COACH_QUICK_TAGS = [
+        ['教练说这组重量轻了，下次可加', 'Coach: weight felt light, bump next time'],
+        ['教练让先稳住控制和离心，先别加重', 'Coach: hold weight, slow down control first'],
+        ['教练提醒防耸肩/沉肩收肋骨，别用腕腰代偿', 'Coach: keep shoulders down & ribs stacked'],
+        ['练前要多做几组激活再上主项', 'Coach: add activation warm-up sets first']
+      ];
+      function loadCoachMemory() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(COACH_MEMORY_KEY));
+          return {
+            pinned: String(raw?.pinned || ''),
+            replies: Array.isArray(raw?.replies) ? raw.replies.filter(r => r && String(r.reply || '').trim()) : []
+          };
+        } catch {
+          return { pinned: '', replies: [] };
+        }
+      }
+      function saveCoachMemory(mem) {
+        try { localStorage.setItem(COACH_MEMORY_KEY, JSON.stringify(mem)); } catch (e) {}
+      }
+      function activeCoachTarget() {
+        if ((state.current?.exercises || []).length) {
+          const d = state.current.date || localDateStr();
+          const f = dayMuscleLabels([state.current]).fullText || L('本次训练', 'Current workout');
+          return { target: state.current, isDraft: true, date: d, focus: f, sessionIdx: -1 };
+        }
+        if ((state.sessions || []).length) {
+          const s = state.sessions[0];
+          const f = dayMuscleLabels([s]).fullText || L('上次训练', 'Last workout');
+          return { target: s, isDraft: false, date: s.date || '', focus: f, sessionIdx: 0 };
+        }
+        return null;
+      }
+      function upsertCoachFeedback({ sessionIdx = -1, replyText, pinnedText, appendToPinned = false }) {
+        const mem = loadCoachMemory();
+        let targetObj = null, dateStr = localDateStr(), focusStr = L('训练', 'Session');
+        if (sessionIdx >= 0 && state.sessions[sessionIdx]) {
+          targetObj = state.sessions[sessionIdx];
+          dateStr = targetObj.date || localDateStr();
+          focusStr = dayMuscleLabels([targetObj]).fullText || focusStr;
+        } else {
+          const act = activeCoachTarget();
+          if (act) {
+            targetObj = act.target;
+            dateStr = act.date || localDateStr();
+            focusStr = act.focus || focusStr;
+          }
+        }
+        const cleanReply = replyText !== undefined ? String(replyText || '').trim() : undefined;
+        if (targetObj && cleanReply !== undefined) {
+          if (cleanReply) targetObj.coachReply = cleanReply;
+          else delete targetObj.coachReply;
+        }
+        if (pinnedText !== undefined) {
+          mem.pinned = String(pinnedText || '').trim().slice(0, 400);
+        }
+        if (appendToPinned && cleanReply) {
+          const piece = cleanReply.slice(0, 140);
+          if (!mem.pinned.includes(piece)) {
+            mem.pinned = (mem.pinned ? mem.pinned + '；' : '') + piece;
+            mem.pinned = mem.pinned.slice(0, 400);
+          }
+        }
+        if (cleanReply) {
+          const id = dateStr + '__' + focusStr;
+          const idx = mem.replies.findIndex(r => r.id === id || (r.date === dateStr && r.reply === cleanReply));
+          const entry = { id, date: dateStr, focus: focusStr, reply: cleanReply.slice(0, 400), updatedAt: localDateStr() };
+          if (idx >= 0) mem.replies.splice(idx, 1);
+          mem.replies.unshift(entry);
+          mem.replies = mem.replies.slice(0, 10);
+        }
+        saveCoachMemory(mem);
+        saveState();
+        renderHistory();
+        renderCoachFeedPanel();
+        return mem;
+      }
+      function coachContextCount(source) {
+        const mem = loadCoachMemory();
+        const extraCurrent = (source?.coachReply && !mem.replies.some(r => r.reply === source.coachReply)) ? 1 : 0;
+        const pinCount = mem.pinned.trim() ? 1 : 0;
+        return mem.replies.length + extraCurrent + pinCount;
+      }
+      function renderCoachFeedPanel() {
+        const mem = loadCoachMemory();
+        const act = activeCoachTarget();
+        const badge = $('coachMemBadge');
+        const total = mem.replies.length + (mem.pinned.trim() ? 1 : 0);
+        if (badge) {
+          badge.textContent = total ? L('已学 ' + total + ' 条', total + ' learned') : L('去投喂', 'Add');
+          badge.classList.toggle('is-active', total > 0);
+        }
+        const label = $('coachReplyLabel');
+        if (label) {
+          label.textContent = act
+            ? L('真实教练对「' + formatDate(act.date) + ' · ' + act.focus + '」的点评', 'Coach reply for ' + formatDate(act.date) + ' · ' + act.focus)
+            : L('真实教练对这节课的点评 / 原话', 'Real coach’s reply for this session');
+        }
+        const rInput = $('coachReplyInput');
+        if (rInput && document.activeElement !== rInput) rInput.value = act?.target?.coachReply || '';
+        const pInput = $('coachPinnedInput');
+        if (pInput && document.activeElement !== pInput) pInput.value = mem.pinned || '';
+        const chipsWrap = $('coachQuickChips');
+        if (chipsWrap) {
+          chipsWrap.innerHTML = COACH_QUICK_TAGS.map(([zh, en], idx) =>
+            '<button type="button" class="coach-q-chip" data-coach-q="' + idx + '">＋ ' + escapeHtml(L(zh, en)) + '</button>'
+          ).join('');
+          chipsWrap.querySelectorAll('[data-coach-q]').forEach(btn => btn.addEventListener('click', () => {
+            const pair = COACH_QUICK_TAGS[Number(btn.dataset.coachQ)];
+            if (!pair || !rInput) return;
+            const add = L(pair[0], pair[1]);
+            rInput.value = rInput.value.trim() ? (rInput.value.trim() + '；' + add) : add;
+            rInput.focus();
+          }));
+        }
+        const listEl = $('coachMemHistoryList');
+        if (listEl) {
+          if (!mem.replies.length) {
+            listEl.innerHTML = '';
+          } else {
+            listEl.innerHTML = '<div class="coach-mem-list-title">' + L('AI 已记住的近期教练原话（自动随训练更新）', 'Recent coach replies AI remembers') + '</div>' +
+              mem.replies.slice(0, 4).map((item, idx) =>
+                '<div class="coach-mem-item"><div class="coach-mem-text"><strong>' + escapeHtml((item.date ? item.date.slice(5) : '') + (item.focus ? ' · ' + item.focus : '')) + '：</strong>' + escapeHtml(item.reply) + '</div><button type="button" class="coach-mem-del" data-del-coach-mem="' + idx + '" aria-label="' + L('删除此条记忆', 'Remove') + '">×</button></div>'
+              ).join('');
+            listEl.querySelectorAll('[data-del-coach-mem]').forEach(btn => btn.addEventListener('click', () => {
+              const cur = loadCoachMemory();
+              cur.replies.splice(Number(btn.dataset.delCoachMem), 1);
+              saveCoachMemory(cur);
+              renderCoachFeedPanel();
+              showToast(L('已移除该条教练记忆', 'Removed from coach memory'));
+            }));
+          }
+        }
+      }
+      let editingCoachModalIdx = -1;
+      function openCoachReplyModal(idx) {
+        const s = state.sessions[idx];
+        const dlg = $('coachReplyModal');
+        if (!s || !dlg) return;
+        editingCoachModalIdx = idx;
+        const focus = dayMuscleLabels([s]).fullText || L('训练', 'Session');
+        const exNames = (s.exercises || []).map(e => e.name).filter(Boolean).slice(0, 4).join('、');
+        if ($('coachModalMeta')) {
+          $('coachModalMeta').textContent = formatDate(s.date) + ' · ' + focus + (exNames ? '（' + exNames + '）' : '');
+        }
+        if ($('coachModalText')) $('coachModalText').value = s.coachReply || '';
+        if ($('coachModalPinCheck')) $('coachModalPinCheck').checked = false;
+        if (!dlg.open) dlg.showModal();
+      }
       const STALE_AI_RE = /单位未记录|未记录RPE|本次训练概览：训练日期为|无法进一步判断|总训练量.*口径未记录|unit not recorded|cannot be further assessed/i;
       function renderAi() {
         renderReview();
-        const out = $('aiOutput'), content = $('aiContent'), stale = $('aiStaleBar');
+        renderCoachFeedPanel();
+        const out = $('aiOutput'), content = $('aiContent'), stale = $('aiStaleBar'), memPill = $('aiCoachMemPill');
         if (!out || !content) return;
         out.hidden = !state.aiSummary;
         if (stale) stale.hidden = !(state.aiSummary && STALE_AI_RE.test(state.aiSummary));
+        if (memPill) {
+          const cnt = coachContextCount(summarySource());
+          memPill.hidden = cnt === 0;
+          if (cnt > 0) memPill.textContent = L('已参考 ' + cnt + ' 条教练反馈', 'Aligned with ' + cnt + ' coach note' + (cnt === 1 ? '' : 's'));
+        }
         content.innerHTML = state.aiSummary ? formatAiOutputHtml(state.aiSummary) : '';
       }
       function addExercise() { if (window.openExerciseLibrary) { window.openExerciseLibrary(); return; } addCustomExercise(); }
@@ -3448,6 +3644,7 @@
           duration: state.current.duration,
           calories: state.current.calories,
           notes: state.current.notes,
+          ...(String(state.current.coachReply || '').trim() ? { coachReply: String(state.current.coachReply).trim() } : {}),
           ...(cleanFeel.sym || cleanFeel.areas.length || cleanFeel.sore.length ? { feel: cleanFeel } : {}),
           volume: totalVolume(),
           timedSeconds: validExercises.reduce((sum, ex) => sum + exerciseSeconds(ex), 0),
@@ -3573,6 +3770,18 @@
         }
         lines.push('\n【个人器械与训练风格偏好】');
         lines.push('- ' + prefsSummaryText(prefs) + (prefs.goalStyle === 'posture_sculpt' ? '；目标偏向：体态稳控 + 线条塑形 + 关节友好' : ''));
+        const coachMem = loadCoachMemory();
+        if (coachMem.pinned.trim() || coachMem.replies.length || (source.coachReply || '').trim()) {
+          lines.push('\n【真实教练要求与历史反馈（最高校准基准，必须对齐遵循）】');
+          if (coachMem.pinned.trim()) lines.push('- 长期教练习惯：' + coachMem.pinned.trim());
+          if ((source.coachReply || '').trim()) lines.push('- 真实教练对这节课的亲口回复：' + source.coachReply.trim());
+          coachMem.replies
+            .filter(r => r.reply && r.reply !== (source.coachReply || '').trim())
+            .slice(0, 6)
+            .forEach(r => {
+              lines.push('- 过往教练原话（' + (r.date || '') + (r.focus ? ' · ' + r.focus : '') + '）：' + r.reply);
+            });
+        }
         return lines.join('\n');
       }
       async function generateSummary() {
@@ -3590,9 +3799,14 @@
         $('aiOutput').hidden = false;
         $('aiContent').textContent = L('正在结合历史对比与身体状态生成深度复盘…', 'Building deep coaching insights from your history…');
         const brief = buildAiCoachingBrief(source);
+        const hasCoachMem = coachContextCount(source) > 0;
         const sysPrompt = I18N.mode === 'en'
-          ? 'You are a warm, sharp female-focused personal coach texting your client right after her session. Speak like a real human — short, direct, zero textbook jargon, zero robotic number-reading, NEVER mention missing RPE/units/rest time. Max 180 words.\n\nExample style:\n**One-line takeaway:** You finally filled your 30-day chest gap today — pressing + fly + triceps flowed cleanly in 70 min.\n**What went right**\n- **Smart order**: Heavy compound presses came before isolation flys.\n**2 tweaks for next time**\n- **Incline DB 5kg × 15 is getting easy**: Jump to 7.5kg × 10–12 next time.\n- **Split the plank**: Swap 1×60s for 3×40s so your low back stays locked.'
-          : '你是陪她长练的私人教练，刚看完她今天的打卡，用微信发几句“说人话、有重点”的短评给她。说话口吻自然像真人朋友兼教练。\n必须遵守的铁律：\n1）禁止官方套话和学术黑话（绝对不许写“生物力学、神经募集、训练容积、耐力边界、完成情况如下”）；\n2）禁止念数字流水账，也绝对不许写“单位未记录、RPE未记录、缺乏感受无法判断”——没填的当没看见；\n3）全篇控制在 220–280 字内，先给一句核心结论，再划 2–3 个马上能用上的重点，少写废话。\n\n参考口吻：\n**一句话重点**\n今天总算把近30天没练过的胸一次性补齐了，70分钟从推到夹都很稳，没白练。\n\n**做得最对的 2 件事**\n- **动作顺序很聪明**：先用史密斯和上斜打基础，再用蝴蝶机收紧胸型，胳膊没抢发力。\n- **选的重量刚刚好**：前3个动作全部4组拉满没掉次，体力分配很稳。\n\n**下次只要改这 3 个点（重点）**\n- **上斜哑铃5kg做15次太轻松了**：下次直接换7.5kg冲10–12次，上胸线条会更明显。\n- **直臂下压可以补到4组**：今天3组稍微保守了点，拉满4组手臂后侧紧致感更足。\n- **平板支撑别死撑1组60秒**：最后20秒最容易腰塌代偿，下次拆成40秒×3组质量更高。';
+          ? 'You are a warm, sharp female-focused personal coach texting your client right after her session. Speak like a real human — short, direct, zero textbook jargon, zero robotic number-reading, NEVER mention missing RPE/units/rest time. Max 180 words.' +
+            (hasCoachMem ? ' IMPORTANT: She also trains with a real human coach! Follow every instruction under "真实教练要求与历史反馈" as your TOP rule — never contradict her coach, match her coach’s cues/weight pacing, and translate any coach feedback into exact next-session numbers.' : '') +
+            '\n\nExample style:\n**One-line takeaway:** You finally filled your 30-day chest gap today — pressing + fly + triceps flowed cleanly in 70 min.\n**What went right**\n- **Smart order**: Heavy compound presses came before isolation flys.\n**2 tweaks for next time**\n- **Incline DB 5kg × 15 is getting easy**: Jump to 7.5kg × 10–12 next time.\n- **Split the plank**: Swap 1×60s for 3×40s so your low back stays locked.'
+          : '你是陪她长练的私人教练，刚看完她今天的打卡，用微信发几句“说人话、有重点”的短评给她。说话口吻自然像真人朋友兼教练。\n必须遵守的铁律：\n1）禁止官方套话和学术黑话（绝对不许写“生物力学、神经募集、训练容积、耐力边界、完成情况如下”）；\n2）禁止念数字流水账，也绝对不许写“单位未记录、RPE未记录、缺乏感受无法判断”——没填的当没看见；\n3）全篇控制在 220–280 字内，先给一句核心结论，再划 2–3 个马上能用上的重点，少写废话。' +
+            (hasCoachMem ? '\n4）最高优先级：她有真实的线下教练，下方“真实教练要求与历史反馈”是他教练的真实思路！你必须顺着她教练最看重的发力标准和加重量节奏来说（绝对不要唱反调）：有新贴教练原话时，直接帮她把教练的话落地成下节课的微调数字；没贴新回复的自主训练，也要用她教练一贯抓得最紧的细节来帮她提前把关！' : '') +
+            '\n\n参考口吻：\n**一句话重点**\n今天总算把近30天没练过的胸一次性补齐了，70分钟从推到夹都很稳，没白练。\n\n**做得最对的 2 件事**\n- **动作顺序很聪明**：先用史密斯和上斜打基础，再用蝴蝶机收紧胸型，胳膊没抢发力。\n- **选的重量刚刚好**：前3个动作全部4组拉满没掉次，体力分配很稳。\n\n**下次只要改这 3 个点（重点）**\n- **上斜哑铃5kg做15次太轻松了**：下次直接换7.5kg冲10–12次，上胸线条会更明显。\n- **直臂下压可以补到4组**：今天3组稍微保守了点，拉满4组手臂后侧紧致感更足。\n- **平板支撑别死撑1组60秒**：最后20秒最容易腰塌代偿，下次拆成40秒×3组质量更高。';
         const userPrompt = I18N.mode === 'en'
           ? 'Text me a crisp post-workout coaching note using this exact compact format:\n**One-line takeaway** (under 25 words)\n**What went right** (1-2 sharp bullets)\n**Tweaks for next time** (2-3 concrete changes with weights/reps/sets)\n\nMy workout log:\n' + brief
           : '直接按“一句话重点 + 做得好的地方 + 下次直接这样改（最多3条）”的真人教练口吻，帮我复盘下面这次训练。全篇不超过280字，直接说重点，不要罗列所有组数：\n\n' + brief;
@@ -4372,7 +4586,45 @@
         }
       });
       $('cancelEditBtn')?.addEventListener('click', cancelEditSession);
-      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); $('prefPostureBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = draftPrefs.goalStyle === 'posture_sculpt' ? 'balanced' : 'posture_sculpt'; renderPrefsModalState(); }); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.()); $('regenAiBtn')?.addEventListener('click', () => { const cfg = activeAiConfig(); const key = $('aiKey')?.value?.trim(); if (aiConfig.mode === 'remote' && !key) { const d = document.querySelector('.ai-settings'); if (d) d.open = true; $('aiKey')?.focus(); showToast(L('请先填好 API Key，再点击生成', 'Enter your API key first to rewrite')); return; } generateSummary(); }); $('clearStaleAiBtn')?.addEventListener('click', () => { state.aiSummary = ''; saveState(); renderAi(); showToast(L('已清除旧版 AI 总结', 'Cleared old summary')); }); $('copyAiBtn')?.addEventListener('click', async () => { const txt = String(state.aiSummary || '').replace(/\*\*/g, '').trim(); if (!txt) return; const ok = await copyToClipboard(txt); showToast(ok ? L('AI 复盘已复制', 'AI review copied') : L('复制失败', 'Copy failed')); }); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
+      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); $('prefPostureBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = draftPrefs.goalStyle === 'posture_sculpt' ? 'balanced' : 'posture_sculpt'; renderPrefsModalState(); }); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
+      $('saveCoachMemBtn')?.addEventListener('click', () => {
+        upsertCoachFeedback({ replyText: $('coachReplyInput')?.value, pinnedText: $('coachPinnedInput')?.value });
+        showToast(L('已记住真实教练反馈，AI 以后会顺着你教练来分析', 'Saved coach feedback — AI will align with your coach'));
+      });
+      $('saveCoachAndAiBtn')?.addEventListener('click', () => {
+        upsertCoachFeedback({ replyText: $('coachReplyInput')?.value, pinnedText: $('coachPinnedInput')?.value });
+        const key = $('aiKey')?.value?.trim();
+        if (aiConfig.mode === 'remote' && !key) {
+          const d = document.querySelector('.ai-settings');
+          if (d) d.open = true;
+          $('aiKey')?.focus();
+          showToast(L('已记住教练反馈！填好 API Key 再点生成即可按教练重评', 'Saved! Enter your API key and generate'));
+          return;
+        }
+        generateSummary();
+      });
+      $('closeCoachModal')?.addEventListener('click', () => $('coachReplyModal')?.close());
+      $('coachReplyModal')?.addEventListener('click', e => { if (e.target === $('coachReplyModal')) $('coachReplyModal').close(); });
+      $('coachModalSaveOnly')?.addEventListener('click', () => {
+        upsertCoachFeedback({ sessionIdx: editingCoachModalIdx, replyText: $('coachModalText')?.value, appendToPinned: Boolean($('coachModalPinCheck')?.checked) });
+        $('coachReplyModal')?.close();
+        showToast(L('已保存并让 AI 记住这条教练反馈', 'Coach feedback saved to AI memory'));
+      });
+      $('coachModalSaveAndAi')?.addEventListener('click', () => {
+        upsertCoachFeedback({ sessionIdx: editingCoachModalIdx, replyText: $('coachModalText')?.value, appendToPinned: Boolean($('coachModalPinCheck')?.checked) });
+        $('coachReplyModal')?.close();
+        const key = $('aiKey')?.value?.trim();
+        if (aiConfig.mode === 'remote' && !key) {
+          const d = document.querySelector('.ai-settings');
+          if (d) d.open = true;
+          $('aiKey')?.focus();
+          $('aiKey')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast(L('已记住教练反馈！填好 API Key 点生成即可重评', 'Saved! Enter your API key and generate'));
+          return;
+        }
+        generateSummary();
+      });
+      $('regenAiBtn')?.addEventListener('click', () => { const cfg = activeAiConfig(); const key = $('aiKey')?.value?.trim(); if (aiConfig.mode === 'remote' && !key) { const d = document.querySelector('.ai-settings'); if (d) d.open = true; $('aiKey')?.focus(); showToast(L('请先填好 API Key，再点击生成', 'Enter your API key first to rewrite')); return; } generateSummary(); }); $('clearStaleAiBtn')?.addEventListener('click', () => { state.aiSummary = ''; saveState(); renderAi(); showToast(L('已清除旧版 AI 总结', 'Cleared old summary')); }); $('copyAiBtn')?.addEventListener('click', async () => { const txt = String(state.aiSummary || '').replace(/\*\*/g, '').trim(); if (!txt) return; const ok = await copyToClipboard(txt); showToast(ok ? L('AI 复盘已复制', 'AI review copied') : L('复制失败', 'Copy failed')); }); $('copyReviewBtn')?.addEventListener('click', async () => { const text = buildReviewCopyText(lastReviewData || buildLocalReviewData()); const ok = await copyToClipboard(text); showToast(ok ? L('复盘内容已复制，可直接发微信', 'Review copied') : L('复制失败', 'Copy failed')); }); $('addExercise').addEventListener('click', addExercise); $('clearDraft').addEventListener('click', clearDraft); $('finishWorkout').addEventListener('click', finishWorkout); $('generateSummary').addEventListener('click', generateSummary); $('testLocal').addEventListener('click', testLocal); document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setAiMode(button.dataset.mode))); document.querySelectorAll('[data-report-view]').forEach(button => button.addEventListener('click', () => { reportView = button.dataset.reportView; renderReport(); })); $('reportPrevMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() - 1, 1); renderReportHistory(); }); $('reportNextMonth').addEventListener('click', () => { reportMonth = new Date(reportMonth.getFullYear(), reportMonth.getMonth() + 1, 1); renderReportHistory(); }); $('reportTodayMonth').addEventListener('click', () => { reportMonth = new Date(); renderReportHistory(); }); $('aiEndpoint').addEventListener('input', syncAiConfig); $('aiModel').addEventListener('input', syncAiConfig); ['dateInput','durationInput','caloriesInput','notesInput'].forEach(id => $(id).addEventListener('input', syncMeta)); $('durationInput').addEventListener('input', () => { state.current.durationManual = Boolean($('durationInput').value.trim()); updateCaloriesOnly(); if (state.current.durationManual) renderDurationHint(); else tickDuration(); }); $('durationInput').addEventListener('blur', () => { if (!state.current.durationManual) $('durationInput').value = state.current.duration || ''; }); setInterval(tickDuration, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tickDuration(); }); $('weightInput').addEventListener('input', () => { state.profile.weight = $('weightInput').value; updateCaloriesOnly(); }); $('weightInput').addEventListener('blur', () => { editingWeight = false; renderWeightField(); }); $('editWeightBtn').addEventListener('click', () => { editingWeight = true; renderWeightField(); $('weightInput').focus(); });
       if (typeof document.modelContext?.registerTool === 'function') { document.modelContext.registerTool({ name:'read_workout_log', title:'读取训练日志', description:'读取当前训练草稿和已保存的真实训练记录。', inputSchema:{type:'object',properties:{},additionalProperties:false}, annotations:{readOnlyHint:true,untrustedContentHint:true}, execute(){ return { completedCount:state.sessions.length, current:state.current, sessions:state.sessions.slice(0,10) }; } }); document.modelContext.registerTool({ name:'save_workout_session', title:'保存训练记录', description:'保存一条由用户提供的真实训练记录。不会创建预设动作或虚构数据。', inputSchema:{type:'object',properties:{date:{type:'string'},duration:{type:'string'},calories:{type:'string'},notes:{type:'string'},exercises:{type:'array'}},required:['exercises'],additionalProperties:false}, annotations:{readOnlyHint:false,untrustedContentHint:false}, execute(input){ if(!Array.isArray(input.exercises)||!input.exercises.length) throw new Error('至少需要一个真实动作'); const session={date:String(input.date||''),duration:String(input.duration||''),calories:String(input.calories||''),notes:String(input.notes||''),volume:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).reduce((a,set)=>a+(Number(set.weight)||0)*(Number(set.reps)||0),0),0),completedSets:input.exercises.reduce((sum,ex)=>sum+(ex.sets||[]).filter(set=>set.done).length,0),exercises:input.exercises}; state.sessions.unshift(session); sortSessions(state.sessions); saveState(); render(); return {status:'saved',completedCount:state.sessions.length}; } }); }
       applyBuiltinSeed();
       seedVaultPresets();
