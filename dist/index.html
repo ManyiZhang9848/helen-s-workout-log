@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v51 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v52 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -573,19 +573,27 @@
           <div class="pref-chips-grid" id="prefEquipChips"></div>
         </div>
         <div class="pref-section">
-          <button type="button" class="pref-toggle-card" id="prefLegLimitedBtn" aria-pressed="true">
+          <div class="pref-section-label" data-en="Training plan selection bias">训练计划选择偏向（按教练思路）</div>
+          <div class="pref-style-grid" id="prefStyleGrid">
+            <button type="button" class="pref-style-btn" data-goal-style="burn_bilateral">
+              <strong data-en="Max burn · patch deficits">消耗最大化 · 有不足再补单侧</strong>
+              <small data-en="Default to bilateral high-output lifts; swap in single-side functional drills only where a deficit appears">没有明显不足时优先双侧复合动作拉满消耗；检测到不稳/失衡或练中吃力再针对性补单侧功能项</small>
+            </button>
+            <button type="button" class="pref-style-btn" data-goal-style="posture_sculpt">
+              <strong data-en="Functional · posture first">单侧稳控 + 体态保护优先</strong>
+              <small data-en="Always prioritize core breathing, single-leg balance, glutes &amp; rear delts">每次主动把呼吸激活、单腿/单臂对称与体态控制动作放前面</small>
+            </button>
+            <button type="button" class="pref-style-btn" data-goal-style="balanced">
+              <strong data-en="Balanced mix">常规均衡混排</strong>
+              <small data-en="Standard rotation across compounds and accessories">按部位自然轮换双侧与单侧动作</small>
+            </button>
+          </div>
+          <button type="button" class="pref-toggle-card" id="prefLegLimitedBtn" aria-pressed="true" style="margin-top:8px;">
             <span class="pref-toggle-text">
               <strong data-en="Few leg machines available">腿部固定器械很少</strong>
               <small data-en="Prefer dumbbells, Smith machine &amp; cable over leg press/curl/extension machines on lower-body days">练臀腿时优先推荐哑铃、史密斯与绳索动作，尽量避开腿举/腿屈伸等固定腿机</small>
             </span>
             <span class="pref-toggle-pill" id="prefLegLimitedPill"></span>
-          </button>
-          <button type="button" class="pref-toggle-card" id="prefPostureBtn" aria-pressed="true">
-            <span class="pref-toggle-text">
-              <strong data-en="Posture stability &amp; sculpting focus">体态稳控 + 塑形优先（护腕护腰·单侧平衡）</strong>
-              <small data-en="Prioritize core breathing, single-leg/single-arm control, glutes &amp; rear delts; avoid wrist-heavy floor push-ups and auto-attach control cues">推荐先做核心/足踝激活，偏重单侧平衡、臀后链与肩中后束，避开折腕撑地并自动附加呼吸稳控口诀</small>
-            </span>
-            <span class="pref-toggle-pill" id="prefPosturePill"></span>
           </button>
         </div>
         <div class="prefs-actions-footer">
@@ -611,7 +619,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261215_v51" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261216_v52" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -1305,24 +1313,36 @@
       const DEFAULT_PREFS = {
         equipment: ['smith machine', 'dumbbell', 'cable', 'leverage machine', 'body weight'],
         legMachinesLimited: true,
-        goalStyle: 'posture_sculpt'
+        goalStyle: 'burn_bilateral'
       };
       const LEG_MACHINE_IDS = new Set(['0739', '0585', '0599', '0744', '0598', '0597', '0593', '1425']);
+      const BILATERAL_COMPOUND_IDS = new Set(['1760', '0770', '0413', '0744', '0043', '0432', '0085', '0756', '1409', '0196', '0431', '0150', '0588', '0180', '0761', '0576', '0025', '0289', '0314', '0596', '0155', '0765', '0405', '0334', '0383', '0602', '0154', '3665', '0735', '0600']);
+      const UNILATERAL_FUNCTIONAL_IDS = new Set(['0276', '3013', '3544', '1757', '0410', '0768', '0381', '0054', '1387', '0409', '3561', '0359', '0292']);
       const POSTURE_PRIORITY_IDS = new Set(['0276', '3013', '3544', '1757', '0410', '0768', '1387', '0409', '3561', '0383', '0359', '0292', '0154', '0334', '0576', '0596', '0155', '0432', '0756', '0196', '0588']);
       const POSTURE_DEPRIORITIZED_IDS = new Set(['0662', '0043', '0770', '0150', '0495']);
       function normalizePrefs(raw) {
         const validKeys = new Set(EQUIP_META.map(m => m.key));
         const eq = Array.isArray(raw?.equipment) ? raw.equipment.filter(k => validKeys.has(k)) : [...DEFAULT_PREFS.equipment];
+        const gs = raw?.goalStyle === 'posture_sculpt' || raw?.goalStyle === 'balanced' || raw?.goalStyle === 'burn_bilateral' ? raw.goalStyle : 'burn_bilateral';
         return {
           equipment: eq.length ? [...new Set(eq)] : ['dumbbell', 'body weight'],
           legMachinesLimited: raw?.legMachinesLimited !== undefined ? Boolean(raw.legMachinesLimited) : true,
-          goalStyle: raw?.goalStyle === 'balanced' ? 'balanced' : 'posture_sculpt'
+          goalStyle: gs
         };
       }
+      const PREFS_COACH_MIG_KEY = 'workout-prefs-coach-v52';
       function loadPrefs() {
         try {
           const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
-          return saved && typeof saved === 'object' ? normalizePrefs(saved) : normalizePrefs(DEFAULT_PREFS);
+          const p = saved && typeof saved === 'object' ? normalizePrefs(saved) : normalizePrefs(DEFAULT_PREFS);
+          if (!localStorage.getItem(PREFS_COACH_MIG_KEY)) {
+            if (saved && saved.goalStyle === 'posture_sculpt') {
+              p.goalStyle = 'burn_bilateral';
+              try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch {}
+            }
+            try { localStorage.setItem(PREFS_COACH_MIG_KEY, '1'); } catch {}
+          }
+          return p;
         } catch {
           return normalizePrefs(DEFAULT_PREFS);
         }
@@ -1337,8 +1357,8 @@
         const hasBarbell = p.equipment.includes('barbell');
         const names = EQUIP_META.filter(m => p.equipment.includes(m.key)).map(m => L(m.zh, m.en));
         const lead = hasBarbell ? '' : L('无杠铃 · ', 'No barbell · ');
-        const tail = (p.legMachinesLimited ? L(' · 少腿机', ' · Few leg machines') : '') +
-          (p.goalStyle === 'posture_sculpt' ? L(' · 稳控塑形', ' · Posture') : '');
+        const styleTxt = p.goalStyle === 'burn_bilateral' ? L(' · 消耗最大化/不足补单侧', ' · Max burn + patch') : p.goalStyle === 'posture_sculpt' ? L(' · 单侧稳控', ' · Functional first') : '';
+        const tail = (p.legMachinesLimited ? L(' · 少腿机', ' · Few leg machines') : '') + styleTxt;
         return L('当前偏好：', 'Prefs: ') + lead + names.slice(0, 3).join('/') + (names.length > 3 ? '…' : '') + tail;
       }
       const REC_NAME_OVERRIDES = {
@@ -1396,7 +1416,7 @@
       };
       function getPostureCue(catalogId, name) {
         const p = loadPrefs();
-        if (p.goalStyle !== 'posture_sculpt') return '';
+        if (p.goalStyle === 'balanced') return '';
         if (catalogId && REC_POSTURE_CUES[catalogId]) return REC_POSTURE_CUES[catalogId];
         const raw = String(name || '').toLowerCase();
         if (/硬拉|臀桥|分腿蹲|提踵/.test(raw)) return L('前足三点踩稳保持足弓，先吐气找核心支撑再发力，感受左右是否对称。', 'Root forefoot tripod, brace core before hinge/drive, check L/R balance.');
@@ -1415,25 +1435,25 @@
           ]
         },
         {
-          key: 'legs_glutes', zh: '臀腿塑形', en: 'Glutes & Legs', descZh: '核心激活 + 单侧后链 + 臀腿塑形', descEn: 'Core prep, unilateral hinges & glutes',
+          key: 'legs_glutes', zh: '臀腿塑形', en: 'Glutes & Legs', descZh: '双侧高消耗为主 + 不足再补单腿稳控', descEn: 'High-burn bilateral lifts + targeted unilateral patch',
           slots: [
-            ['0276', '0043', '1760', '0770', '0413', '0744'],
-            ['1757', '0085', '0432', '0756', '0196'],
-            ['0410', '0054', '0768', '0381', '0739'],
-            ['0756', '0196', '0431', '3665', '0597', '0585', '0599']
+            ['1760', '0770', '0413', '0744', '0043', '0276'],
+            ['0432', '0085', '0756', '0196', '1757'],
+            ['0756', '0196', '0431', '0410', '0768', '0381', '0739'],
+            ['0196', '0431', '3665', '0410', '0597', '0585', '0599']
           ]
         },
         {
-          key: 'back', zh: '背部 + 手臂', en: 'Back & Biceps', descZh: '中下背控制 + 单臂划船 + 姿态后束', descEn: 'Rows, unilateral back & rear delts',
+          key: 'back', zh: '背部 + 手臂', en: 'Back & Biceps', descZh: '高位下拉/坐姿划船拉消耗 + 不平衡补单臂', descEn: 'Bilateral pulls for burn + unilateral patch if needed',
           slots: [
-            ['0292', '0150', '0673', '0579'],
+            ['0150', '0673', '0579', '0292'],
             ['0588', '1360', '1350', '0861'],
-            ['0154', '0359', '0180', '0761'],
+            ['0154', '0180', '0761', '0359'],
             ['0312', '0294', '0602', '0575']
           ]
         },
         {
-          key: 'chest', zh: '胸部 + 三头', en: 'Chest & Triceps', descZh: '中立握把护腕推胸 + 夹胸 + 三头', descEn: 'Wrist-friendly presses, flyes & triceps',
+          key: 'chest', zh: '胸部 + 三头', en: 'Chest & Triceps', descZh: '护腕推胸 + 夹胸 + 三头高效消耗', descEn: 'Wrist-friendly presses, flyes & triceps',
           slots: [
             ['0576', '0025', '0289', '0748'],
             ['0596', '0314', '0757', '1299'],
@@ -1442,21 +1462,21 @@
           ]
         },
         {
-          key: 'shoulders', zh: '肩部 + 核心', en: 'Shoulders & Core', descZh: '中束 + 后束防圆肩 + 呼吸核心', descEn: 'Lateral, rear delt & core stability',
+          key: 'shoulders', zh: '肩部 + 核心', en: 'Shoulders & Core', descZh: '推肩/侧平举/后束饱满消耗 + 核心收尾', descEn: 'Presses, laterals, rear delts & core',
           slots: [
             ['0334', '0405', '0765', '0603'],
             ['0154', '0178', '0584'],
-            ['0383', '0359', '0602', '0310'],
-            ['0276', '3544', '3665', '0735', '0595', '0212']
+            ['0383', '0602', '0310', '0359'],
+            ['3665', '0735', '0595', '0212', '0276', '3544']
           ]
         },
         {
-          key: 'glutes', zh: '专攻翘臀 + 髋部', en: 'Glutes Focus', descZh: '臀推 + 单腿后链 + 稳定髋踝', descEn: 'Hip thrusts, single-leg hinges & stability',
+          key: 'glutes', zh: '专攻翘臀 + 髋部', en: 'Glutes Focus', descZh: '臀推/直腿硬拉主冲消耗 + 失衡再补单腿', descEn: 'Hip thrusts & RDL focus + single-leg patch if needed',
           slots: [
             ['0756', '1409', '0196'],
-            ['1757', '0085', '0432', '0410'],
-            ['3561', '0381', '0768', '0431', '0597'],
-            ['0168', '1387', '3665', '0593', '0598']
+            ['0432', '0085', '1757', '0410'],
+            ['0196', '0431', '3561', '0381', '0768', '0597'],
+            ['0168', '3665', '1387', '0593', '0598']
           ]
         },
         {
@@ -1469,12 +1489,12 @@
           ]
         },
         {
-          key: 'full', zh: '全身综合激活', en: 'Full Body Mix', descZh: '核心激活 + 单侧臀腿 + 护腕推拉', descEn: 'Core prep, unilateral legs, push & pull',
+          key: 'full', zh: '全身综合激活', en: 'Full Body Mix', descZh: '双侧大肌群高消耗 + 有短板再补单侧', descEn: 'High-burn compounds + patch unilateral if needed',
           slots: [
-            ['0276', '0043', '1760', '0770', '0413'],
+            ['1760', '0770', '0413', '0043', '0276'],
             ['0576', '0025', '0289', '0748'],
-            ['0292', '0154', '0150', '1350', '0861'],
-            ['1757', '0432', '0735', '3665', '0196']
+            ['0150', '0154', '1350', '0861', '0292'],
+            ['0432', '0735', '3665', '0196', '1757']
           ]
         }
       ];
@@ -1500,29 +1520,33 @@
         } else if (!prefs.legMachinesLimited && LEG_MACHINE_IDS.has(id)) {
           score += 40;
         }
-        if (prefs.goalStyle === 'posture_sculpt') {
+        const hasDeficitSignal = Boolean(dynProfile && (dynProfile.needAnkleCore || dynProfile.needLrBalance || dynProfile.needLowBackSafe || dynProfile.quadDominant || dynProfile.needNeckPosture));
+        if (prefs.goalStyle === 'burn_bilateral') {
+          if (BILATERAL_COMPOUND_IDS.has(id)) score += hasDeficitSignal ? 120 : 280;
+          if (UNILATERAL_FUNCTIONAL_IDS.has(id) && !hasDeficitSignal) score -= 160;
+        } else if (prefs.goalStyle === 'posture_sculpt') {
           if (POSTURE_PRIORITY_IDS.has(id)) score += 260;
           if (POSTURE_DEPRIORITIZED_IDS.has(id)) score -= 180;
         }
         if (dynProfile) {
           if (dynProfile.needAnkleCore) {
-            if (['1387', '0409', '0276', '3013', '3561'].includes(id)) score += 160;
+            if (['1387', '0409', '0276', '3013', '3561'].includes(id)) score += 260;
             if (['0410', '0768', '0054'].includes(id)) score -= 90;
           }
           if (dynProfile.quadDominant) {
-            if (['0432', '1757', '0756', '0196'].includes(id)) score += 150;
+            if (['0432', '1757', '0756', '0196'].includes(id)) score += 220;
             if (['1760', '0770', '0043', '0413'].includes(id)) score -= 160;
           }
           if (dynProfile.needWristSafe) {
-            if (['0576', '0596', '0155', '0154', '0588'].includes(id)) score += 140;
+            if (['0576', '0596', '0155', '0154', '0588'].includes(id)) score += 160;
             if (['0289', '0314', '0662'].includes(id)) score -= 160;
           }
           if (dynProfile.needLowBackSafe) {
-            if (['0276', '0756', '0588', '3013'].includes(id)) score += 140;
+            if (['0276', '0756', '0588', '3013'].includes(id)) score += 220;
             if (['0432', '0761'].includes(id)) score -= 120;
           }
-          if (dynProfile.needNeckPosture && ['0154', '0383', '0359'].includes(id)) score += 140;
-          if (dynProfile.needLrBalance && ['1757', '0292', '0359', '0410', '3561', '1387'].includes(id)) score += 120;
+          if (dynProfile.needNeckPosture && ['0154', '0383', '0359'].includes(id)) score += 200;
+          if (dynProfile.needLrBalance && ['1757', '0292', '0359', '0410', '3561', '1387'].includes(id)) score += 260;
         }
         return score;
       }
@@ -1581,12 +1605,18 @@
           const baseNote = last
             ? L('上次练了「' + (lastMuscles || '力量训练') + '」（' + formatDate(last.date) + '），已按个人偏好为你标出优先建议：', 'Last session (' + formatDate(last.date) + '): ' + (lastMuscles || 'workout') + '. Pick today’s focus:')
             : L('选一个今天想练的方向，马上按你的器械偏好配好动作（每个动作默认 4 组）：', 'Choose what you want to train today and we’ll queue exercises (4 sets each):');
+          const hasDeficit = dyn.needAnkleCore || dyn.needLrBalance || dyn.needLowBackSafe || dyn.quadDominant || dyn.needNeckPosture;
+          const styleHint = prefs.goalStyle === 'burn_bilateral'
+            ? (hasDeficit
+                ? L(' · 检测到当前有局部不足/不稳，主体双侧冲消耗并针对性补单侧功能项', ' · Deficit noted — bilateral burn + targeted functional patch')
+                : L(' · 当前无明显短板，已优先双侧高消耗动作（练中有不足随时再补单侧）', ' · No deficit noted — maximizing bilateral burn (add unilateral anytime mid-workout)'))
+            : '';
           const rNote = dyn.readiness === 'recover'
-            ? L(' · 结合你近期实际表现有局部疲劳/未满组，已自动稳控负荷', ' · Tuned for recovery based on recent actual sets')
+            ? L(' · 结合近期实际完成度有局部疲劳，已自动稳控负荷', ' · Tuned for recovery from recent actual sets')
             : dyn.readiness === 'peak'
-              ? L(' · 近期实际完成超目标且稳定，今日推荐可放心稳步进阶', ' · Strong recent output — ready for gentle progression')
-              : (dyn.hasAnyAdaptation ? L(' · 已结合近期身体反馈动态微调动作权重', ' · Dynamically tuned from recent feedback') : '');
-          note.textContent = baseNote + rNote;
+              ? L(' · 近期表现超目标且稳定，今日可放心稳步进阶', ' · Strong recent output — ready for gentle progression')
+              : '';
+          note.textContent = baseNote + styleHint + rNote;
         }
         const catalog = window.WORKOUT_CATALOG || [];
         const namesById = catalogNamesMap();
@@ -1643,20 +1673,18 @@
           legBtn.setAttribute('aria-pressed', p.legMachinesLimited ? 'true' : 'false');
           legPill.textContent = p.legMachinesLimited ? L('已开启（少腿机）', 'ON (Fewer machines)') : L('已关闭', 'OFF');
         }
-        const posBtn = $('prefPostureBtn');
-        const posPill = $('prefPosturePill');
-        const isPosture = p.goalStyle === 'posture_sculpt';
-        if (posBtn && posPill) {
-          posBtn.classList.toggle('is-active', isPosture);
-          posBtn.setAttribute('aria-pressed', isPosture ? 'true' : 'false');
-          posPill.textContent = isPosture ? L('已开启（稳控+塑形）', 'ON (Posture)') : L('常规均衡', 'Balanced');
-        }
+        const styleVal = p.goalStyle || 'burn_bilateral';
+        document.querySelectorAll('#prefStyleGrid [data-goal-style]').forEach(btn => {
+          const active = btn.dataset.goalStyle === styleVal;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
         document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => {
           const k = btn.dataset.preset;
           const hasB = p.equipment.includes('barbell');
           const hasS = p.equipment.includes('smith machine');
-          const isMatch = (k === 'my_gym' && !hasB && hasS && p.legMachinesLimited && isPosture) ||
-            (k === 'full_gym' && hasB && p.equipment.length === EQUIP_META.length && !p.legMachinesLimited && !isPosture) ||
+          const isMatch = (k === 'my_gym' && !hasB && hasS && p.legMachinesLimited && styleVal === 'burn_bilateral') ||
+            (k === 'full_gym' && hasB && p.equipment.length === EQUIP_META.length && !p.legMachinesLimited && styleVal === 'balanced') ||
             (k === 'dumbbell_home' && p.equipment.length === 2 && p.equipment.includes('dumbbell') && p.equipment.includes('body weight'));
           btn.classList.toggle('is-active', isMatch);
         });
@@ -1676,7 +1704,7 @@
         } else if (presetKey === 'full_gym') {
           draftPrefs = { equipment: EQUIP_META.map(m => m.key), legMachinesLimited: false, goalStyle: 'balanced' };
         } else if (presetKey === 'dumbbell_home') {
-          draftPrefs = { equipment: ['dumbbell', 'body weight'], legMachinesLimited: true, goalStyle: 'posture_sculpt' };
+          draftPrefs = { equipment: ['dumbbell', 'body weight'], legMachinesLimited: true, goalStyle: 'burn_bilateral' };
         }
         renderPrefsModalState();
       }
@@ -1786,6 +1814,69 @@
         pill.className = 'target-status-pill is-' + (exec.tone || 'good');
         pill.textContent = L(exec.badgeZh, exec.badgeEn);
       }
+      function buildMidWorkoutPatchHtml() {
+        const exercises = state.current?.exercises || [];
+        if (!exercises.length) return '';
+        const existingIds = new Set(exercises.map(e => e.catalogId).filter(Boolean));
+        const hasTag = t => exercises.some(e => (e.feelTags || []).includes(t));
+        const feel = normalizeFeel(state.current?.feel);
+        const groups = new Set();
+        exercises.forEach(e => fallbackExerciseGroups(e).forEach(g => groups.add(g)));
+        const hasLower = groups.has('legs') || groups.has('glutes');
+        const hasUpperPull = groups.has('back') || groups.has('shoulders');
+        const hasDrop = exercises.some(e => {
+          const st = assessExerciseExecution(e);
+          return st.status === 'fatigue_drop' || st.status === 'lighter';
+        });
+        const picks = [];
+        const addPick = (id, zh, en, whyZh, whyEn) => {
+          if (existingIds.has(id) || picks.some(p => p.id === id)) return;
+          picks.push({ id, zh, en, whyZh, whyEn });
+        };
+        if (hasTag('forefoot') || hasTag('wobbly') || feel.areas.includes('ankle') || feel.sym === 'unstable') {
+          addPick('1387', '徒手单腿提踵', 'Single-leg Heel Raise', '站不稳/前足飘', 'For foot stability');
+          addPick('0276', '死虫（呼吸核心）', 'Dead Bug', '稳核心防晃', 'Core bracing');
+        }
+        if (hasTag('lr_diff') || feel.sym === 'left_weak' || feel.sym === 'right_weak') {
+          if (hasLower) addPick('1757', '哑铃单腿硬拉', 'DB Single-leg RDL', '补下肢左右对等', 'Match L/R leg');
+          if (hasUpperPull) addPick('0292', '单臂哑铃划船', 'One-arm DB Row', '补背部左右对称', 'Match L/R back');
+        }
+        if (hasTag('joint') || feel.areas.includes('lowback') || feel.sore.includes('lowback_fatigue')) {
+          addPick('0276', '死虫（腹内压稳腰）', 'Dead Bug', '代偿先锁核心', 'Protect low back');
+        }
+        if (!picks.length && hasDrop && hasLower) {
+          addPick('1387', '徒手单腿提踵', 'Single-leg Heel Raise', '实做后段略偏累，可补稳控小项', 'Add stability prep');
+        }
+        if (!picks.length) return '';
+        return '<div class="mid-patch-bar" id="midPatchBar">' +
+          '<div class="mid-patch-title">' + escapeHtml(L('练中检测到不足 · 按教练思路即时补 1 项功能动作', 'Mid-workout gap spotted · patch with 1 functional drill')) + '</div>' +
+          '<div class="mid-patch-btns">' + picks.slice(0, 3).map(p =>
+            '<button type="button" class="mid-patch-btn" data-mid-patch="' + p.id + '"><span>' + escapeHtml(L('＋ 补 ', '＋ Add ') + L(p.zh, p.en)) + '</span><small>' + escapeHtml(L(p.whyZh, p.whyEn)) + '</small></button>'
+          ).join('') + '</div>' +
+        '</div>';
+      }
+      function bindMidPatchButtons(root) {
+        (root || $('exerciseList'))?.querySelectorAll('[data-mid-patch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === btn.dataset.midPatch);
+            if (!catItem) return;
+            const displayName = resolvePlanExerciseName(catItem, catalogNamesMap());
+            addArchiveExerciseToDraft({
+              name: displayName,
+              catalogId: catItem.id,
+              muscleGroup: catItem.group || '',
+              metricType: isTimedDefault(displayName) || isTimedDefault(catItem.name) ? 'seconds' : 'reps',
+              sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
+            }, localDateStr());
+          });
+        });
+      }
+      function refreshMidPatchBar() {
+        const slot = $('midPatchSlot');
+        if (!slot) return;
+        slot.innerHTML = buildMidWorkoutPatchHtml();
+        bindMidPatchButtons(slot);
+      }
       function renderExercises() {
         updateRecommendButtons();
         if (!state.current.exercises.length) {
@@ -1856,7 +1947,8 @@
             exFeelHtml +
             '<div class="exercise-tips-wrap"><div class="exercise-tips-head"><span class="exercise-tips-title">' + L('动作要领 &amp; 教学口诀', 'Form cues') + '</span><span class="exercise-tips-hint">' + L('自动存入动作宝典', 'Auto-saved to playbook') + '</span></div><textarea class="exercise-tips-input" data-field="tips" placeholder="' + L('记录教练指导的器械调节、发力口诀或避坑细节...', 'Machine settings, coaching cues, mistakes to avoid...') + '" maxlength="300">' + escapeHtml(exercise.tips || '') + '</textarea></div>' +
           '</article>';
-        }).join('') + '</div>';
+        }).join('') + '</div><div id="midPatchSlot">' + buildMidWorkoutPatchHtml() + '</div>';
+        bindMidPatchButtons($('midPatchSlot'));
         $('exerciseList').querySelectorAll('[data-draft-group]').forEach(btn => {
           btn.addEventListener('click', () => {
             draftGroupFilter = btn.dataset.draftGroup || '';
@@ -1929,6 +2021,7 @@
               card.querySelectorAll('[data-action="ex-feel"]').forEach(b => b.classList.toggle('active', set.has(b.dataset.exFeel)));
               markEdited();
               saveState();
+              refreshMidPatchBar();
               renderReview();
             });
           });
@@ -1980,9 +2073,9 @@
             const weightEl = row.querySelector('[data-field="weight"]');
             const repsEl = row.querySelector('[data-field="reps"]');
             const secEl = row.querySelector('[data-field="seconds"]');
-            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); renderReview(); });
-            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); renderReview(); });
-            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); renderReview(); });
+            if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); refreshMidPatchBar(); renderReview(); });
+            if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); refreshMidPatchBar(); renderReview(); });
+            if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); refreshMidPatchBar(); renderReview(); });
             row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); if (set.done) startTimerOnSetLog(); saveState(); render(); });
             wrap.querySelectorAll('[data-action="delete-set"]').forEach(delBtn => delBtn.addEventListener('click', () => deleteSetAt(exercise, setIndex)));
             bindSetSwipe(wrap, exercise, setIndex);
@@ -2687,6 +2780,7 @@
             state.current.feel.sore = [...set];
             saveState();
             renderBodyFeedback();
+            refreshMidPatchBar();
             renderReview();
           }));
         }
@@ -2701,6 +2795,7 @@
           state.current.feel.sym = state.current.feel.sym === k ? '' : k;
           saveState();
           renderBodyFeedback();
+          refreshMidPatchBar();
           renderReview();
         }));
         areaWrap.querySelectorAll('[data-feel-area]').forEach(btn => btn.addEventListener('click', () => {
@@ -2717,6 +2812,7 @@
           state.current.feel.areas = [...set];
           saveState();
           renderBodyFeedback();
+          refreshMidPatchBar();
           renderReview();
         }));
       }
@@ -3273,21 +3369,24 @@
         return blocks.join('');
       }
       const COACH_MEMORY_KEY = 'strength-coach-memory-v1';
+      const DEFAULT_COACH_PINNED = '选动作偏向：单侧动作基本偏功能，先看哪里不足练哪里；没有明显不足时优先双侧复合动作让消耗最大化；练的过程中发现不足再补练对应单侧/稳控小项。';
       const COACH_QUICK_TAGS = [
         ['教练说这组重量轻了，下次可加', 'Coach: weight felt light, bump next time'],
         ['教练让先稳住控制和离心，先别加重', 'Coach: hold weight, slow down control first'],
         ['教练提醒防耸肩/沉肩收肋骨，别用腕腰代偿', 'Coach: keep shoulders down & ribs stacked'],
-        ['练前要多做几组激活再上主项', 'Coach: add activation warm-up sets first']
+        ['单侧动作偏功能，有不足再补、无不足优先双侧消耗最大化', 'Unilateral = functional patch; maximize bilateral burn otherwise']
       ];
       function loadCoachMemory() {
         try {
-          const raw = JSON.parse(localStorage.getItem(COACH_MEMORY_KEY));
+          const rawStr = localStorage.getItem(COACH_MEMORY_KEY);
+          if (rawStr === null) return { pinned: DEFAULT_COACH_PINNED, replies: [] };
+          const raw = JSON.parse(rawStr);
           return {
-            pinned: String(raw?.pinned || ''),
+            pinned: String(raw?.pinned ?? ''),
             replies: Array.isArray(raw?.replies) ? raw.replies.filter(r => r && String(r.reply || '').trim()) : []
           };
         } catch {
-          return { pinned: '', replies: [] };
+          return { pinned: DEFAULT_COACH_PINNED, replies: [] };
         }
       }
       function saveCoachMemory(mem) {
@@ -4586,7 +4685,7 @@
         }
       });
       $('cancelEditBtn')?.addEventListener('click', cancelEditSession);
-      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); $('prefPostureBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = draftPrefs.goalStyle === 'posture_sculpt' ? 'balanced' : 'posture_sculpt'; renderPrefsModalState(); }); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
+      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); document.querySelectorAll('#prefStyleGrid [data-goal-style]').forEach(btn => btn.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = btn.dataset.goalStyle || 'burn_bilateral'; renderPrefsModalState(); })); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
       $('saveCoachMemBtn')?.addEventListener('click', () => {
         upsertCoachFeedback({ replyText: $('coachReplyInput')?.value, pinnedText: $('coachPinnedInput')?.value });
         showToast(L('已记住真实教练反馈，AI 以后会顺着你教练来分析', 'Saved coach feedback — AI will align with your coach'));

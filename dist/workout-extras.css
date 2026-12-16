@@ -583,6 +583,18 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .coach-modal-body { display:grid; gap:10px; padding:14px 16px 18px; }
 .coach-pin-check { display:flex; align-items:flex-start; gap:8px; font-size:12px; color:#c8d3cb; line-height:1.45; cursor:pointer; }
 .coach-pin-check input { margin-top:2px; accent-color:var(--green); }
+.pref-style-grid { display:grid; gap:7px; }
+.pref-style-btn { width:100%; text-align:left; display:grid; gap:3px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#17171b; cursor:pointer; }
+.pref-style-btn strong { font-size:13px; font-weight:850; color:var(--text); }
+.pref-style-btn small { font-size:11.5px; color:var(--muted); line-height:1.4; }
+.pref-style-btn.is-active { border-color:var(--green); background:rgba(21,37,26,.85); }
+.pref-style-btn.is-active strong { color:var(--green); }
+.mid-patch-bar { margin-top:12px; padding:11px 12px; border:1px dashed #497553; border-radius:14px; background:rgba(20,33,24,.72); display:grid; gap:8px; }
+.mid-patch-title { font-size:12px; font-weight:850; color:#b8e5c1; line-height:1.4; }
+.mid-patch-btns { display:flex; flex-wrap:wrap; gap:7px; }
+.mid-patch-btn { display:grid; text-align:left; gap:1px; padding:7px 11px; border:1px solid #447652; border-radius:11px; background:#16281b; color:var(--green); cursor:pointer; }
+.mid-patch-btn span { font-size:12px; font-weight:850; }
+.mid-patch-btn small { font-size:10.5px; color:#9eb8a5; }
 @media (max-width:480px) {
   .archive-item { grid-template-columns:minmax(0,1fr); }
   .archive-item-actions { flex-direction:row; }
