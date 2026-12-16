@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v53 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v54 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -458,7 +458,10 @@
           <h2 style="font-size:20px; letter-spacing:-.03em; margin:0;" data-en="My Exercise Playbook">我的动作宝典</h2>
           <span class="vault-head-sub" id="vaultCountSub" style="font-size:12px; color:var(--muted); margin-top:3px; display:block;">已沉淀 0 个动作教学要领</span>
         </div>
-        <button class="extra-close" id="closeVault" aria-label="关闭动作宝典" data-en-aria="Close playbook">×</button>
+        <div class="vault-header-right">
+          <button type="button" class="lib-switch-btn" id="openClipEvalFromVaultBtn" data-en="Check Video Link">🔍 测网传动作</button>
+          <button class="extra-close" id="closeVault" aria-label="关闭动作宝典" data-en-aria="Close playbook">×</button>
+        </div>
       </header>
       <div class="vault-controls">
         <div class="vault-search-box">
@@ -643,7 +646,49 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261216_v53" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <dialog class="extra-dialog rec-dialog clip-eval-dialog" id="clipEvalModal" aria-labelledby="clipEvalModalTitle">
+      <header class="extra-header">
+        <div>
+          <h2 id="clipEvalModalTitle" data-en="Evaluate Saved Video / Clip">网传动作适配评估</h2>
+          <span class="recheck-head-sub" data-en="Paste share text + link (or add a screenshot) to check equipment, posture &amp; starting load">粘入小红书/抖音/B站分享文案与链接，秒看适不适合你练</span>
+        </div>
+        <button class="extra-close" id="closeClipEvalModal" aria-label="关闭网传动作评估" data-en-aria="Close">×</button>
+      </header>
+      <div class="rec-dialog-body clip-eval-body">
+        <div class="clip-input-group">
+          <label class="coach-modal-lbl" for="clipShareInput" data-en="1. Share link or caption from video app">1. 粘贴分享链接或整段分享文案</label>
+          <textarea id="clipShareInput" class="coach-modal-textarea clip-share-box" rows="3" maxlength="800" placeholder="直接长按粘贴整段分享话术，比如：「姐妹必练的跪姿绳索下拉！超瘦背 http://xhslink.com/...」" data-en-ph="Paste full share text + URL from XiaoHongShu, Douyin, Bilibili, or YouTube..."></textarea>
+          <div class="clip-meta-row">
+            <span class="clip-platform-pill" id="clipDetectedMeta" hidden></span>
+            <button type="button" class="clip-clear-input-btn" id="clipClearInputBtn" data-en="Clear">清空</button>
+          </div>
+        </div>
+        <div class="clip-refine-grid">
+          <div class="clip-input-group">
+            <label class="coach-modal-lbl" for="clipNameInput" data-en="2. Exercise keyword (auto-extracted / editable)">2. 识别到的动作关键词（可微调）</label>
+            <input id="clipNameInput" class="clip-name-input" type="text" maxlength="60" placeholder="如：保加利亚分腿蹲 / 绳索直臂下压 / 史密斯臀推" data-en-ph="e.g. Bulgarian split squat / lat pulldown" />
+          </div>
+          <div class="clip-input-group">
+            <span class="coach-modal-lbl" data-en="Optional screenshot">选填：动作截图（仅本机预览 / 视觉模型）</span>
+            <div class="clip-shot-row">
+              <label class="clip-shot-btn" for="clipImageInput" data-en="📷 Pick screenshot">📷 选一张截图</label>
+              <input id="clipImageInput" type="file" accept="image/*" hidden />
+              <div class="clip-shot-preview" id="clipShotPreview" hidden>
+                <img id="clipShotImg" alt="动作截图预览" />
+                <button type="button" id="clipShotRemoveBtn" aria-label="移除截图">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="clip-eval-actions">
+          <button type="button" class="extra-primary" id="runLocalClipEvalBtn" data-en="🔍 Check Fit Now (Instant)">🔍 立即评估适不适合我</button>
+          <button type="button" class="coach-save-btn" id="runAiClipEvalBtn" data-en="🤖 Ask AI Coach">🤖 让外接 AI 深度点评</button>
+        </div>
+        <div class="clip-eval-result" id="clipEvalResult" hidden></div>
+      </div>
+    </dialog>
+
+    <link rel="stylesheet" href="workout-extras.css?v=20261216_v54" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -3041,6 +3086,381 @@
         picks.forEach(d => addRecheckExerciseToDraft(d.key));
         $('recheckModal')?.close();
       }
+      // ==================== 方案A：网传动作链接 / 文案 + 截图 适配评估 ====================
+      let clipShotDataUrl = '';
+      let clipEvalState = { shareText: '', url: '', platform: '', phrase: '', candidates: [], chosenIdx: 0, customName: '', aiText: '' };
+      function extractShareInfo(rawText) {
+        const text = String(rawText || '').trim();
+        const urlMatch = text.match(/https?:\/\/[^\s\u4e00-\u9fff"'<>]+/i);
+        const url = urlMatch ? urlMatch[0].replace(/[.,!?;:)\]]+$/, '') : '';
+        let platform = '';
+        if (/xhslink|xiaohongshu/i.test(url)) platform = L('小红书', 'XiaoHongShu');
+        else if (/douyin|iesdouyin/i.test(url)) platform = L('抖音', 'Douyin');
+        else if (/bilibili|b23\.tv/i.test(url)) platform = L('B站', 'Bilibili');
+        else if (/youtube\.com|youtu\.be/i.test(url)) platform = 'YouTube';
+        else if (/instagram\.com/i.test(url)) platform = 'Instagram';
+        else if (url) platform = L('网页链接', 'Web link');
+
+        let phrase = text
+          .replace(/https?:\/\/\S+/gi, ' ')
+          .replace(/#[^#\s]+#?/g, ' ')
+          .replace(/@[^\s]+/g, ' ')
+          .replace(/小红书|复制本条信息|打开.*?(查看|搜索)|长按复制此条消息|打开抖音搜索|直接观看|复制链接|点击查看|【|】|「|」|！|!|🔥|💪|✨|👇|👉|❤️/g, ' ')
+          .replace(/姐妹们?|必练|超瘦|绝绝子|干货|保姆级|居家|健身房|打卡|教程|动作解析|跟练|新手必看/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (phrase.length > 44) phrase = phrase.slice(0, 44).trim();
+        return { url, platform, phrase };
+      }
+      async function tryFetchPublicVideoTitle(url) {
+        if (!url || !/youtube\.com|youtu\.be/i.test(url)) return '';
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 2400) : 0;
+        try {
+          const resp = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url), ctrl ? { signal: ctrl.signal } : {});
+          if (!resp.ok) return '';
+          const data = await resp.json();
+          return String(data?.title || '').trim();
+        } catch {
+          return '';
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+      function findSwapForClipExercise(catItem, prefs) {
+        if (!catItem) return null;
+        const catalog = window.WORKOUT_CATALOG || [];
+        const id = catItem.id;
+        const targetMap = {
+          '0032': '0432', '0085': '0432', '0043': '1760', '0042': '1760',
+          '0025': '0576', '0047': '0314', '0027': '0588',
+          '0739': '0410', '0585': '0756', '0599': '0196', '0744': '1760'
+        };
+        const recId = targetMap[id];
+        if (recId) {
+          const hit = catalog.find(c => c.id === recId);
+          if (hit) return hit;
+        }
+        const eq = String(catItem.equipment || '').toLowerCase();
+        const allowed = prefs?.equipment || [];
+        if ((eq === 'barbell' && !allowed.includes('barbell')) || (prefs?.legMachinesLimited && LEG_MACHINE_IDS.has(id))) {
+          const sameGroup = catalog.find(c =>
+            c.id !== id && c.group === catItem.group &&
+            allowed.includes(String(c.equipment || '').toLowerCase()) &&
+            !LEG_MACHINE_IDS.has(c.id)
+          );
+          return sameGroup || null;
+        }
+        return null;
+      }
+      function evaluateClipCandidate(catItem, keyword, shareMeta) {
+        const prefs = loadPrefs();
+        const tracker = computeDeficitTracker();
+        const dyn = computeDynamicFeedbackProfile();
+        const namesById = catalogNamesMap();
+        const displayName = catItem ? resolvePlanExerciseName(catItem, namesById) : keyword;
+        const pseudoEx = {
+          name: displayName,
+          catalogId: catItem?.id || '',
+          muscleGroup: catItem?.group || '',
+          metricType: isTimedDefault(displayName) || (catItem && isTimedDefault(catItem.name)) ? 'seconds' : 'reps'
+        };
+        const prof = inferExProfile(pseudoEx);
+        const eq = String(catItem?.equipment || prof.eq || '').toLowerCase();
+        const allowed = prefs.equipment || [];
+        const hasBarbell = allowed.includes('barbell');
+        const eqMismatch = Boolean(catItem && ((eq === 'barbell' && !hasBarbell) || (!allowed.includes(eq) && eq !== 'body weight') || (prefs.legMachinesLimited && LEG_MACHINE_IDS.has(catItem.id))));
+        const swapCat = eqMismatch ? findSwapForClipExercise(catItem, prefs) : null;
+        const swapName = swapCat ? resolvePlanExerciseName(swapCat, namesById) : '';
+
+        const bd = window.workoutAnatomy?.exerciseMuscleBreakdown?.(pseudoEx);
+        const muscleNames = (bd?.primary || []).map(k => window.workoutAnatomy.muscleName(k)).filter(Boolean);
+        const muscleTxt = muscleNames.length ? muscleNames.join(' · ') : (window.workoutMuscles?.groupLabel?.(prof.group) || L('综合肌群', 'General'));
+
+        const activeDeficits = tracker.filter(d => d.status === 'due' || d.status === 'pending');
+        let matchedDeficit = null;
+        if (prof.isUnilateral && activeDeficits.some(d => d.key === 'lr_balance')) matchedDeficit = activeDeficits.find(d => d.key === 'lr_balance');
+        else if ((prof.subPattern === 'calves' || prof.subPattern === 'uni_leg') && activeDeficits.some(d => d.key === 'ankle_foot')) matchedDeficit = activeDeficits.find(d => d.key === 'ankle_foot');
+        else if ((prof.group === 'core' || catItem?.id === '0276') && activeDeficits.some(d => d.key === 'core_brace')) matchedDeficit = activeDeficits.find(d => d.key === 'core_brace');
+        else if ((prof.subPattern === 'hip_thrust' || prof.subPattern === 'hip_hinge') && activeDeficits.some(d => d.key === 'glute_activation')) matchedDeficit = activeDeficits.find(d => d.key === 'glute_activation');
+        else if ((prof.subPattern === 'rear_delt' || prof.subPattern === 'row') && activeDeficits.some(d => d.key === 'rear_posture')) matchedDeficit = activeDeficits.find(d => d.key === 'rear_posture');
+
+        const checks = [];
+        // 1. 器械适配
+        if (eqMismatch) {
+          checks.push({
+            tone: 'warn',
+            label: L('器械与健身房偏好', 'Equipment Fit'),
+            text: (eq === 'barbell' ? L('该动作需要自由杠铃，但你偏好里关闭了自由杠铃', 'Requires free barbell (not in your gym prefs)') : L('该动作需固定腿机或你偏好之外的器械', 'Uses scarce/unavailable machine')) +
+              (swapName ? L('；建议直接平替为「' + swapName + '」', '; swap directly to "' + swapName + '"') : '')
+          });
+        } else {
+          checks.push({
+            tone: 'good',
+            label: L('器械与健身房偏好', 'Equipment Fit'),
+            text: L('你的常练健身房器械（史密斯/哑铃/龙门架/徒手）完全可以直接练', 'Matches your gym equipment prefs directly')
+          });
+        }
+        // 2. 教练原则 & 薄弱项复测匹配
+        if (matchedDeficit) {
+          checks.push({
+            tone: 'good',
+            label: L('教练原则 & 薄弱项匹配', 'Coach Bias & Deficits'),
+            text: L('对症！正好针对你当前追踪的「' + matchedDeficit.zh + '」不足，可直接用来补强或复测', 'Targeted fix for your active "' + matchedDeficit.en + '" deficit')
+          });
+        } else if (prof.isUnilateral && prefs.goalStyle === 'burn_bilateral') {
+          checks.push({
+            tone: 'info',
+            label: L('教练原则（消耗最大化优先）', 'Coach Plan Bias'),
+            text: L('这是单侧/功能类动作；你当前暂无该项明显不足，主训练建议先做双侧动作拉满消耗，这个留到练中觉得晃或左右不均时再补', 'Unilateral functional move — save as a mid-workout patch if instability/asymmetry shows up; prioritize bilateral burn first')
+          });
+        } else {
+          const caution = getExCautionReason(prof, dyn);
+          checks.push({
+            tone: caution ? 'warn' : 'good',
+            label: L('体态稳控与关节匹配', 'Stability & Posture Fit'),
+            text: caution ? (caution + L('（注意控制幅度与核心呼吸，别急着冲重量）', ' — prioritize control & bracing first')) : L('双侧主练轨迹，符合消耗最大化与关节友好标准，可放心放入主菜单', 'Bilateral compound/joint-friendly pattern — great main-session fit')
+          });
+        }
+        // 3. 历史基础与起步重量
+        const target = computeExerciseTarget(pseudoEx);
+        const targetStr = target
+          ? (target.timed ? (target.seconds + 's × 4 组') : ((target.weight ? target.weight + 'kg × ' : L('自重 × ', 'BW × ')) + target.reps + L(' 次（4组）', ' reps (4 sets)')))
+          : L('4 组中等控制负荷', '4 controlled sets');
+        const pastHits = (state.sessions || []).filter(s => (s.exercises || []).some(e => sameExercise(e, pseudoEx))).length;
+        const sameGroupDone = (state.sessions || []).flatMap(s => s.exercises || []).filter(e => fallbackExerciseGroups(e).includes(prof.group)).map(e => e.name).filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3);
+        checks.push({
+          tone: 'info',
+          label: L('已有记录与建议起步', 'Your History & Target'),
+          text: (pastHits ? L('你已经练过 ' + pastHits + ' 次；', 'Logged ' + pastHits + 'x before; ') : (sameGroupDone.length ? L('同部位你常练「' + sameGroupDone.join('、') + '」；', 'Similar moves you do: ' + sameGroupDone.join(', ') + '; ') : L('你此前还没练过该部位参考项；', 'Fresh movement; '))) +
+            L('如今天要试，推荐起步：', 'suggested start: ') + targetStr + (target?.reasonZh && I18N.mode !== 'en' ? '（' + target.reasonZh + '）' : '')
+        });
+
+        let verdict = 'fit', verdictZh = '🟢 适合你练 · 可放心收进菜单', verdictEn = '🟢 Great fit for your training';
+        if (eqMismatch) {
+          verdict = 'swap';
+          verdictZh = swapName ? L('🟡 器械受限 · 建议换成「' + swapName + '」', '🟡 Swap to "' + swapName + '"') : L('🟡 器械不匹配 · 需替换器械', '🟡 Equipment mismatch — swap needed');
+          verdictEn = verdictZh;
+        } else if (prof.isUnilateral && !matchedDeficit && prefs.goalStyle === 'burn_bilateral') {
+          verdict = 'defer';
+          verdictZh = L('🟠 单侧功能动作 · 留作练中有不足再补', '🟠 Functional unilateral · keep as patch drill');
+          verdictEn = verdictZh;
+        }
+        return {
+          catItem, displayName, pseudoEx, muscleTxt, prof, target, targetStr,
+          eqMismatch, swapCat, swapName, checks, verdict, verdictZh, verdictEn,
+          url: shareMeta?.url || '', platform: shareMeta?.platform || ''
+        };
+      }
+      let lastClipEvalResult = null;
+      function openClipEvalModal(prefillText) {
+        const dlg = $('clipEvalModal');
+        if (!dlg) return;
+        if (typeof prefillText === 'string' && prefillText.trim() && $('clipShareInput')) {
+          $('clipShareInput').value = prefillText.trim();
+          syncClipInputFields();
+        }
+        if (!dlg.open) dlg.showModal();
+      }
+      window.openClipEvaluator = openClipEvalModal;
+      function syncClipInputFields() {
+        const raw = $('clipShareInput')?.value || '';
+        const info = extractShareInfo(raw);
+        const metaEl = $('clipDetectedMeta');
+        if (metaEl) {
+          if (info.url || info.platform) {
+            metaEl.hidden = false;
+            metaEl.textContent = (info.platform ? info.platform + ' · ' : '') + (info.url ? L('已提取原视频链接', 'Link captured') : '');
+          } else {
+            metaEl.hidden = true;
+          }
+        }
+        if ($('clipNameInput') && !$('clipNameInput').dataset.userTyped) {
+          $('clipNameInput').value = info.phrase;
+        }
+        return info;
+      }
+      function renderClipEvalOutput(result, aiExtraText) {
+        const box = $('clipEvalResult');
+        if (!box || !result) return;
+        lastClipEvalResult = result;
+        box.hidden = false;
+        const cands = clipEvalState.candidates || [];
+        const candHtml = cands.length > 1
+          ? '<div class="clip-cand-row"><span>' + L('动作库匹配候选：', 'Matched candidates:') + '</span><div class="clip-cand-chips">' + cands.slice(0, 4).map((c, idx) =>
+              '<button type="button" class="clip-cand-chip' + (idx === clipEvalState.chosenIdx ? ' active' : '') + '" data-clip-cand="' + idx + '">' + escapeHtml(resolvePlanExerciseName(c, catalogNamesMap())) + '</button>'
+            ).join('') + '</div></div>'
+          : '';
+        const gifUrl = result.catItem?.gif ? ('https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/' + result.catItem.gif) : '';
+        const thumbUrl = result.catItem?.img ? ('https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/' + result.catItem.img) : '';
+        const mediaHtml = (thumbUrl || gifUrl)
+          ? '<img class="clip-eval-thumb" src="' + escapeHtml(thumbUrl || gifUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+          : '';
+        const swapBtnHtml = result.swapCat
+          ? '<button type="button" class="review-insight-btn" id="clipApplySwapBtn">' + escapeHtml(L('换看平替动作「' + result.swapName + '」', 'Switch to "' + result.swapName + '"')) + '</button>'
+          : '';
+        const aiHtml = aiExtraText
+          ? '<div class="clip-ai-box"><div class="ai-status">' + L('外接 AI 教练点评', 'AI Coach Take') + '</div><div class="ai-content">' + formatAiOutputHtml(aiExtraText) + '</div></div>'
+          : '';
+        box.innerHTML = candHtml +
+          '<div class="clip-verdict-card is-' + result.verdict + '">' +
+            '<div class="clip-verdict-head">' +
+              mediaHtml +
+              '<div class="clip-verdict-title">' +
+                '<strong>' + escapeHtml(result.displayName) + '</strong>' +
+                '<span class="clip-verdict-muscles">' + escapeHtml(L('刺激肌群：', 'Targets: ') + result.muscleTxt + (result.prof?.isUnilateral ? L(' · 单侧功能', ' · Unilateral') : L(' · 双侧', ' · Bilateral'))) + '</span>' +
+                '<div class="clip-verdict-badge">' + escapeHtml(L(result.verdictZh, result.verdictEn)) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="clip-checks-list">' + result.checks.map(ch =>
+              '<div class="clip-check-item is-' + ch.tone + '"><strong>' + escapeHtml(ch.label) + '：</strong><span>' + escapeHtml(ch.text) + '</span></div>'
+            ).join('') + '</div>' +
+            swapBtnHtml +
+          '</div>' +
+          aiHtml +
+          '<div class="clip-result-actions">' +
+            '<button type="button" class="extra-primary" id="clipAddTodayBtn">' + escapeHtml(L('➕ 带着建议重量加入今日训练', '➕ Add to today with target')) + '</button>' +
+            '<button type="button" class="coach-save-btn" id="clipSaveVaultBtn">' + escapeHtml(L('⭐ 存进动作宝典', '⭐ Save to playbook')) + '</button>' +
+          '</div>';
+        box.querySelectorAll('[data-clip-cand]').forEach(btn => btn.addEventListener('click', () => {
+          clipEvalState.chosenIdx = Number(btn.dataset.clipCand) || 0;
+          const picked = clipEvalState.candidates[clipEvalState.chosenIdx];
+          const res = evaluateClipCandidate(picked, $('clipNameInput')?.value.trim() || '', extractShareInfo($('clipShareInput')?.value || ''));
+          renderClipEvalOutput(res, clipEvalState.aiText);
+        }));
+        box.querySelector('#clipApplySwapBtn')?.addEventListener('click', () => {
+          if (!result.swapCat) return;
+          clipEvalState.candidates = [result.swapCat, ...(clipEvalState.candidates || []).filter(c => c.id !== result.swapCat.id)];
+          clipEvalState.chosenIdx = 0;
+          if ($('clipNameInput')) $('clipNameInput').value = result.swapName;
+          const res = evaluateClipCandidate(result.swapCat, result.swapName, extractShareInfo($('clipShareInput')?.value || ''));
+          renderClipEvalOutput(res, '');
+        });
+        box.querySelector('#clipAddTodayBtn')?.addEventListener('click', () => {
+          const item = result.catItem || { id: '', name: result.displayName, group: result.prof?.group || '', equipment: result.prof?.eq || '' };
+          const cueNote = (result.catItem ? getPostureCue(result.catItem.id, result.displayName) : '') || (result.url ? L('网传参考：', 'Ref clip: ') + result.url : '');
+          const vault = loadVault();
+          const vKey = findVaultKey(vault, result.displayName, item.id || '');
+          if (result.url) {
+            vault[vKey] = {
+              name: vault[vKey]?.name || result.displayName,
+              tips: vault[vKey]?.tips || cueNote,
+              catalogId: vault[vKey]?.catalogId || item.id || '',
+              muscleGroup: vault[vKey]?.muscleGroup || result.prof?.group || '',
+              updatedAt: localDateStr(),
+              videoUrl: result.url
+            };
+            saveVault(vault);
+          }
+          addArchiveExerciseToDraft({
+            name: result.displayName,
+            catalogId: item.id || '',
+            muscleGroup: result.prof?.group || '',
+            tips: vault[vKey]?.tips || cueNote,
+            metricType: isTimedDefault(result.displayName) ? 'seconds' : 'reps',
+            sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
+          }, localDateStr());
+          $('clipEvalModal')?.close();
+        });
+        box.querySelector('#clipSaveVaultBtn')?.addEventListener('click', () => {
+          const vault = loadVault();
+          const catId = result.catItem?.id || '';
+          const vKey = findVaultKey(vault, result.displayName, catId);
+          const autoCue = (catId ? getPostureCue(catId, result.displayName) : '') || result.checks.map(c => c.label + '：' + c.text).slice(0, 2).join('；');
+          vault[vKey] = {
+            name: result.displayName,
+            tips: vault[vKey]?.tips || autoCue.slice(0, 280),
+            catalogId: catId || vault[vKey]?.catalogId || '',
+            muscleGroup: result.prof?.group || vault[vKey]?.muscleGroup || '',
+            updatedAt: localDateStr(),
+            ...(result.url ? { videoUrl: result.url } : (vault[vKey]?.videoUrl ? { videoUrl: vault[vKey].videoUrl } : {}))
+          };
+          saveVault(vault);
+          render();
+          showToast(L('已收藏「' + result.displayName + '」进动作宝典' + (result.url ? '（含原视频链接）' : ''), 'Saved "' + result.displayName + '" to playbook'));
+        });
+      }
+      async function runLocalClipEvaluation() {
+        const info = syncClipInputFields();
+        let keyword = ($('clipNameInput')?.value || '').trim() || info.phrase;
+        if (!keyword && info.url) {
+          const fetchedTitle = await tryFetchPublicVideoTitle(info.url);
+          if (fetchedTitle) {
+            const parsedTitle = extractShareInfo(fetchedTitle).phrase || fetchedTitle;
+            keyword = parsedTitle;
+            if ($('clipNameInput')) $('clipNameInput').value = parsedTitle;
+          }
+        }
+        if (!keyword && !clipShotDataUrl) {
+          showToast(L('请粘贴包含动作名称的分享文案，或在框②输入几个动作关键词（或配1张截图）', 'Paste a caption/URL or type an exercise keyword first'));
+          $('clipNameInput')?.focus();
+          return null;
+        }
+        const searchQ = keyword || '力量训练';
+        const candidates = typeof window.suggestCatalogMatches === 'function' ? window.suggestCatalogMatches(searchQ, 5) : [];
+        clipEvalState = { ...clipEvalState, shareText: $('clipShareInput')?.value || '', url: info.url, platform: info.platform, phrase: keyword, candidates, chosenIdx: 0, customName: keyword, aiText: '' };
+        const picked = candidates[0] || null;
+        const result = evaluateClipCandidate(picked, keyword || L('待识别动作', 'Custom clip'), info);
+        renderClipEvalOutput(result, '');
+        return result;
+      }
+      async function runAiClipEvaluation() {
+        const localRes = lastClipEvalResult || await runLocalClipEvaluation();
+        if (!localRes) return;
+        const config = activeAiConfig();
+        const key = $('aiKey')?.value?.trim();
+        if (!config.endpoint) { showToast(L('请先填写接口地址', 'Enter AI endpoint first')); return; }
+        if (aiConfig.mode === 'remote' && !key) {
+          showToast(L('请先填好下方的 API Key 再点外接 AI 深度点评', 'Enter your API key in the AI section below first'));
+          $('clipEvalModal')?.close();
+          const d = document.querySelector('.ai-settings');
+          if (d) d.open = true;
+          $('aiKey')?.focus();
+          return;
+        }
+        const btn = $('runAiClipEvalBtn');
+        if (btn) { btn.disabled = true; btn.textContent = L('AI 评估中…', 'Evaluating…'); }
+        const coachMem = loadCoachMemory();
+        const tracker = computeDeficitTracker().filter(d => d.status === 'due' || d.status === 'pending');
+        const brief = [
+          '【网传动作线索】',
+          '- 分享文案：' + (($('clipShareInput')?.value || '').trim() || '无'),
+          '- 动作关键词：' + localRes.displayName,
+          '- 本地识别结果：' + localRes.verdictZh + '（肌群：' + localRes.muscleTxt + '）',
+          '- 本地核对细节：' + localRes.checks.map(c => c.label + '：' + c.text).join('；'),
+          '【我的个人条件】',
+          '- ' + prefsSummaryText(loadPrefs()),
+          '- 当前活跃薄弱项：' + (tracker.length ? tracker.map(d => d.zh + '（' + d.firstFlagText + '）').join('、') : '暂无明显异常'),
+          coachMem.pinned.trim() ? '- 长期教练原则：' + coachMem.pinned.trim() : ''
+        ].filter(Boolean).join('\n');
+        const sysPrompt = I18N.mode === 'en'
+          ? 'You are her personal coach evaluating a fragmented workout clip she saw online. Give a direct 3-part answer (max 150 words): 1. Verdict (Worth doing / Swap / Skip for now & why); 2. Best swap or form tweak for her gym/joints; 3. Exact starting weight & reps.'
+          : '你是她的私人力量与体态教练。她在网上刷到一个碎片健身动作，请你直接告诉她适不适合现在练。说话短平快像微信语音，控制在200字以内，禁黑话禁废话，分3点输出：\n**结论：适合练 / 建议换平替 / 现阶段先别练**\n**1. 为什么适合（或不适合）现在的你**（结合器械、教练双侧/单侧原则和薄弱项直说）\n**2. 下次真要试练，细节与起始重量建议**';
+        const modelName = config.model || (aiConfig.mode === 'local' ? 'deepseek-r1:7b' : 'deepseek-chat');
+        const supportsVision = Boolean(clipShotDataUrl) && !/deepseek-chat|deepseek-r1/i.test(modelName);
+        const userContent = supportsVision
+          ? [{ type: 'text', text: brief + '\n请结合这张动作截图一起评估：' }, { type: 'image_url', image_url: { url: clipShotDataUrl } }]
+          : brief + (clipShotDataUrl && /deepseek/i.test(modelName) ? '\n（附注：用户上传了动作截图，当前纯文本模型请重点基于识别动作名与个人档案给建议）' : '');
+        try {
+          const resp = await fetch(config.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...(aiConfig.mode === 'remote' && key ? { Authorization: 'Bearer ' + key } : {}) },
+            body: JSON.stringify({ model: modelName, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userContent }], temperature: 0.6 })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error?.message || L('模型服务返回错误', 'Model service error'));
+          let txt = String(data.choices?.[0]?.message?.content || data.choices?.[0]?.text || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+          if (clipShotDataUrl && /deepseek/i.test(modelName)) {
+            txt += '\n\n' + L('_注：DeepSeek 纯文本模型暂不看截图像素，以上基于关键词与个人档案生成。_', '_Note: DeepSeek text model ignores image pixels; evaluated from keyword & profile._');
+          }
+          clipEvalState.aiText = txt;
+          renderClipEvalOutput(localRes, txt);
+        } catch (err) {
+          showToast(L('AI 评估失败：', 'AI check failed: ') + err.message);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = L('🤖 让外接 AI 深度点评', '🤖 Ask AI Coach'); }
+        }
+      }
       function computeDynamicFeedbackProfile() {
         const recheckStore = loadRecheckStore();
         const isResolvedBefore = (domain, dt) => {
@@ -5048,7 +5468,7 @@
         if (!window.confirm(L('将从备份中合并 ' + added.length + ' 条新训练记录、' + vaultUpdates.length + ' 条动作要领。\n现有记录不会被删除或覆盖。继续吗？', 'Merge ' + added.length + ' new session(s) and ' + vaultUpdates.length + ' cue(s) from the backup?\nExisting records are never deleted or overwritten.'))) return;
         state.sessions = sortSessions(state.sessions.concat(added));
         if (!state.profile.weight && data.state.profile?.weight) state.profile.weight = String(data.state.profile.weight);
-        vaultUpdates.forEach(([key, item]) => { vault[key] = { name: String(item.name), tips: String(item.tips || ''), catalogId: String(item.catalogId || ''), muscleGroup: String(item.muscleGroup || ''), updatedAt: String(item.updatedAt || '') }; });
+        vaultUpdates.forEach(([key, item]) => { vault[key] = { name: String(item.name), tips: String(item.tips || ''), catalogId: String(item.catalogId || ''), muscleGroup: String(item.muscleGroup || ''), updatedAt: String(item.updatedAt || ''), ...(item.videoUrl ? { videoUrl: String(item.videoUrl) } : {}) }; });
         saveVault(vault);
         saveState();
         render();
@@ -5080,7 +5500,40 @@
         }
       });
       $('cancelEditBtn')?.addEventListener('click', cancelEditSession);
-      $('recommendToday')?.addEventListener('click', openRecommendModal); $('recRecheckBtn')?.addEventListener('click', () => { $('recommendModal')?.close(); openRecheckModal(); }); $('closeRecheckModal')?.addEventListener('click', () => $('recheckModal')?.close()); $('recheckModal')?.addEventListener('click', e => { if (e.target === $('recheckModal')) $('recheckModal').close(); }); $('startAllRecheckBtn')?.addEventListener('click', startBatchRecheckWorkout); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); document.querySelectorAll('#prefStyleGrid [data-goal-style]').forEach(btn => btn.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = btn.dataset.goalStyle || 'burn_bilateral'; renderPrefsModalState(); })); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
+      $('recommendToday')?.addEventListener('click', openRecommendModal); $('recRecheckBtn')?.addEventListener('click', () => { $('recommendModal')?.close(); openRecheckModal(); }); $('closeRecheckModal')?.addEventListener('click', () => $('recheckModal')?.close()); $('recheckModal')?.addEventListener('click', e => { if (e.target === $('recheckModal')) $('recheckModal').close(); }); $('startAllRecheckBtn')?.addEventListener('click', startBatchRecheckWorkout);
+      $('openClipEvalFromVaultBtn')?.addEventListener('click', () => { $('vaultModal')?.close(); openClipEvalModal(); });
+      $('closeClipEvalModal')?.addEventListener('click', () => $('clipEvalModal')?.close());
+      $('clipEvalModal')?.addEventListener('click', e => { if (e.target === $('clipEvalModal')) $('clipEvalModal').close(); });
+      $('clipShareInput')?.addEventListener('input', () => { if ($('clipNameInput')) delete $('clipNameInput').dataset.userTyped; syncClipInputFields(); });
+      $('clipNameInput')?.addEventListener('input', () => { if ($('clipNameInput')) $('clipNameInput').dataset.userTyped = $('clipNameInput').value.trim() ? '1' : ''; });
+      $('clipClearInputBtn')?.addEventListener('click', () => {
+        if ($('clipShareInput')) $('clipShareInput').value = '';
+        if ($('clipNameInput')) { $('clipNameInput').value = ''; delete $('clipNameInput').dataset.userTyped; }
+        clipShotDataUrl = '';
+        if ($('clipImageInput')) $('clipImageInput').value = '';
+        if ($('clipShotPreview')) $('clipShotPreview').hidden = true;
+        if ($('clipDetectedMeta')) $('clipDetectedMeta').hidden = true;
+        if ($('clipEvalResult')) { $('clipEvalResult').hidden = true; $('clipEvalResult').innerHTML = ''; }
+        lastClipEvalResult = null;
+      });
+      $('clipImageInput')?.addEventListener('change', event => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          clipShotDataUrl = String(e.target?.result || '');
+          if ($('clipShotImg')) $('clipShotImg').src = clipShotDataUrl;
+          if ($('clipShotPreview')) $('clipShotPreview').hidden = !clipShotDataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+      $('clipShotRemoveBtn')?.addEventListener('click', () => {
+        clipShotDataUrl = '';
+        if ($('clipImageInput')) $('clipImageInput').value = '';
+        if ($('clipShotPreview')) $('clipShotPreview').hidden = true;
+      });
+      $('runLocalClipEvalBtn')?.addEventListener('click', runLocalClipEvaluation);
+      $('runAiClipEvalBtn')?.addEventListener('click', runAiClipEvaluation); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); document.querySelectorAll('#prefStyleGrid [data-goal-style]').forEach(btn => btn.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = btn.dataset.goalStyle || 'burn_bilateral'; renderPrefsModalState(); })); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
       $('saveCoachMemBtn')?.addEventListener('click', () => {
         upsertCoachFeedback({ replyText: $('coachReplyInput')?.value, pinnedText: $('coachPinnedInput')?.value });
         showToast(L('已记住真实教练反馈，AI 以后会顺着你教练来分析', 'Saved coach feedback — AI will align with your coach'));
@@ -5130,11 +5583,12 @@
         if ($('finishCheckModal')?.open) openFinishCheckModal();
         if ($('prefsModal')?.open) renderPrefsModalState();
         if ($('recheckModal')?.open) renderRecheckModal();
+        if ($('clipEvalModal')?.open && lastClipEvalResult) renderClipEvalOutput(evaluateClipCandidate(lastClipEvalResult.catItem, $('clipNameInput')?.value.trim() || lastClipEvalResult.displayName, extractShareInfo($('clipShareInput')?.value || '')), clipEvalState.aiText);
         if ($('coachViewer') && !$('coachViewer').hidden) checkAndRenderViewer();
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261213_v48"></script>
+    <script src="workout-extras.js?v=20261216_v54"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>

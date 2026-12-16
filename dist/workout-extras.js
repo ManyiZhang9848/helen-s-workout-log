@@ -282,7 +282,7 @@
   document.body.insertAdjacentHTML('beforeend',
     '<dialog class="extra-dialog" id="exerciseLibrary">' +
       '<header class="extra-header">' +
-        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines">' + icon('dumbbell') + ' <span data-en="Switch to Machines">换看固定器械图鉴</span></button></div>' +
+        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines">' + icon('dumbbell') + ' <span data-en="Switch to Machines">换看固定器械图鉴</span></button><button type="button" class="lib-switch-btn" id="openClipEvalFromLibBtn" data-en="Check Video">🔍 测网传动作</button></div>' +
         '<button class="extra-close" id="closeLibrary" aria-label="关闭动作库" data-en-aria="Close library">×</button>' +
       '</header>' +
       '<div class="library-controls"><input id="librarySearch" type="search" placeholder="中英文都能搜，例如：lat pulldown、pec deck、卧推、蝴蝶机" data-en-ph="Search EN or ZH, e.g. lat pulldown, pec deck, 卧推" aria-label="搜索动作" data-en-aria="Search exercises"><div class="library-filters"><select id="libraryMuscle" aria-label="按肌群筛选" data-en-aria="Filter by muscle">' + optionList(groups, L('全部肌群', 'All muscles')) + '</select><select id="libraryEquipment" aria-label="按器械筛选" data-en-aria="Filter by equipment">' + optionList(equipment, L('全部器械', 'All equipment')) + '</select></div><p class="library-status" id="libraryStatus"></p><button class="extra-secondary" id="libraryCustom" data-en="＋ Enter my own exercise">＋ 自己填写动作</button></div>' +
@@ -375,6 +375,7 @@
   $('closeLibrary').onclick=()=>library.close();
   $('closeMachineDialog').onclick=()=>machineDialog.close();
   $('switchToMachines').onclick=()=>{ library.close(); openMachineAtlas(); };
+  $('openClipEvalFromLibBtn')?.addEventListener('click', ()=>{ library.close(); window.openClipEvaluator?.(); });
   $('switchToLibrary').onclick=()=>{ machineDialog.close(); openLibrary(); };
   $('closePoster').onclick=()=>poster.close();
   $('closeAnatomyModal').onclick=()=>anatomyModal.close();
@@ -1105,6 +1106,7 @@
         name: item.name,
         enName: match?.name || '',
         tips: item.tips || '',
+        videoUrl: item.videoUrl || '',
         updatedAt: item.updatedAt || (pr?.lastDate || ''),
         match,
         groupKey,
@@ -1205,6 +1207,7 @@
         '</div>' +
         '<div class="vault-card-footer">' +
           '<span>' + (item.pr && item.pr.maxW > 0 ? L('最佳', 'Best') + ' <strong>' + item.pr.maxW + 'kg</strong> × ' + item.pr.reps + L('次', '') : (item.pr && item.pr.maxSec > 0 ? L('最佳计时', 'Best') + ' <strong>' + item.pr.maxSec + 's</strong>' : L('记录已同步', 'Synced'))) + '</span>' +
+          (item.videoUrl && /^https?:\/\//i.test(item.videoUrl) ? '<a class="vault-video-link" href="' + escapeHtml(item.videoUrl) + '" target="_blank" rel="noopener noreferrer">' + L('原视频链接 ↗', 'Source video ↗') + '</a>' : '') +
           '<span>' + (item.updatedAt ? L('更新于 ', 'Updated ') + escapeHtml(item.updatedAt) : '') + '</span>' +
         '</div>' +
       '</article>';
