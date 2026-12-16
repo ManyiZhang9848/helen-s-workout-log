@@ -282,7 +282,7 @@
   document.body.insertAdjacentHTML('beforeend',
     '<dialog class="extra-dialog" id="exerciseLibrary">' +
       '<header class="extra-header">' +
-        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines">' + icon('dumbbell') + ' <span data-en="Switch to Machines">换看固定器械图鉴</span></button><button type="button" class="lib-switch-btn" id="openClipEvalFromLibBtn" data-en="Check Video">🔍 测网传动作</button></div>' +
+        '<div class="lib-head-left"><h2 data-en="3D Exercise Library">3D动作库</h2><button type="button" class="lib-switch-btn" id="switchToMachines">' + icon('dumbbell') + ' <span data-en="Switch to Machines">换看固定器械图鉴</span></button><button type="button" class="lib-switch-btn" id="openClipEvalFromLibBtn">' + icon('search') + ' <span data-en="Check Video">测网传动作</span></button></div>' +
         '<button class="extra-close" id="closeLibrary" aria-label="关闭动作库" data-en-aria="Close library">×</button>' +
       '</header>' +
       '<div class="library-controls"><input id="librarySearch" type="search" placeholder="中英文都能搜，例如：lat pulldown、pec deck、卧推、蝴蝶机" data-en-ph="Search EN or ZH, e.g. lat pulldown, pec deck, 卧推" aria-label="搜索动作" data-en-aria="Search exercises"><div class="library-filters"><select id="libraryMuscle" aria-label="按肌群筛选" data-en-aria="Filter by muscle">' + optionList(groups, L('全部肌群', 'All muscles')) + '</select><select id="libraryEquipment" aria-label="按器械筛选" data-en-aria="Filter by equipment">' + optionList(equipment, L('全部器械', 'All equipment')) + '</select></div><p class="library-status" id="libraryStatus"></p><button class="extra-secondary" id="libraryCustom" data-en="＋ Enter my own exercise">＋ 自己填写动作</button></div>' +
