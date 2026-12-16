@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v52 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><a class="blue-edition-link" href="en.html" data-en="Global UI" title="打开独立海外版（与主版共享训练记录）" data-en-title="Open standalone Global Edition (shared workout data)">海外版</a><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v53 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -533,6 +533,13 @@
           <button type="button" class="rec-prefs-edit" id="openPrefsFromRec" data-en="Edit prefs">修改偏好</button>
         </div>
         <p class="rec-context-note" id="recommendContextNote"></p>
+        <button type="button" class="rec-recheck-entry" id="recRecheckBtn">
+          <div class="rec-recheck-left">
+            <strong data-en="Periodic Deficit Re-Check">薄弱项定期复测 · 前后对比</strong>
+            <small id="recRecheckSub" data-en="Check whether past weak points are resolved">检测这段时间练下来，之前的不足有没有补好</small>
+          </div>
+          <span class="rec-recheck-badge" id="recRecheckBadge">查看</span>
+        </button>
         <div class="rec-options-grid" id="recommendOptions"></div>
       </div>
     </dialog>
@@ -619,7 +626,24 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261216_v52" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <dialog class="extra-dialog rec-dialog recheck-dialog" id="recheckModal" aria-labelledby="recheckModalTitle">
+      <header class="extra-header">
+        <div>
+          <h2 id="recheckModalTitle" data-en="Periodic Deficit Re-Check">薄弱项定期复测</h2>
+          <span class="recheck-head-sub" data-en="14-day cycle · verify weak spots vs baseline">对照之前发现不足时的表现，检验是否已补足</span>
+        </div>
+        <button class="extra-close" id="closeRecheckModal" aria-label="关闭定期复测" data-en-aria="Close">×</button>
+      </header>
+      <div class="rec-dialog-body recheck-body">
+        <p class="rec-context-note" id="recheckModalLead" data-en="Run 2–4 clean sets of a standard functional check anytime (or every 14 days). Once passed without wobble/imbalance tags, recommendations return to full high-burn bilateral lifts.">每隔约 14 天或随时测 2–4 组标准功能动作，对照上次「发现不足时的重量/次数与体感」。一旦复测过关，推荐会自动切换回全双侧高消耗。</p>
+        <div class="recheck-list" id="recheckList"></div>
+        <div class="recheck-footer">
+          <button type="button" class="extra-primary" id="startAllRecheckBtn" data-en="Start Re-Check Workout Now">一键开启本轮复测（加入待测/核心检验项）</button>
+        </div>
+      </div>
+    </dialog>
+
+    <link rel="stylesheet" href="workout-extras.css?v=20261216_v53" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -1620,6 +1644,21 @@
         }
         const catalog = window.WORKOUT_CATALOG || [];
         const namesById = catalogNamesMap();
+        const tracker = typeof computeDeficitTracker === 'function' ? computeDeficitTracker() : [];
+        const dueOrPending = tracker.filter(d => d.status === 'due' || d.status === 'pending');
+        const resolvedCount = tracker.filter(d => d.status === 'resolved').length;
+        const rcSub = $('recRecheckSub'), rcBadge = $('recRecheckBadge');
+        if (rcSub && rcBadge) {
+          if (dueOrPending.length) {
+            rcSub.textContent = L('追踪到 ' + dueOrPending.map(d => d.zh).slice(0, 2).join('、') + ' · 点击进入对比复测', 'Tracking: ' + dueOrPending.map(d => d.en).slice(0, 2).join(', ') + ' — tap to re-check');
+            rcBadge.textContent = L('待测 ' + dueOrPending.length + ' 项', dueOrPending.length + ' due');
+            rcBadge.classList.add('is-due');
+          } else {
+            rcSub.textContent = resolvedCount ? L('之前不足已通过复测补足 · 可随时抽测新状态', resolvedCount + ' deficit(s) resolved · run anytime check') : L('每隔14天或随时抽测 2–4 组，确认无隐藏薄弱项', 'Run 2–4 clean benchmark sets every 14 days');
+            rcBadge.textContent = resolvedCount ? L('已补足 ' + resolvedCount, resolvedCount + ' ok') : L('定期体检', 'Checkup');
+            rcBadge.classList.remove('is-due');
+          }
+        }
         grid.innerHTML = REC_PLANS.map(plan => {
           const isSug = plan.key === suggestedKey;
           const preview = selectPlanIds(plan, 0, prefs).map(id => resolvePlanExerciseName(catalog.find(c => c.id === id), namesById)).filter(Boolean);
@@ -1787,8 +1826,12 @@
         const targetLabel = plan.timed
           ? (plan.seconds + 's × ' + (plan.setsCount || 4) + L(' 组', ' sets'))
           : ((plan.weight ? plan.weight + 'kg × ' : L('自重 × ', 'BW × ')) + plan.reps + L(' 次（', ' reps (') + (plan.setsCount || 4) + L('组）', ' sets)'));
-        const prefix = plan.isNew ? L('🆕 新动作推荐', '🆕 Starter target') : L('🎯 进阶目标', '🎯 Goal');
-        const reason = I18N.mode === 'en' ? (plan.reasonEn || '') : (plan.reasonZh || '');
+        const prefix = exercise.isRecheck
+          ? L('🧪 复测检验', '🧪 Re-check')
+          : (plan.isNew ? L('🆕 新动作推荐', '🆕 Starter target') : L('🎯 进阶目标', '🎯 Goal'));
+        const reason = exercise.recheckHint
+          ? exercise.recheckHint
+          : (I18N.mode === 'en' ? (plan.reasonEn || '') : (plan.reasonZh || ''));
         const statusHtml = exec.status !== 'pending'
           ? '<span class="target-status-pill is-' + (exec.tone || 'good') + '" data-target-status>' + escapeHtml(L(exec.badgeZh, exec.badgeEn)) + '</span>'
           : '<span class="target-status-pill is-pending" data-target-status hidden></span>';
@@ -2357,11 +2400,12 @@
         const plannedCount = sets.length || 4;
         const doneCount = sets.filter(s => s?.done).length;
         const completionRate = plannedCount ? (doneCount / plannedCount) : 1;
+        const ignoreShortCount = Boolean(exObj?.isRecheck && doneCount >= 2);
         if (timed) {
           const secs = active.map(s => Number(s.seconds) || 0).filter(v => v > 0);
           const workSec = Math.round(medianNum(secs) || 30);
           const maxSec = secs.length ? Math.max(...secs) : 30;
-          const hasDropOff = (secs.length >= 2 && secs.slice(1).some(v => v < secs[0] * 0.7)) || (doneCount > 0 && plannedCount >= 3 && doneCount <= plannedCount * 0.5);
+          const hasDropOff = (secs.length >= 2 && secs.slice(1).some(v => v < secs[0] * 0.7)) || (!ignoreShortCount && doneCount > 0 && plannedCount >= 3 && doneCount <= plannedCount * 0.5);
           return { timed: true, workW: 0, workReps: 0, workSec, maxSec, plannedCount, doneCount, completionRate, hasDropOff };
         }
         const weights = active.map(s => Number(s.weight) || 0);
@@ -2372,7 +2416,7 @@
         const workRepsList = working.map(s => Number(s.reps) || 0).filter(v => v > 0);
         const workW = workWeights.length ? medianNum(workWeights) : 0;
         const workReps = workRepsList.length ? Math.round(medianNum(workRepsList)) : 12;
-        let hasDropOff = doneCount > 0 && plannedCount >= 3 && (doneCount / plannedCount) < 0.7;
+        let hasDropOff = !ignoreShortCount && doneCount > 0 && plannedCount >= 3 && (doneCount / plannedCount) < 0.7;
         if (!hasDropOff && working.length >= 2) {
           const firstW = Number(working[0].weight) || 0;
           const firstR = Number(working[0].reps) || 0;
@@ -2599,10 +2643,11 @@
         if (!ex || !String(ex.name || '').trim()) return false;
         const plan = computeExerciseTarget(ex, opts);
         if (!plan) return false;
+        if (ex.isRecheck) plan.setsCount = 2;
         ex.targetPlan = plan;
         const isBlankSets = (ex.sets || []).every(s => !String(s?.weight || '').trim() && !String(s?.reps || '').trim() && !String(s?.seconds || '').trim() && !s?.done);
         if ((!ex.prefillDone && isBlankSets) || opts.forceFill) {
-          const count = Math.max(4, (ex.sets || []).length || 0);
+          const count = ex.isRecheck ? 2 : Math.max(4, (ex.sets || []).length || 0);
           ex.sets = Array.from({ length: count }, () => ({
             weight: plan.timed ? '' : String(plan.weight || ''),
             reps: plan.timed ? '' : String(plan.reps || ''),
@@ -2708,11 +2753,304 @@
           rows
         };
       }
+      const RECHECK_STORE_KEY = 'strength-deficit-rechecks-v1';
+      const RECHECK_INTERVAL_DAYS = 14;
+      const DEFICIT_DOMAINS = [
+        {
+          key: 'lr_balance', zh: '左右单侧对等', en: 'L/R Symmetry',
+          testId: '1757', altId: '0292',
+          passZh: '左右次数一致，且全程不点「左右不均 / 站不稳」即算补足',
+          passEn: 'Match L/R reps cleanly with no imbalance/wobble tags'
+        },
+        {
+          key: 'ankle_foot', zh: '足踝与前足稳控', en: 'Ankle & Forefoot Stability',
+          testId: '1387', altId: '0409',
+          passZh: '前脚掌踩稳做 ≥12 次不晃，且不点「站不稳 / 前脚掌不着地」即过关',
+          passEn: '≥12 steady forefoot reps without wobble or lift tags'
+        },
+        {
+          key: 'core_brace', zh: '核心腹内压防代偿', en: 'Core Bracing & Back Control',
+          testId: '0276', altId: '3665',
+          passZh: '完成 ≥2 组（≥25s）稳控，且不点「腕/腰/膝代偿」或腰累即过关',
+          passEn: '≥2 clean sets (≥25s) with zero joint or low-back strain'
+        },
+        {
+          key: 'glute_activation', zh: '臀部主导募集（防前侧抢发力）', en: 'Glute Dominance vs Quads',
+          testId: '0756', altId: '0432',
+          passZh: '稳做推荐重量/次数且发力明确、练后不再仅前侧酸痛即补足',
+          passEn: 'Hit target load cleanly with clear glute engagement'
+        },
+        {
+          key: 'rear_posture', zh: '肩后束与沉肩体态控制', en: 'Rear Delt & Scapular Control',
+          testId: '0154', altId: '0383',
+          passZh: '沉肩控制做满推荐次数，且无「颈肩紧绷」信号即算补足',
+          passEn: 'Hit target reps with shoulders down & zero neck tension'
+        }
+      ];
+      function loadRecheckStore() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(RECHECK_STORE_KEY) || 'null');
+          return {
+            resolved: raw?.resolved && typeof raw.resolved === 'object' ? raw.resolved : {},
+            lastTests: raw?.lastTests && typeof raw.lastTests === 'object' ? raw.lastTests : {}
+          };
+        } catch {
+          return { resolved: {}, lastTests: {} };
+        }
+      }
+      function saveRecheckStore(store) {
+        try { localStorage.setItem(RECHECK_STORE_KEY, JSON.stringify(store)); } catch {}
+      }
+      function daysBetweenYmd(a, b) {
+        if (!a || !b) return 0;
+        const t1 = new Date(String(a).slice(0, 10) + 'T12:00:00').getTime();
+        const t2 = new Date(String(b).slice(0, 10) + 'T12:00:00').getTime();
+        if (Number.isNaN(t1) || Number.isNaN(t2)) return 0;
+        return Math.max(0, Math.round((t2 - t1) / 86400000));
+      }
+      function sessionDomainFlags(sess) {
+        const out = new Map();
+        if (!sess) return out;
+        const f = normalizeFeel(sess?.feel);
+        const exList = sess?.exercises || [];
+        const addReason = (domain, text) => {
+          if (!out.has(domain)) out.set(domain, text);
+        };
+        if (f.sym === 'left_weak' || f.sym === 'right_weak') addReason('lr_balance', f.sym === 'left_weak' ? L('左侧略弱', 'Left weak') : L('右侧略弱', 'Right weak'));
+        if (f.sym === 'unstable' || f.areas.includes('ankle')) addReason('ankle_foot', L('练后反馈不稳/足踝', 'Instability/ankle'));
+        if (f.areas.includes('lowback') || f.sore.includes('lowback_fatigue')) addReason('core_brace', L('腰部易累/代偿', 'Low-back fatigue'));
+        if (f.sore.includes('quads') && !f.sore.includes('glutes')) addReason('glute_activation', L('大腿前侧偏酸、臀偏弱', 'Quad-dominant'));
+        if (f.areas.includes('neck')) addReason('rear_posture', L('颈肩紧绷代偿', 'Neck/trap tension'));
+        exList.forEach(ex => {
+          const tags = Array.isArray(ex?.feelTags) ? ex.feelTags : [];
+          if (tags.includes('lr_diff')) addReason('lr_balance', (ex.name || '') + ' · ' + L('左右不均', 'Uneven L/R'));
+          if (tags.includes('forefoot') || tags.includes('wobbly')) addReason('ankle_foot', (ex.name || '') + ' · ' + L(tags.includes('forefoot') ? '前脚掌不着地' : '站不稳', 'Wobbly/forefoot'));
+          if (tags.includes('joint')) addReason('core_brace', (ex.name || '') + ' · ' + L('关节代偿', 'Joint strain'));
+          if (String(ex?.name || '').trim()) {
+            const res = assessExerciseExecution(ex);
+            if ((res.status === 'fatigue_drop' || res.status === 'lighter') && res.isUnilateral && (res.group === 'legs' || res.group === 'glutes')) {
+              addReason('lr_balance', (ex.name || '') + ' · ' + L('实做后段掉次', 'Unilateral drop-off'));
+            }
+          }
+        });
+        return out;
+      }
+      function formatExSetsCompact(ex) {
+        const timed = isTimedEx(ex);
+        const done = (ex?.sets || []).filter(s => s?.done && (timed ? String(s.seconds || '').trim() : (String(s.weight || '').trim() || String(s.reps || '').trim())));
+        if (!done.length) return '';
+        const st = analyzeSetsStats(ex, timed);
+        if (!st) return '';
+        return timed
+          ? (st.workSec + 's × ' + done.length + L('组', 's'))
+          : ((st.workW ? st.workW + 'kg × ' : L('自重 × ', 'BW × ')) + st.workReps + L('次 × ', '×') + done.length + L('组', 's'));
+      }
+      function evaluateRecheckExercise(ex, draftFeel) {
+        const domainKey = ex?.recheckDomain || DEFICIT_DOMAINS.find(d => d.testId === ex?.catalogId || d.altId === ex?.catalogId)?.key;
+        if (!domainKey) return null;
+        const timed = isTimedEx(ex);
+        const doneSets = (ex.sets || []).filter(s => s?.done && (timed ? String(s.seconds || '').trim() : (String(s.weight || '').trim() || String(s.reps || '').trim())));
+        if (doneSets.length < 2) {
+          return { domainKey, state: 'waiting', textZh: '已打 ✓ 不足 2 组，至少稳做 2 组再判定', textEn: 'Log ≥2 clean checked sets to grade' };
+        }
+        const tags = Array.isArray(ex.feelTags) ? ex.feelTags : [];
+        const flags = sessionDomainFlags({ feel: draftFeel || {}, exercises: [ex] });
+        const exec = assessExerciseExecution(ex);
+        const st = analyzeSetsStats(ex, timed);
+        const hasWarningTag = flags.has(domainKey) || tags.includes('wobbly') || tags.includes('forefoot') || tags.includes('lr_diff') || tags.includes('joint');
+        const minOk = domainKey === 'ankle_foot' ? ((st?.workReps || 0) >= 12) : timed ? ((st?.workSec || 0) >= 25) : true;
+        if (!hasWarningTag && exec.status !== 'fatigue_drop' && exec.status !== 'lighter' && minOk) {
+          return { domainKey, state: 'pass', detail: (ex.name || '') + ' ' + formatExSetsCompact(ex), textZh: '复测达标 · 已补足！', textEn: 'Passed · Resolved!' };
+        }
+        return { domainKey, state: 'needs_work', detail: (ex.name || '') + ' ' + formatExSetsCompact(ex), textZh: '仍见不稳/掉次或未达标，继续巩固后再测', textEn: 'Still needs consolidation before clearing' };
+      }
+      function computeDeficitTracker() {
+        const store = loadRecheckStore();
+        const today = localDateStr();
+        const sessionsAsc = [...(state.sessions || [])].reverse();
+        const allItems = [...sessionsAsc];
+        if ((state.current?.exercises || []).length || state.current?.feel?.sym || state.current?.feel?.areas?.length || state.current?.feel?.sore?.length) {
+          allItems.push({ ...state.current, _isDraft: true, date: state.current.date || today });
+        }
+        return DEFICIT_DOMAINS.map(domain => {
+          let firstFlagDate = '', firstFlagText = '', lastFlagDate = '', lastFlagText = '', flagCount = 0;
+          let latestExDate = '', latestExText = '', upperTrigger = false;
+          allItems.forEach(sess => {
+            const flags = sessionDomainFlags(sess);
+            if (flags.has(domain.key)) {
+              flagCount += 1;
+              const dt = sess.date || today;
+              const txt = flags.get(domain.key);
+              if (!firstFlagDate) { firstFlagDate = dt; firstFlagText = txt; }
+              lastFlagDate = dt;
+              lastFlagText = txt;
+              if (domain.key === 'lr_balance' && /划船|推肩|飞鸟|肩|背/.test(txt)) upperTrigger = true;
+            }
+            (sess.exercises || []).forEach(ex => {
+              if (ex.recheckDomain === domain.key || ex.catalogId === domain.testId || ex.catalogId === domain.altId) {
+                const summary = formatExSetsCompact(ex);
+                if (summary) {
+                  latestExDate = sess.date || today;
+                  latestExText = (ex.name || '') + ' ' + summary;
+                }
+              }
+            });
+          });
+          const resRec = store.resolved?.[domain.key];
+          const testRec = store.lastTests?.[domain.key];
+          const resolvedDate = resRec?.date || '';
+          const isResolvedFresh = Boolean(resolvedDate && (!lastFlagDate || resolvedDate >= lastFlagDate));
+          const daysSinceResolve = resolvedDate ? daysBetweenYmd(resolvedDate, today) : 0;
+          const daysSinceFlag = lastFlagDate ? daysBetweenYmd(lastFlagDate, today) : 0;
+          let status = 'idle';
+          if (isResolvedFresh && daysSinceResolve >= RECHECK_INTERVAL_DAYS && (flagCount > 0 || testRec)) {
+            status = 'due';
+          } else if (isResolvedFresh) {
+            status = 'resolved';
+          } else if (flagCount > 0) {
+            status = daysSinceFlag >= RECHECK_INTERVAL_DAYS ? 'due' : 'pending';
+          }
+          const latestTestDate = testRec?.date || latestExDate || '';
+          const latestTestText = testRec?.detail || latestExText || '';
+          return {
+            ...domain,
+            pickTestId: (domain.key === 'lr_balance' && upperTrigger) ? domain.altId : domain.testId,
+            status,
+            flagCount,
+            firstFlagDate,
+            firstFlagText,
+            lastFlagDate,
+            lastFlagText,
+            daysAgo: status === 'resolved' ? daysSinceResolve : daysSinceFlag,
+            resolvedDate,
+            resolvedDetail: resRec?.detail || '',
+            latestTestDate,
+            latestTestText,
+            lastPassed: testRec?.passed
+          };
+        });
+      }
+      function addRecheckExerciseToDraft(domainKey) {
+        const tracker = computeDeficitTracker();
+        const item = tracker.find(d => d.key === domainKey) || DEFICIT_DOMAINS.find(d => d.key === domainKey);
+        if (!item) return;
+        const catId = item.pickTestId || item.testId;
+        const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === catId);
+        if (!catItem) return;
+        const displayName = resolvePlanExerciseName(catItem, catalogNamesMap());
+        const existing = (state.current.exercises || []).find(e => e.catalogId === catItem.id || cleanName(e.name) === cleanName(displayName));
+        if (existing) {
+          existing.isRecheck = true;
+          existing.recheckDomain = item.key;
+          existing.recheckHint = L(item.passZh, item.passEn);
+          saveState();
+          render();
+          showToast(L('已把「' + displayName + '」标为复测检验项', 'Tagged "' + displayName + '" as a re-check'));
+          return;
+        }
+        const timed = isTimedDefault(displayName) || isTimedDefault(catItem.name);
+        const nextEx = {
+          ...blankExercise(),
+          name: displayName,
+          catalogId: catItem.id,
+          muscleGroup: catItem.group || '',
+          tips: loadVault()[findVaultKey(loadVault(), displayName, catItem.id)]?.tips || getPostureCue(catItem.id, displayName),
+          metricType: timed ? 'seconds' : 'reps',
+          isRecheck: true,
+          recheckDomain: item.key,
+          recheckHint: L(item.passZh, item.passEn)
+        };
+        applyProgressiveTarget(nextEx, { forceFill: true });
+        state.current.exercises.push(nextEx);
+        saveState();
+        render();
+        showToast(L('已加入复测动作：' + displayName + '（测 2 组控制即可，想多做可＋加组）', 'Added re-check: ' + displayName + ' (2 clean benchmark sets)'));
+        setTimeout(() => {
+          const cards = document.querySelectorAll('[data-exercise]');
+          cards[cards.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
+      }
+      function renderRecheckModal() {
+        const listEl = $('recheckList');
+        if (!listEl) return;
+        const tracker = computeDeficitTracker();
+        const order = { due: 0, pending: 1, resolved: 2, idle: 3 };
+        const sorted = [...tracker].sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+        listEl.innerHTML = sorted.map(d => {
+          const pillTxt = d.status === 'due'
+            ? L('已过 ' + d.daysAgo + ' 天 · 建议复测', d.daysAgo + 'd · Due for re-check')
+            : d.status === 'pending'
+              ? L('待补足 · 追踪中', 'Active deficit · Track')
+              : d.status === 'resolved'
+                ? L('已补足过关 ✓', 'Resolved ✓')
+                : L('暂无异常 · 可抽测', 'Clear · Optional check');
+          const baseText = d.firstFlagDate
+            ? (d.firstFlagDate.slice(5).replace('-', '/') + ' · ' + d.firstFlagText)
+            : L('暂未触发该项不足记录', 'No deficit logged yet');
+          const latestText = d.status === 'resolved' && d.resolvedDetail
+            ? ((d.resolvedDate ? d.resolvedDate.slice(5).replace('-', '/') + ' · ' : '') + d.resolvedDetail)
+            : (d.latestTestText ? ((d.latestTestDate ? d.latestTestDate.slice(5).replace('-', '/') + ' · ' : '') + d.latestTestText) : L('尚未进行专项复测', 'Not tested yet'));
+          const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === (d.pickTestId || d.testId));
+          const testName = catItem ? resolvePlanExerciseName(catItem, catalogNamesMap()) : d.zh;
+          return '<article class="recheck-card is-' + d.status + '">' +
+            '<div class="recheck-card-head"><strong>' + escapeHtml(L(d.zh, d.en)) + '</strong><span class="recheck-pill is-' + d.status + '">' + escapeHtml(pillTxt) + '</span></div>' +
+            '<div class="recheck-compare">' +
+              '<div><span>' + L('发现基准', 'Baseline') + '：</span><strong>' + escapeHtml(baseText) + '</strong></div>' +
+              '<div><span>' + L('最新复测', 'Latest') + '：</span><strong>' + escapeHtml(latestText) + '</strong></div>' +
+            '</div>' +
+            '<div class="recheck-pass-hint">' + escapeHtml(L('检验动作：', 'Test: ') + testName + ' · ' + L(d.passZh, d.passEn)) + '</div>' +
+            '<div class="recheck-card-actions">' +
+              '<button type="button" class="recheck-test-btn" data-recheck-add="' + d.key + '">' + L('🧪 测这一项', '🧪 Test this') + '</button>' +
+              (d.status === 'resolved'
+                ? '<button type="button" class="recheck-toggle-btn" data-recheck-reset="' + d.key + '">' + L('↻ 重新观察', '↻ Re-open') + '</button>'
+                : '<button type="button" class="recheck-toggle-btn" data-recheck-clear="' + d.key + '">' + L('✓ 标已补足', '✓ Mark ok') + '</button>') +
+            '</div>' +
+          '</article>';
+        }).join('');
+        listEl.querySelectorAll('[data-recheck-add]').forEach(btn => btn.addEventListener('click', () => {
+          $('recheckModal')?.close();
+          addRecheckExerciseToDraft(btn.dataset.recheckAdd);
+        }));
+        listEl.querySelectorAll('[data-recheck-clear]').forEach(btn => btn.addEventListener('click', () => {
+          const st = loadRecheckStore();
+          st.resolved[btn.dataset.recheckClear] = { date: localDateStr(), detail: L('手动确认已补足过关', 'Marked resolved') };
+          saveRecheckStore(st);
+          renderRecheckModal();
+          renderReview();
+          showToast(L('已标记为补足！下次推荐将恢复高消耗模式', 'Marked resolved!'));
+        }));
+        listEl.querySelectorAll('[data-recheck-reset]').forEach(btn => btn.addEventListener('click', () => {
+          const st = loadRecheckStore();
+          delete st.resolved[btn.dataset.recheckReset];
+          saveRecheckStore(st);
+          renderRecheckModal();
+          renderReview();
+          showToast(L('已重新纳入追踪待复测', 'Moved back to tracking'));
+        }));
+      }
+      function openRecheckModal() {
+        const dlg = $('recheckModal');
+        if (!dlg) return;
+        renderRecheckModal();
+        if (!dlg.open) dlg.showModal();
+      }
+      function startBatchRecheckWorkout() {
+        const tracker = computeDeficitTracker();
+        const targets = tracker.filter(d => d.status === 'due' || d.status === 'pending');
+        const picks = targets.length ? targets.slice(0, 3) : tracker.filter(d => ['lr_balance', 'ankle_foot', 'core_brace'].includes(d.key));
+        picks.forEach(d => addRecheckExerciseToDraft(d.key));
+        $('recheckModal')?.close();
+      }
       function computeDynamicFeedbackProfile() {
+        const recheckStore = loadRecheckStore();
+        const isResolvedBefore = (domain, dt) => {
+          const r = recheckStore.resolved?.[domain];
+          return Boolean(r?.date && dt && dt <= r.date);
+        };
         const recent = (state.sessions || []).slice(0, 6);
         const samples = [];
         if ((state.current?.exercises || []).length || state.current?.feel?.sym || state.current?.feel?.areas?.length || state.current?.feel?.sore?.length) {
-          samples.push(state.current);
+          samples.push({ ...state.current, _isLiveDraft: true });
         }
         recent.forEach(s => samples.push(s));
         const flagSet = new Set();
@@ -2721,14 +3059,32 @@
         const strongMuscles = new Set();
         let recoverHits = 0, peakHits = 0;
         samples.forEach((sess, sIdx) => {
+          const dt = sess?.date || '';
+          const live = Boolean(sess?._isLiveDraft);
           const f = normalizeFeel(sess?.feel);
-          f.sore.forEach(k => flagSet.add('sore:' + k));
-          if (f.sym) flagSet.add('sym:' + f.sym);
-          f.areas.forEach(k => { if (k !== 'ok') flagSet.add('area:' + k); });
+          if (!(live ? false : isResolvedBefore('glute_activation', dt))) {
+            f.sore.forEach(k => flagSet.add('sore:' + k));
+          }
+          if (f.sym) {
+            if ((f.sym === 'left_weak' || f.sym === 'right_weak') && !(!live && isResolvedBefore('lr_balance', dt))) flagSet.add('sym:' + f.sym);
+            if (f.sym === 'unstable' && !(!live && isResolvedBefore('ankle_foot', dt))) flagSet.add('sym:' + f.sym);
+          }
+          f.areas.forEach(k => {
+            if (k === 'ok') return;
+            if (k === 'ankle' && !live && isResolvedBefore('ankle_foot', dt)) return;
+            if (k === 'lowback' && !live && isResolvedBefore('core_brace', dt)) return;
+            if (k === 'neck' && !live && isResolvedBefore('rear_posture', dt)) return;
+            flagSet.add('area:' + k);
+          });
           let sessDrops = 0, sessPeaks = 0;
           (sess?.exercises || []).forEach(ex => {
             const tags = Array.isArray(ex?.feelTags) ? ex.feelTags.filter(t => t !== 'hit') : [];
-            tags.forEach(t => flagSet.add('ex:' + t));
+            tags.forEach(t => {
+              if (t === 'lr_diff' && !live && isResolvedBefore('lr_balance', dt)) return;
+              if ((t === 'forefoot' || t === 'wobbly') && !live && isResolvedBefore('ankle_foot', dt)) return;
+              if (t === 'joint' && !live && isResolvedBefore('core_brace', dt)) return;
+              flagSet.add('ex:' + t);
+            });
             if (sIdx === 0 && tags.length && ex.name) {
               flaggedMap.set(ex.name, tags);
             }
@@ -2737,7 +3093,7 @@
               if (res.status === 'fatigue_drop' || res.status === 'lighter') {
                 sessDrops += 1;
                 if (res.primaryMuscle) cautiousMuscles.add(res.primaryMuscle);
-                if (res.isUnilateral && (res.group === 'legs' || res.group === 'glutes')) flagSet.add('perf:uni_leg_drop');
+                if (res.isUnilateral && (res.group === 'legs' || res.group === 'glutes') && !(!live && isResolvedBefore('lr_balance', dt))) flagSet.add('perf:uni_leg_drop');
               } else if (res.status === 'exceeded') {
                 sessPeaks += 1;
                 if (res.primaryMuscle) strongMuscles.add(res.primaryMuscle);
@@ -3237,8 +3593,24 @@
         }).join('') + '</div>';
         const anatomyHtml = renderReviewAnatomyBlock(data);
         const nextBar = '<div class="review-next"><span>' + L('近 30 天（共 ' + data.recentCount + ' 次）：', 'Last 30 days (' + data.recentCount + ' sessions):') + '</span><strong>' + L('下次优先：', 'Next pick: ') + escapeHtml(L(data.nextPlan.zh, data.nextPlan.en)) + '</strong><button type="button" class="review-rec-btn" id="reviewRecBtn">' + L('按此生成动作', 'Generate picks') + '</button></div>';
+        const tracker = computeDeficitTracker();
+        const dueList = tracker.filter(d => d.status === 'due' || d.status === 'pending');
+        const resolvedList = tracker.filter(d => d.status === 'resolved');
+        const liveRechecks = (state.current?.exercises || []).filter(e => e.isRecheck && e.recheckDomain).map(ex => ({ ex, v: evaluateRecheckExercise(ex, state.current?.feel) })).filter(x => x.v);
+        const recheckBar = '<div class="review-recheck-bar">' +
+          '<div class="review-recheck-top"><span>' +
+            (dueList.length
+              ? L('🩺 薄弱项追踪：' + dueList.map(d => d.zh).slice(0, 2).join('、') + '（' + dueList.length + ' 项待复测）', '🩺 Deficit tracking: ' + dueList.length + ' due')
+              : resolvedList.length
+                ? L('🩺 已有 ' + resolvedList.length + ' 项薄弱点复测补足 · 可随时抽测', '🩺 ' + resolvedList.length + ' deficit(s) resolved')
+                : L('🩺 薄弱项定期复测 · 检验训练前后对比', '🩺 Periodic Deficit Re-Check')) +
+          '</span><button type="button" class="review-recheck-btn" id="openRecheckFromReview">' + L('复测对比', 'Re-Check') + '</button></div>' +
+          (liveRechecks.length ? '<div class="review-recheck-live">' + liveRechecks.map(({ ex, v }) =>
+            '<span class="recheck-live-pill is-' + v.state + '">' + escapeHtml(ex.name + '：' + L(v.textZh, v.textEn)) + '</span>'
+          ).join('') + '</div>' : '') +
+        '</div>';
         if (!data.hasSource) {
-          panel.innerHTML = '<div class="review-empty">' + L('记录一组动作后会自动生成本次进步对比；先看看你近 30 天的肌群分布与肌肉解剖热度：', 'Log sets above for instant comparisons. Here is your 30-day muscle map:') + '</div>' + anatomyHtml + pillsHtml + nextBar;
+          panel.innerHTML = '<div class="review-empty">' + L('记录一组动作后会自动生成本次进步对比；先看看你近 30 天与薄弱项复测状态：', 'Log sets above for instant comparisons. Here is your 30-day map & deficit tracker:') + '</div>' + recheckBar + anatomyHtml + pillsHtml + nextBar;
         } else {
           const kpis = '<div class="review-kpis">' +
             '<span class="review-tag">' + escapeHtml(data.isDraft ? L('今日进行中', 'In progress') : formatDate(data.date)) + '</span>' +
@@ -3299,8 +3671,9 @@
                 ).join('') +
               '</div>'
             : '';
-          panel.innerHTML = kpis + readinessHtml + gainsCardHtml + feelBarHtml + anatomyHtml + insightsHtml + compHtml + pillsHtml + nextBar;
+          panel.innerHTML = kpis + readinessHtml + recheckBar + gainsCardHtml + feelBarHtml + anatomyHtml + insightsHtml + compHtml + pillsHtml + nextBar;
         }
+        panel.querySelector('#openRecheckFromReview')?.addEventListener('click', openRecheckModal);
         panel.querySelectorAll('[data-insight-add]').forEach(btn => btn.addEventListener('click', () => {
           const id = btn.dataset.insightAdd;
           const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === id);
@@ -3798,11 +4171,33 @@
         });
         saveVault(vault);
 
+        // 保存时自动判定「定期复测」动作与基准动作是否通过过关
+        const recheckPassed = [];
+        const rcStore = loadRecheckStore();
+        let rcChanged = false;
+        const saveDate = savedSession.date || localDateStr();
+        validExercises.forEach(ex => {
+          const verdict = evaluateRecheckExercise(ex, cleanFeel);
+          if (!verdict || verdict.state === 'waiting') return;
+          rcChanged = true;
+          rcStore.lastTests[verdict.domainKey] = { date: saveDate, detail: verdict.detail, passed: verdict.state === 'pass' };
+          if (verdict.state === 'pass' && ex.isRecheck) {
+            rcStore.resolved[verdict.domainKey] = { date: saveDate, detail: L('复测过关：', 'Passed: ') + verdict.detail };
+            const dom = DEFICIT_DOMAINS.find(d => d.key === verdict.domainKey);
+            if (dom && !recheckPassed.includes(L(dom.zh, dom.en))) recheckPassed.push(L(dom.zh, dom.en));
+          } else if (verdict.state === 'needs_work') {
+            delete rcStore.resolved[verdict.domainKey];
+          }
+        });
+        if (rcChanged) saveRecheckStore(rcStore);
+
         state.current = blankState().current;
         state.aiSummary = '';
         saveState();
         render();
-        showToast(editIdx >= 0
+        showToast(recheckPassed.length
+          ? L('🎉 「' + recheckPassed.join('、') + '」复测过关已补足！推荐恢复双侧高消耗', '🎉 Re-check passed (' + recheckPassed.join(', ') + ')! Back to high-burn lifts')
+          : editIdx >= 0
           ? L('已保存对该条训练记录的修改', 'Session changes saved')
           : isSelf(savedSession) && !syncedCount ? L('自主训练已保存（不计入 20 次）', 'Self training saved (not counted toward the 20)') : syncedCount ? L('训练已保存！已同步 ' + syncedCount + ' 条教学要领至动作宝典', 'Session saved! ' + syncedCount + ' cue(s) synced to your playbook') : L('本次训练已保存！点击顶部【分享给教练】', 'Session saved! Tap “Share with coach” at the top'));
       }
@@ -4685,7 +5080,7 @@
         }
       });
       $('cancelEditBtn')?.addEventListener('click', cancelEditSession);
-      $('recommendToday')?.addEventListener('click', openRecommendModal); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); document.querySelectorAll('#prefStyleGrid [data-goal-style]').forEach(btn => btn.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = btn.dataset.goalStyle || 'burn_bilateral'; renderPrefsModalState(); })); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
+      $('recommendToday')?.addEventListener('click', openRecommendModal); $('recRecheckBtn')?.addEventListener('click', () => { $('recommendModal')?.close(); openRecheckModal(); }); $('closeRecheckModal')?.addEventListener('click', () => $('recheckModal')?.close()); $('recheckModal')?.addEventListener('click', e => { if (e.target === $('recheckModal')) $('recheckModal').close(); }); $('startAllRecheckBtn')?.addEventListener('click', startBatchRecheckWorkout); $('shuffleRecommend')?.addEventListener('click', () => generateRecommendedWorkout(true)); $('openPrefsBtn')?.addEventListener('click', () => openPrefsModal(false)); $('openPrefsFromRec')?.addEventListener('click', () => { $('recommendModal')?.close(); openPrefsModal(true); }); $('closePrefsModal')?.addEventListener('click', () => $('prefsModal')?.close()); $('prefsModal')?.addEventListener('click', e => { if (e.target === $('prefsModal')) $('prefsModal').close(); }); document.querySelectorAll('#prefsModal .pref-preset-btn').forEach(btn => btn.addEventListener('click', () => applyPrefPreset(btn.dataset.preset))); $('prefLegLimitedBtn')?.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.legMachinesLimited = !draftPrefs.legMachinesLimited; renderPrefsModalState(); }); document.querySelectorAll('#prefStyleGrid [data-goal-style]').forEach(btn => btn.addEventListener('click', () => { if (!draftPrefs) draftPrefs = loadPrefs(); draftPrefs.goalStyle = btn.dataset.goalStyle || 'burn_bilateral'; renderPrefsModalState(); })); $('savePrefsBtn')?.addEventListener('click', () => { savePrefs(draftPrefs || loadPrefs()); const modal = $('prefsModal'); const backToRec = modal?.dataset.returnToRec === '1'; modal?.close(); showToast(L('已保存个人偏好，今日推荐已按你的健身房器械更新', 'Preferences saved — recommendations updated')); if (backToRec) openRecommendModal(); }); $('openMachinesBtn')?.addEventListener('click', () => window.openMachineAtlas?.());
       $('saveCoachMemBtn')?.addEventListener('click', () => {
         upsertCoachFeedback({ replyText: $('coachReplyInput')?.value, pinnedText: $('coachPinnedInput')?.value });
         showToast(L('已记住真实教练反馈，AI 以后会顺着你教练来分析', 'Saved coach feedback — AI will align with your coach'));
@@ -4734,6 +5129,7 @@
         if ($('recommendModal')?.open) openRecommendModal();
         if ($('finishCheckModal')?.open) openFinishCheckModal();
         if ($('prefsModal')?.open) renderPrefsModalState();
+        if ($('recheckModal')?.open) renderRecheckModal();
         if ($('coachViewer') && !$('coachViewer').hidden) checkAndRenderViewer();
       });
     </script>
