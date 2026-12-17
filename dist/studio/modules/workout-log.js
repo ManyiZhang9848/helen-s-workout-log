@@ -72,8 +72,8 @@
         '</div>' +
         toolbarHtml +
         '<div class="st-meta-row">' +
-          '<div class="st-field"><label for="stDateInput">' + L('日期', 'Date') + '</label><input id="stDateInput" class="st-input" type="date" value="' + escapeHtml(draft.date || S.localDateStr()) + '"></div>' +
-          '<div class="st-field"><label for="stDurInput">' + L('时长（分）', 'Duration (min)') + '</label><input id="stDurInput" class="st-input" type="number" inputmode="numeric" min="0" placeholder="' + L('开始练自动记', 'Auto on input') + '" value="' + escapeHtml(draft.duration || '') + '"></div>' +
+          '<div class="st-meta-card"><label for="stDateInput">' + L('日期', 'Date') + '</label><input id="stDateInput" class="st-meta-input" type="date" value="' + escapeHtml(draft.date || S.localDateStr()) + '"></div>' +
+          '<div class="st-meta-card"><label for="stDurInput">' + L('时长（分）', 'Duration (min)') + '</label><input id="stDurInput" class="st-meta-input" type="number" inputmode="numeric" min="0" placeholder="' + L('开始练自动记', 'Auto on input') + '" value="' + escapeHtml(draft.duration || '') + '"></div>' +
         '</div>' +
         '<div class="st-ex-list">' + exHtml + '</div>' +
         '<div class="st-field" style="margin-top:10px;"><label for="stNotesInput">' + L('备注（可选）', 'Notes (optional)') + '</label><textarea id="stNotesInput" class="st-textarea" maxlength="300" placeholder="' + L('记录训练感受或下一次调整重点…', 'How it felt or what to adjust next time…') + '">' + escapeHtml(draft.notes || '') + '</textarea></div>';
