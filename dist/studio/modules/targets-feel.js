@@ -106,11 +106,11 @@
           '<h2 class="st-card-title">' + icon('pulse') + ' <span>' + L('身体感受与对称度', 'Body Feedback') + '</span></h2>' +
           '<span class="st-card-sub">' + L('随本次训练一起保存', 'Saved with session') + '</span>' +
         '</div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:#6b7280;">' + L('左右发力对比', 'Left / Right Symmetry') + '</div>' +
+        '<div style="font-size:11.5px;font-weight:750;color:var(--muted);">' + L('左右发力对比', 'Left / Right Symmetry') + '</div>' +
         '<div class="st-chip-group">' +
           symOpts.map(([k, lbl]) => '<button type="button" class="st-chip' + (feel.symmetry === k ? ' active' : '') + '" data-st-sym="' + k + '">' + escapeHtml(lbl) + '</button>').join('') +
         '</div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:#6b7280;margin-top:10px;">' + L('代偿与体感标签', 'Control & Comfort') + '</div>' +
+        '<div style="font-size:11.5px;font-weight:750;color:var(--muted);margin-top:10px;">' + L('代偿与体感标签', 'Control & Comfort') + '</div>' +
         '<div class="st-chip-group">' +
           areaOpts.map(([k, lbl]) => '<button type="button" class="st-chip' + ((feel.areas || []).includes(k) ? ' active' : '') + '" data-st-area="' + k + '">' + escapeHtml(lbl) + '</button>').join('') +
         '</div>';

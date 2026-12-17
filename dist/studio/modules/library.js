@@ -95,7 +95,7 @@
                   '<img class="st-thumb" src="../' + escapeHtml(m.img) + '" alt="' + escapeHtml(m.zh) + '" loading="lazy">' +
                   '<div class="st-list-meta"><strong>' + escapeHtml(L(m.zh, m.en)) + '</strong><small>' + escapeHtml(m.brand + ' · ' + L(m.musclesZh || '', m.musclesEn || '')) + '</small></div>' +
                 '</div>' +
-                (m.setupZh ? '<div style="font-size:11.5px;color:#4b5563;">' + escapeHtml(L(m.setupZh, m.setupEn)) + '</div>' : '') +
+                (m.setupZh ? '<div style="font-size:11.5px;color:var(--muted);">' + escapeHtml(L(m.setupZh, m.setupEn)) + '</div>' : '') +
                 '<div class="st-data-actions">' + exButtons + '</div>' +
               '</div>';
             }).join('');

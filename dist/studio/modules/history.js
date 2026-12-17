@@ -34,7 +34,7 @@
               const setsStr = (ex.sets || []).filter(st => st.done || st.weight || st.reps || st.seconds).map(st =>
                 ex.metricType === 'seconds' ? (st.seconds || 0) + 's' : ((st.weight || 0) + 'kg×' + (st.reps || 0))
               ).join(' / ');
-              return '<div style="font-size:12px;color:#4b5563;"><strong>' + escapeHtml(ex.name || L('未命名动作', 'Exercise')) + '：</strong>' + escapeHtml(setsStr || L('空组', 'No sets')) + '</div>';
+              return '<div style="font-size:12px;color:var(--muted);"><strong>' + escapeHtml(ex.name || L('未命名动作', 'Exercise')) + '：</strong>' + escapeHtml(setsStr || L('空组', 'No sets')) + '</div>';
             }).join('');
 
             return '<article class="st-hist-item">' +
@@ -48,13 +48,13 @@
                   '<button type="button" class="st-del-btn" data-del-session="' + idx + '" aria-label="Delete">' + icon('trash') + '</button>' +
                 '</div>' +
               '</div>' +
-              '<div style="font-size:12.5px;color:#374151;">' + escapeHtml(exNames || L('未命名训练', 'Workout')) + '</div>' +
-              '<div style="font-size:11.5px;color:#6b7280;">' +
+              '<div style="font-size:12.5px;color:var(--ink);">' + escapeHtml(exNames || L('未命名训练', 'Workout')) + '</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);">' +
                 L('完成 ' + setsDone + ' 组', setsDone + ' sets') +
                 (s.duration ? ' · ' + escapeHtml(s.duration) + L(' 分钟', ' min') : '') +
                 (s.notes ? ' · ' + escapeHtml(s.notes) : '') +
               '</div>' +
-              '<details><summary style="font-size:11.5px;color:#1f7a55;font-weight:700;cursor:pointer;">' + L('展开动作明细', 'View details') + '</summary><div style="display:grid;gap:4px;margin-top:6px;">' + detailHtml + '</div></details>' +
+              '<details><summary style="font-size:11.5px;color:var(--accent);font-weight:750;cursor:pointer;">' + L('展开动作明细', 'View details') + '</summary><div style="display:grid;gap:4px;margin-top:6px;">' + detailHtml + '</div></details>' +
             '</article>';
           }).join('')
         : '<div class="st-empty">' + L('还没有保存的训练记录。记完上面这节后点底部绿色完成按钮即可存入，或在「拓展板块」载入演示数据预览。', 'No sessions yet. Finish a workout below to save, or load demo data inside Blocks.') + '</div>';

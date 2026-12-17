@@ -24,7 +24,7 @@
           '<button type="button" class="st-pill-btn" id="stEditGoalBtn">' + icon('sliders') + ' <span>' + L('改目标', 'Set goal') + '</span></button>' +
         '</div>' +
         '<div class="st-goal-row">' +
-          '<span style="font-size:13px;color:#4b5563;">' + L('阶段进度 ' + pct + '%', pct + '% completed') + '</span>' +
+          '<span style="font-size:13px;color:var(--muted);">' + L('阶段进度 ' + pct + '%', pct + '% completed') + '</span>' +
           '<strong class="st-goal-num">' + done + ' / ' + target + '</strong>' +
         '</div>' +
         '<div class="st-meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';

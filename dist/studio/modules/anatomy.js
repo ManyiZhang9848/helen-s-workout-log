@@ -50,18 +50,18 @@
 
     const partsHtml = model.parts.map(part => {
       if (part.slug === 'hair') {
-        return '<g clip-path="url(#' + hairClipId + ')" fill="#94a3b8">' +
+        return '<g clip-path="url(#' + hairClipId + ')" fill="#646b75">' +
           part.paths.map(d => '<path d="' + d + '"/>').join('') +
-        '</g><ellipse cx="' + cx + '" cy="30" rx="31" ry="35" transform="rotate(-7 ' + cx + ' 30)" fill="#94a3b8"/>';
+        '</g><ellipse cx="' + cx + '" cy="30" rx="31" ry="35" transform="rotate(-7 ' + cx + ' 30)" fill="#646b75"/>';
       }
       const lvl = litSlugs[part.slug] || 0;
-      const fill = lvl >= 3 ? '#156042' : lvl === 2 ? '#1f7a55' : lvl === 1 ? '#57ad85' : (part.slug === 'head' ? '#e2e8f0' : '#d5dde7');
+      const fill = lvl >= 3 ? '#4ade80' : lvl === 2 ? '#2fb864' : lvl === 1 ? '#1f7a44' : (part.slug === 'head' ? '#343940' : '#4a515b');
       return part.paths.map(d => '<path d="' + d + '" fill="' + fill + '"/>').join('');
     }).join('');
 
     return '<svg class="st-body-svg" viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" role="img">' +
       '<defs><clipPath id="' + hairClipId + '"><ellipse cx="' + cx + '" cy="130" rx="78" ry="98"/></clipPath></defs>' +
-      '<path d="' + model.outline + '" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.6"/>' +
+      '<path d="' + model.outline + '" fill="#22252b" stroke="#5d656f" stroke-width="2.6"/>' +
       partsHtml +
     '</svg>';
   }
@@ -155,8 +155,8 @@
             '<div class="st-body-pane"><span>' + L('正面肌群', 'Front') + '</span>' + renderLightBodySvg('front', levels) + '</div>' +
             '<div class="st-body-pane"><span>' + L('背面肌群', 'Back') + '</span>' + renderLightBodySvg('back', levels) + '</div>' +
           '</div>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">' + (hitLabels || '<span style="font-size:12px;color:#6b7280;">' + L('当前周期暂无练过记录，完成后会自动点亮对应肌群', 'Finish a workout to light up trained muscles') + '</span>') + '</div>' +
-          '<div style="font-size:12px;font-weight:800;color:#374151;">' + escapeHtml(yr + '-' + String(mo + 1).padStart(2, '0')) + ' ' + L('本月打卡日历', 'Monthly Calendar') + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">' + (hitLabels || '<span style="font-size:12px;color:var(--muted);">' + L('当前周期暂无练过记录，完成后会自动点亮对应肌群', 'Finish a workout to light up trained muscles') + '</span>') + '</div>' +
+          '<div style="font-size:12px;font-weight:800;color:var(--ink);">' + escapeHtml(yr + '-' + String(mo + 1).padStart(2, '0')) + ' ' + L('本月打卡日历', 'Monthly Calendar') + '</div>' +
           '<div class="st-cal-grid">' + calCells + '</div>';
       }).catch(() => {
         const bodyEl = host.querySelector('#stAnatBody');

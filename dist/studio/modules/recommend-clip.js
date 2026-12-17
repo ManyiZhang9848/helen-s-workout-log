@@ -162,7 +162,7 @@
                 '<div class="st-verdict-badge">' + icon(needsSwap ? 'swap' : 'checkCircle') + ' <span>' +
                   escapeHtml(needsSwap && swapName ? L('器械受限 · 建议换成「' + swapName + '」', 'Swap recommended → "' + swapName + '"') : L('适合当前配置 · 可加入训练', 'Good fit for your setup')) +
                 '</span></div>' +
-                '<div style="font-size:13px;font-weight:700;">' + escapeHtml(activeName) + (info.platform ? ' · <small style="color:#6b7280;">' + escapeHtml(info.platform) + '</small>' : '') + '</div>' +
+                '<div style="font-size:13px;font-weight:750;">' + escapeHtml(activeName) + (info.platform ? ' · <small style="color:var(--muted);">' + escapeHtml(info.platform) + '</small>' : '') + '</div>' +
                 (needsSwap && swapItem ? '<button type="button" class="st-btn-secondary st-btn-sm" id="stClipSwapBtn">' + icon('swap') + ' <span>' + escapeHtml(L('换看「' + swapName + '」', 'Use "' + swapName + '"')) + '</span></button>' : '') +
               '</div>' +
               '<div class="st-data-actions" style="margin-top:8px;">' +
