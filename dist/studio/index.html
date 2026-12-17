@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f4f6" />
+  <title>Workout Blocks · 积木健身</title>
+  <link rel="icon" href="../icon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon-180.png" />
+  <link rel="stylesheet" href="studio.css?v=20261217_v56" />
+</head>
+<body>
+  <div class="st-shell">
+    <header class="st-topbar" id="studioTopbar">
+      <div class="st-brand">
+        <img class="st-logo" src="../logo.png?v=20261202_v39" width="28" height="28" alt="" />
+        <div class="st-brand-text">
+          <strong id="stBrandTitle">健身积木</strong>
+          <span id="stBrandSub">极简起步 · 按需拓展</span>
+        </div>
+      </div>
+      <div class="st-top-actions">
+        <div class="st-lang-switch" role="group" aria-label="Language">
+          <button type="button" data-st-lang="en">EN</button>
+          <button type="button" data-st-lang="zh">中</button>
+        </div>
+        <a class="st-back-link" id="stBackMainLink" href="../">主版</a>
+        <button type="button" class="st-blocks-btn" id="openBlocksDrawerBtn">
+          <span class="st-btn-icon" id="stBlocksBtnIcon"></span>
+          <span id="stBlocksBtnLabel">拓展板块</span>
+          <span class="st-blocks-count" id="stBlocksCount">2</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="st-sort-banner" id="sortModeBar" hidden>
+      <div class="st-sort-banner-text">
+        <span id="sortModeHint">按住卡片左侧抓手上下拖动，或点箭头调整首屏顺序</span>
+      </div>
+      <button type="button" class="st-btn-primary st-btn-sm" id="exitSortModeBtn">完成排序</button>
+    </div>
+
+    <main id="studioWorkspace" class="st-workspace" aria-live="polite"></main>
+  </div>
+
+  <div class="st-action-bar" id="studioActionBar">
+    <button type="button" class="st-btn-ghost" id="stClearDraftBtn">清空</button>
+    <button type="button" class="st-btn-primary" id="stFinishBtn">完成本次训练</button>
+  </div>
+
+  <dialog class="st-dialog" id="blocksDrawer" aria-labelledby="blocksDrawerTitle">
+    <div class="st-dialog-panel">
+      <header class="st-dialog-head">
+        <div>
+          <h2 id="blocksDrawerTitle">积木工坊 · 自定义板块</h2>
+          <p id="blocksDrawerSub">关闭板块只隐藏界面，不会删除你的任何训练记录</p>
+        </div>
+        <button type="button" class="st-close-btn" id="closeBlocksDrawerBtn" aria-label="关闭">×</button>
+      </header>
+      <div class="st-dialog-body" id="blocksDrawerBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="st-dialog st-dialog-wide" id="stToolModal" aria-labelledby="stToolModalTitle">
+    <div class="st-dialog-panel">
+      <header class="st-dialog-head">
+        <div>
+          <h2 id="stToolModalTitle">工具箱</h2>
+          <p id="stToolModalSub" hidden></p>
+        </div>
+        <button type="button" class="st-close-btn" id="closeToolModalBtn" aria-label="关闭">×</button>
+      </header>
+      <div class="st-dialog-body" id="stToolModalBody"></div>
+    </div>
+  </dialog>
+
+  <div class="st-toast" id="stToast" role="status" hidden></div>
+
+  <script src="core.js?v=20261217_v56"></script>
+  <script src="modules/workout-log.js?v=20261217_v56"></script>
+  <script src="modules/history.js?v=20261217_v56"></script>
+  <script src="modules/goal.js?v=20261217_v56"></script>
+  <script src="modules/library.js?v=20261217_v56"></script>
+  <script src="modules/playbook.js?v=20261217_v56"></script>
+  <script src="modules/anatomy.js?v=20261217_v56"></script>
+  <script src="modules/targets-feel.js?v=20261217_v56"></script>
+  <script src="modules/recommend-clip.js?v=20261217_v56"></script>
+  <script src="app.js?v=20261217_v56"></script>
+</body>
+</html>

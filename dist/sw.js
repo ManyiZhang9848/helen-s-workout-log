@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-cache-v55-svg-icons';
+const CACHE_NAME = 'workout-cache-v56-blocks-studio';
 // 动作库与固定器械图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';
 const MEDIA_LIMIT = 300;
@@ -49,7 +49,20 @@ const STATIC_ASSETS = [
   'apple-touch-icon.png',
   'icon-180.png',
   'icon-192.png',
-  'icon-512.png'
+  'icon-512.png',
+  'studio/',
+  'studio/index.html',
+  'studio/studio.css',
+  'studio/core.js',
+  'studio/app.js',
+  'studio/modules/workout-log.js',
+  'studio/modules/history.js',
+  'studio/modules/goal.js',
+  'studio/modules/library.js',
+  'studio/modules/playbook.js',
+  'studio/modules/anatomy.js',
+  'studio/modules/targets-feel.js',
+  'studio/modules/recommend-clip.js'
 ];
 
 self.addEventListener('install', event => {
@@ -123,7 +136,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         }
         return networkResponse;
-      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(cached => cached || (event.request.mode === 'navigate' ? caches.match('index.html') : Response.error())))
+      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(cached => cached || (event.request.mode === 'navigate' ? caches.match(url.pathname.includes('/studio') ? 'studio/index.html' : 'index.html') : Response.error())))
     );
     return;
   }
