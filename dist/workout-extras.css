@@ -588,6 +588,19 @@ html[lang="en"] .edition-swipe-wrap { width:76px; }
 .ai-config .ai-remember-label input[type="checkbox"] { width:16px; height:16px; min-width:16px; margin:0; padding:0; accent-color:var(--green); cursor:pointer; flex-shrink:0; border:0; background:transparent; }
 .ai-clear-key-btn { flex-shrink:0; border:1px solid #4d3b3b; border-radius:999px; padding:3px 10px; background:#261a1a; color:#fca5a5; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; }
 .ai-clear-key-btn:hover { border-color:#f87171; }
+.ai-ready-bar { display:flex; align-items:center; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid #36513d; }
+.ai-ready-bar .ai-sub-btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:0; }
+.ai-gear-btn { flex-shrink:0; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #3c5442; border-radius:12px; background:#17221a; color:#9eb5a3; cursor:pointer; }
+.ai-gear-btn:hover { border-color:var(--green); color:var(--green); }
+.review-coach-card { display:grid; gap:6px; padding:11px 13px; border-radius:13px; border:1px solid #447250; background:rgba(21,39,26,.72); }
+.review-coach-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.review-coach-head-title { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-size:13px; font-weight:850; }
+.review-coach-edit-btn { border:1px solid #426b4c; border-radius:999px; padding:2px 10px; background:#142318; color:#c8decb; font-size:11px; font-weight:800; cursor:pointer; }
+.review-coach-line,.review-coach-pin { font-size:12.5px; line-height:1.5; color:#e3ede5; }
+.review-coach-line span,.review-coach-pin span { color:#90ae97; font-weight:750; }
+.review-coach-line strong { color:#f4faf5; font-weight:800; }
+.ai-coach-inline { display:grid; gap:5px; margin-top:11px; padding:10px 12px; border-radius:12px; border:1px solid #447250; background:rgba(19,35,23,.78); font-size:12.5px; line-height:1.5; color:#e0ece2; }
+.ai-coach-inline-head { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-size:12px; font-weight:850; }
 .coach-mem-badge { flex-shrink:0; padding:2px 9px; border-radius:999px; border:1px solid #426b4c; background:#142318; color:#9eb3a3; font-size:11px; font-weight:800; white-space:nowrap; }
 .coach-mem-badge.is-active { background:var(--green-dark); color:var(--green); border-color:var(--green); }
 .coach-feed-body { padding:0 13px 13px; display:grid; gap:8px; }
