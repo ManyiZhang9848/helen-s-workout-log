@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v62 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v63 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -438,6 +438,27 @@
         <div class="share-tabs" role="tablist" data-page-node-id="yj9D4WcQn1TPJMhcaOPilk">
           <button type="button" class="share-tab active" data-share-mode="session" id="shareTabSession" data-en="This / latest session" data-page-node-id="GRucOgEFbbvtWIVBKHwwgS">本次/最新训练</button>
           <button type="button" class="share-tab" data-share-mode="progress" id="shareTabProgress" data-en="Overall progress" data-page-node-id="3k04iCPDoFkOAZD8i5nanB">累计进度 (打卡总览)</button>
+        </div>
+        <div class="share-quick-edit" id="shareQuickEditBox" hidden>
+          <div class="share-day-switch" id="shareDaySwitch" hidden></div>
+          <div class="share-edit-head">
+            <span class="share-edit-title"><i data-icon="edit"></i> <span data-en="Quick edit this session">快速修改本条记录</span></span>
+            <button type="button" class="share-full-edit-btn" id="shareFullEditBtn" data-en="Edit exercises & sets">修改动作与组数</button>
+          </div>
+          <div class="share-edit-grid">
+            <div class="share-edit-field">
+              <label for="shareEditDate" data-en="Date">训练日期</label>
+              <input type="date" id="shareEditDate" />
+            </div>
+            <div class="share-edit-field">
+              <label for="shareEditDuration" data-en="Duration (min)">时长（分）</label>
+              <input type="number" inputmode="numeric" id="shareEditDuration" min="0" max="600" placeholder="分钟" data-en-ph="min" />
+            </div>
+          </div>
+          <div class="share-edit-notes-row">
+            <input type="text" id="shareEditNotes" maxlength="300" placeholder="训练备注（可选）" data-en-ph="Notes (optional)" />
+            <button type="button" class="share-quick-save-btn" id="shareQuickSaveBtn" data-en="Save">保存修改</button>
+          </div>
         </div>
         <div class="share-preview-box" data-page-node-id="TelqEDjgYUSGYP7Hi3QpHR">
           <div class="share-preview-head" data-page-node-id="lnzAVFpeCfyBqFVBFpt7B3"><span data-en="WeChat text preview" data-page-node-id="hMvfiVj0hMqmsjEnH2asjK">微信打卡文字预览</span><span data-en="Ready to send" style="text-align:right;" data-page-node-id="wxnjmRrFfn7rpiSm02TFsd">可直接发送</span></div>
@@ -692,7 +713,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261218_v62" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261218_v63" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -944,14 +965,56 @@
       // 训练时长自动计时：仅当真正开始填写重量/次数/秒数、加组或打 ✓ 完成时才开始记，
       // 提前预设动作、使用今日推荐或调整顺序时不开始计时；手动改过时长则以手动为准。
       const AUTO_DURATION_MAX = 360; // 超过 6 小时多半是忘了点完成，不再自动累加
+      function formatClock(ts) {
+        const d = ts instanceof Date ? ts : new Date(ts);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+      function isSetFilledForTimer(s) {
+        return Boolean(String(s?.weight || '').trim() || String(s?.reps || '').trim() || String(s?.seconds || '').trim());
+      }
+      function isWorkoutCompleteForTimer() {
+        const exercises = (state.current?.exercises || []).filter(ex => Array.isArray(ex.sets) && ex.sets.length > 0);
+        if (!exercises.length) return false;
+        const everyStarted = exercises.every(ex => ex.sets.some(s => Boolean(s.done)));
+        if (!everyStarted) return false;
+        const hasPendingFilled = exercises.some(ex => ex.sets.some(s => isSetFilledForTimer(s) && !s.done));
+        if (hasPendingFilled) return false;
+        const lastEx = exercises[exercises.length - 1];
+        return lastEx.sets.every(s => Boolean(s.done));
+      }
+      function syncTimerCompletion(allowNotify = false) {
+        if (!state.current || !state.current.startedAt) return;
+        if (isWorkoutCompleteForTimer()) {
+          if (!state.current.endedAt) {
+            state.current.endedAt = Date.now();
+            tickDuration();
+            saveState();
+            if (allowNotify && !state.current.durationManual) {
+              showToast(L('全部动作已完成，训练计时已停止（' + elapsedMinutes() + ' 分钟）', 'All sets done — workout timer stopped (' + elapsedMinutes() + ' min)'));
+            }
+          }
+        } else if (state.current.endedAt) {
+          delete state.current.endedAt;
+          tickDuration();
+          saveState();
+        }
+      }
       function startTimerOnSetLog() {
         if (state.current && !state.current.startedAt) {
           state.current.startedAt = Date.now();
           tickDuration();
         }
       }
-      function elapsedMinutes() { return state.current.startedAt ? Math.max(1, Math.round((Date.now() - state.current.startedAt) / 60000)) : 0; }
+      function elapsedMinutes() {
+        if (!state.current.startedAt) return 0;
+        const end = state.current.endedAt || Date.now();
+        return Math.max(1, Math.round(Math.max(0, end - state.current.startedAt) / 60000));
+      }
       function tickDuration() {
+        if (state.current?.startedAt && state.current.endedAt && !isWorkoutCompleteForTimer()) {
+          delete state.current.endedAt;
+          saveState();
+        }
         const minutes = elapsedMinutes();
         if (minutes && !state.current.durationManual && minutes <= AUTO_DURATION_MAX && String(minutes) !== String(state.current.duration)) {
           state.current.duration = String(minutes);
@@ -964,11 +1027,13 @@
         const node = $('durationHint');
         if (!node) return;
         const start = state.current.startedAt ? new Date(state.current.startedAt) : null;
-        const clock = start ? String(start.getHours()).padStart(2, '0') + ':' + String(start.getMinutes()).padStart(2, '0') : '';
+        const end = state.current.endedAt ? new Date(state.current.endedAt) : null;
+        node.classList.toggle('is-stopped', Boolean(start && end && !state.current.durationManual));
         node.textContent = state.current.durationManual ? L('手动填写 · 清空后恢复自动计时', 'Manual · clear it to auto-time')
           : !start ? L('开始填重量或组数后计时', 'Starts timing when you log a set')
+          : end ? L(formatClock(start) + '–' + formatClock(end) + ' · 已自动停止', 'Stopped · ' + formatClock(start) + '–' + formatClock(end))
           : elapsedMinutes() > AUTO_DURATION_MAX ? L('已超过 6 小时，请手动填写', 'Over 6 hours — enter it manually')
-          : L(clock + ' 开始 · 自动计时', 'Auto · started ' + clock);
+          : L(formatClock(start) + ' 开始 · 自动计时', 'Auto · started ' + formatClock(start));
       }
       function loadAiConfig() { try { const saved = JSON.parse(localStorage.getItem(AI_CONFIG_KEY)); return { ...DEFAULT_AI_CONFIG, ...saved, remote:{ ...DEFAULT_AI_CONFIG.remote, ...(saved?.remote || {}) }, local:{ ...DEFAULT_AI_CONFIG.local, ...(saved?.local || {}) } }; } catch { return JSON.parse(JSON.stringify(DEFAULT_AI_CONFIG)); } }
       function saveAiConfig() { localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig)); }
@@ -2198,7 +2263,7 @@
               showToast(L('已填入推荐重量与次数', 'Applied recommended weight & reps'));
             }
           });
-          card.querySelector('[data-action="remove-exercise"]').addEventListener('click', () => { state.current.exercises = state.current.exercises.filter(item => item.id !== exercise.id); saveState(); render(); });
+          card.querySelector('[data-action="remove-exercise"]').addEventListener('click', () => { state.current.exercises = state.current.exercises.filter(item => item.id !== exercise.id); syncTimerCompletion(true); saveState(); render(); });
           card.querySelector('[data-action="add-set"]').addEventListener('click', () => {
             const lastSet = exercise.sets[exercise.sets.length - 1];
             const prevW = lastSet ? (lastSet.weight || '') : '';
@@ -2206,6 +2271,7 @@
             const prevS = lastSet ? (lastSet.seconds || '') : '';
             exercise.sets.push({ weight: prevW, reps: prevR, seconds: prevS, done: false });
             markEdited();
+            if (state.current.endedAt) delete state.current.endedAt;
             startTimerOnSetLog();
             saveState();
             render();
@@ -2220,7 +2286,18 @@
             if (weightEl) weightEl.addEventListener('input', event => { set.weight = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); refreshMidPatchBar(); renderReview(); });
             if (repsEl) repsEl.addEventListener('input', event => { set.reps = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); refreshMidPatchBar(); renderReview(); });
             if (secEl) secEl.addEventListener('input', event => { set.seconds = event.target.value; markEdited(); if (String(event.target.value || '').trim()) startTimerOnSetLog(); saveState(); updateVolumeOnly(); refreshCardTargetStatus(card, exercise); refreshMidPatchBar(); renderReview(); });
-            row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => { set.done = !set.done; markEdited(); if (set.done) startTimerOnSetLog(); saveState(); render(); });
+            row.querySelector('[data-action="toggle-set"]').addEventListener('click', () => {
+              set.done = !set.done;
+              markEdited();
+              if (set.done) {
+                startTimerOnSetLog();
+                syncTimerCompletion(true);
+              } else if (state.current.endedAt) {
+                delete state.current.endedAt;
+              }
+              saveState();
+              render();
+            });
             wrap.querySelectorAll('[data-action="delete-set"]').forEach(delBtn => delBtn.addEventListener('click', () => deleteSetAt(exercise, setIndex)));
             bindSetSwipe(wrap, exercise, setIndex);
           });
@@ -2247,6 +2324,7 @@
           }
           const [removed] = targetEx.sets.splice(setIndex, 1);
           targetEx.userEdited = true;
+          syncTimerCompletion(false);
           saveState();
           render();
           showToast(
@@ -5265,10 +5343,87 @@
         return t;
       }
 
+      let lastShareEditTargetKey = '';
+      function resolveShareSavedSession() {
+        if (currentShareMode !== 'session') return null;
+        if (typeof activeShareIndex === 'number' && activeShareIndex >= 0 && state.sessions[activeShareIndex]) {
+          return { session: state.sessions[activeShareIndex], index: activeShareIndex };
+        }
+        if (!activeShareSession && !state.current.exercises.length && state.sessions[0]) {
+          return { session: state.sessions[0], index: 0 };
+        }
+        return null;
+      }
+      function renderShareQuickEdit() {
+        const box = $('shareQuickEditBox');
+        if (!box) return;
+        const target = resolveShareSavedSession();
+        box.hidden = !target;
+        if (!target) { lastShareEditTargetKey = ''; return; }
+        const s = target.session;
+        const key = target.index + '__' + (s.date || '') + '__' + (s.duration || '') + '__' + (s.notes || '');
+        const daySwitch = $('shareDaySwitch');
+        if (daySwitch) {
+          const sameDay = [];
+          state.sessions.forEach((item, idx) => {
+            if (item.date === s.date) sameDay.push({ item, idx });
+          });
+          if (sameDay.length > 1) {
+            daySwitch.hidden = false;
+            daySwitch.innerHTML = sameDay.map((entry, n) => {
+              const durTxt = entry.item.duration ? ' · ' + escapeHtml(entry.item.duration) + L('分', 'm') : '';
+              return '<button type="button" class="share-day-pill' + (entry.idx === target.index ? ' active' : '') + '" data-share-day-idx="' + entry.idx + '">' + L('第 ' + (n + 1) + ' 次', '#' + (n + 1)) + durTxt + '</button>';
+            }).join('');
+            daySwitch.querySelectorAll('[data-share-day-idx]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.shareDayIdx);
+                if (!state.sessions[idx]) return;
+                activeShareSession = state.sessions[idx];
+                activeShareIndex = idx;
+                lastShareEditTargetKey = '';
+                updateShareModalView();
+              });
+            });
+          } else {
+            daySwitch.hidden = true;
+            daySwitch.innerHTML = '';
+          }
+        }
+        const dateEl = $('shareEditDate'), durEl = $('shareEditDuration'), notesEl = $('shareEditNotes');
+        const changed = key !== lastShareEditTargetKey;
+        if (dateEl && (changed || document.activeElement !== dateEl)) dateEl.value = s.date || '';
+        if (durEl && (changed || document.activeElement !== durEl)) durEl.value = s.duration || '';
+        if (notesEl && (changed || document.activeElement !== notesEl)) notesEl.value = s.notes || '';
+        lastShareEditTargetKey = key;
+      }
+      function saveShareQuickEdit() {
+        const target = resolveShareSavedSession();
+        if (!target) return;
+        const s = target.session;
+        const nextDate = String($('shareEditDate')?.value || '').trim() || s.date || localDateStr();
+        const nextDur = String($('shareEditDuration')?.value || '').trim();
+        const nextNotes = String($('shareEditNotes')?.value || '').trim();
+        s.date = nextDate;
+        s.duration = nextDur;
+        s.notes = nextNotes;
+        const w = Number(state.profile?.weight) || 0;
+        const mins = Number(nextDur) || 0;
+        if (w > 0 && mins > 0) s.calories = String(Math.max(1, Math.round(STRENGTH_MET * w * (mins / 60))));
+        else if (!mins) s.calories = '';
+        sortSessions(state.sessions);
+        activeShareIndex = state.sessions.indexOf(s);
+        activeShareSession = s;
+        lastShareEditTargetKey = '';
+        saveState();
+        render();
+        updateShareModalView();
+        showToast(L('已更新本次训练信息', 'Session details updated'));
+      }
       function openShareModal(customSession, sessionIndex) {
         syncMeta();
         activeShareSession = customSession || null;
         activeShareIndex = sessionIndex;
+        lastShareEditTargetKey = '';
         $('shareModalBackdrop').hidden = false;
         setTimeout(() => $('shareModalBackdrop').classList.add('show'), 10);
         updateShareModalView();
@@ -5284,6 +5439,7 @@
       async function updateShareModalView() {
         const token = (shareRenderToken += 1);
         document.querySelectorAll('[data-share-mode]').forEach(b => b.classList.toggle('active', b.dataset.shareMode === currentShareMode));
+        renderShareQuickEdit();
         const payload = getSharePayload(currentShareMode, activeShareSession, activeShareIndex);
         if (!payload) {
           currentShareUrl = '';
@@ -5540,6 +5696,21 @@
       $('shareTabProgress').addEventListener('click', () => {
         currentShareMode = 'progress';
         updateShareModalView();
+      });
+      $('shareQuickSaveBtn')?.addEventListener('click', saveShareQuickEdit);
+      ['shareEditDuration', 'shareEditNotes'].forEach(id => {
+        $(id)?.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            saveShareQuickEdit();
+          }
+        });
+      });
+      $('shareFullEditBtn')?.addEventListener('click', () => {
+        const target = resolveShareSavedSession();
+        if (!target) return;
+        closeShareModal();
+        editSavedSession(target.index);
       });
       $('copyUrlBtn').addEventListener('click', async () => {
         if (!currentShareUrl) { showToast(L('链接还在生成，请稍等一下', 'Link is still generating — one moment')); return; }
@@ -5815,7 +5986,7 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261218_v62"></script>
+    <script src="workout-extras.js?v=20261218_v63"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>
