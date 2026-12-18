@@ -592,10 +592,22 @@ html[lang="en"] .edition-swipe-wrap { width:76px; }
 .ai-ready-bar .ai-sub-btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:0; }
 .ai-gear-btn { flex-shrink:0; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #3c5442; border-radius:12px; background:#17221a; color:#9eb5a3; cursor:pointer; }
 .ai-gear-btn:hover { border-color:var(--green); color:var(--green); }
-.review-coach-card { display:grid; gap:6px; padding:11px 13px; border-radius:13px; border:1px solid #447250; background:rgba(21,39,26,.72); }
+.review-coach-card { display:grid; gap:7px; padding:11px 13px; border-radius:13px; border:1px solid #447250; background:rgba(21,39,26,.72); }
 .review-coach-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .review-coach-head-title { display:inline-flex; align-items:center; gap:6px; color:var(--green); font-size:13px; font-weight:850; }
 .review-coach-edit-btn { border:1px solid #426b4c; border-radius:999px; padding:2px 10px; background:#142318; color:#c8decb; font-size:11px; font-weight:800; cursor:pointer; }
+.review-coach-sub { font-size:11.5px; color:#9eb8a4; font-weight:750; }
+.review-coach-empty { font-size:12px; line-height:1.45; color:#95af9b; }
+.review-coach-bullets { margin:0; padding:0; list-style:none; display:grid; gap:5px; }
+.review-coach-bullets li { position:relative; display:flex; align-items:flex-start; gap:7px; padding:6px 9px; border-radius:9px; background:rgba(12,22,15,.58); border:1px solid rgba(88,189,112,.18); font-size:12.5px; line-height:1.45; color:#f0f8f2; }
+.review-coach-bullets li::before { content:""; flex-shrink:0; width:6px; height:6px; margin-top:6px; border-radius:999px; background:var(--green); }
+.review-coach-bullets li > span { flex:1; min-width:0; word-break:break-word; }
+.review-coach-del-btn { flex-shrink:0; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:999px; background:transparent; color:#8ba691; font-size:15px; line-height:1; cursor:pointer; }
+.review-coach-del-btn:hover { background:rgba(248,113,113,.15); color:#fca5a5; }
+.review-coach-quick-add { display:flex; align-items:center; gap:7px; margin-top:2px; }
+.review-coach-quick-add input { flex:1; min-width:0; min-height:36px; padding:7px 10px; border:1px solid #3c6045; border-radius:10px; background:#101913; color:var(--text); font:inherit; font-size:13px; }
+.review-coach-quick-add input:focus { outline:none; border-color:var(--green); }
+.review-coach-add-btn { display:inline-flex; align-items:center; justify-content:center; gap:4px; flex-shrink:0; min-height:36px; padding:0 12px; border:1px solid var(--green); border-radius:10px; background:var(--green); color:#102015; font-size:12.5px; font-weight:850; white-space:nowrap; cursor:pointer; }
 .review-coach-line,.review-coach-pin { font-size:12.5px; line-height:1.5; color:#e3ede5; }
 .review-coach-line span,.review-coach-pin span { color:#90ae97; font-weight:750; }
 .review-coach-line strong { color:#f4faf5; font-weight:800; }

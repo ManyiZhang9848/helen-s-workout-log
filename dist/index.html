@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v61 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v62 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -692,7 +692,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261218_v61" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261218_v62" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -3675,7 +3675,7 @@
             ? '<div class="history-feel-tags">' + feelTags.map(t => '<span class="history-feel-pill is-' + t.tone + '">' + escapeHtml(t.text) + '</span>').join('') + '</div>'
             : '';
           const coachHtml = session.coachReply
-            ? '<div class="history-coach-note"><strong>' + L('教练反馈', 'Coach reply') + '：</strong>' + escapeHtml(session.coachReply) + '</div>'
+            ? '<div class="history-coach-note"><strong>' + L('教练反馈', 'Coach reply') + '：</strong>' + escapeHtml(splitCoachLines(session.coachReply).join(L('；', '; '))) + '</div>'
             : '';
           return '<article class="history-card"><strong>' + formatDate(session.date) + (isSelf(session) ? '<span class="self-tag">' + L('自主', 'Self') + '</span>' : '') + '</strong><time>' + (session.duration ? escapeHtml(session.duration) + L(' 分钟', ' min') : L('时长未填', 'No duration')) + '</time><div class="history-stats">' + session.exercises.length + L(' 个动作', (session.exercises.length) === 1 ? ' exercise' : ' exercises') + ' · ' + statText + '</div><p>' + (session.notes ? escapeHtml(session.notes) : L('已完成训练记录', 'Session logged')) + '</p>' + feelHtml + coachHtml + '<div class="history-card-actions"><button type="button" class="history-edit-btn" data-edit-index="' + index + '">' + icon('edit') + ' ' + L('修改', 'Edit') + '</button><button type="button" class="history-coach-btn" data-coach-index="' + index + '">' + L('记教练反馈', 'Coach note') + '</button><button type="button" class="history-del-btn" data-delete-index="' + index + '">' + L('删除', 'Delete') + '</button><button type="button" class="history-share-btn" data-share-index="' + index + '">' + icon('share') + ' ' + L('分享此条给教练', 'Share') + '</button></div></article>';
         }).join('') : '<div class="history-empty">' + L('完成并保存一次训练后，真实记录会显示在这里。', 'Your real sessions appear here once you finish and save one.') + '</div>';
@@ -3987,6 +3987,9 @@
         (exercises || []).forEach(ex => fallbackExerciseGroups(ex).forEach(g => { if (!out.includes(g)) out.push(g); }));
         return out;
       }
+      function splitCoachLines(text) {
+        return String(text || '').split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+      }
       function getActiveCoachFeedback() {
         const mem = loadCoachMemory();
         const act = activeCoachTarget();
@@ -3996,25 +3999,49 @@
         return { sessionReply, latestReply, pinned, act };
       }
       function buildReviewCoachCardHtml() {
-        const { sessionReply, latestReply, pinned } = getActiveCoachFeedback();
-        if (!sessionReply && !latestReply && !pinned) return '';
-        const lines = [];
-        if (sessionReply) lines.push('<div class="review-coach-line"><span>' + L('本节原话：', 'This session: ') + '</span><strong>' + escapeHtml(sessionReply) + '</strong></div>');
-        else if (latestReply) lines.push('<div class="review-coach-line"><span>' + L('最近点评', 'Latest') + (latestReply.date ? '（' + escapeHtml(latestReply.date.slice(5)) + '）：' : '：') + '</span><strong>' + escapeHtml(latestReply.reply) + '</strong></div>');
-        if (pinned) lines.push('<div class="review-coach-pin"><span>' + L('长期原则：', 'Standing rules: ') + '</span>' + escapeHtml(pinned) + '</div>');
+        const { sessionReply, latestReply, pinned, act } = getActiveCoachFeedback();
+        const sessionLines = splitCoachLines(sessionReply);
+        const latestLines = latestReply ? splitCoachLines(latestReply.reply) : [];
+        const body = [];
+        if (sessionLines.length) {
+          const prefix = act ? escapeHtml(formatDate(act.date) + ' · ' + act.focus) : L('本节原话', 'This session');
+          body.push('<div class="review-coach-sub"><span>' + L('本节记录（', 'Session (') + prefix + L('）', ')') + '</span></div>');
+          body.push('<ul class="review-coach-bullets">' + sessionLines.map((line, idx) =>
+            '<li><span>' + escapeHtml(line) + '</span><button type="button" class="review-coach-del-btn" data-coach-del-idx="' + idx + '" aria-label="' + L('删除此条', 'Delete note') + '">×</button></li>'
+          ).join('') + '</ul>');
+        } else if (latestLines.length) {
+          const dTag = latestReply.date ? '（' + escapeHtml(latestReply.date.slice(5)) + '）' : '';
+          body.push('<div class="review-coach-sub"><span>' + L('最近点评', 'Latest') + dTag + '</span></div>');
+          body.push('<ul class="review-coach-bullets is-readonly">' + latestLines.map(line =>
+            '<li><span>' + escapeHtml(line) + '</span></li>'
+          ).join('') + '</ul>');
+        } else if (!pinned) {
+          body.push('<div class="review-coach-empty">' + L('复盘时想到教练提过的细节？直接记在下面，会自动同步给 AI。', 'Remembered a cue from your coach? Jot it below — syncs to review & AI.') + '</div>');
+        }
+        if (pinned) {
+          body.push('<div class="review-coach-pin"><span>' + L('长期原则：', 'Standing rules: ') + '</span>' + escapeHtml(pinned) + '</div>');
+        }
         return '<div class="review-coach-card" id="reviewCoachCard">' +
           '<div class="review-coach-head">' +
             '<span class="review-coach-head-title">' + icon('edit') + ' <span>' + L('真实教练反馈', 'Real Coach Feedback') + '</span></span>' +
             '<button type="button" class="review-coach-edit-btn" id="editCoachFromReviewBtn">' + L('修改', 'Edit') + '</button>' +
           '</div>' +
-          lines.join('') +
+          body.join('') +
+          '<div class="review-coach-quick-add">' +
+            '<input type="text" id="quickAppendCoachInput" maxlength="200" placeholder="' + L('复盘时突然想到教练提的点？随时补一条…', 'Remembered a coach cue? Add a quick note…') + '" />' +
+            '<button type="button" class="review-coach-add-btn" id="quickAppendCoachBtn">' + icon('plus') + ' <span>' + L('补充', 'Add') + '</span></button>' +
+          '</div>' +
         '</div>';
       }
       function buildReviewCopyText(data) {
         const cf = getActiveCoachFeedback();
         const coachCopyLines = [];
-        if (cf.sessionReply) coachCopyLines.push(cf.sessionReply);
-        else if (cf.latestReply) coachCopyLines.push((cf.latestReply.date ? cf.latestReply.date.slice(5) + ' ' : '') + cf.latestReply.reply);
+        const sLines = splitCoachLines(cf.sessionReply);
+        if (sLines.length) coachCopyLines.push(sLines.join(L('；', '; ')));
+        else if (cf.latestReply) {
+          const lLines = splitCoachLines(cf.latestReply.reply);
+          if (lLines.length) coachCopyLines.push((cf.latestReply.date ? cf.latestReply.date.slice(5) + ' ' : '') + lLines.join(L('；', '; ')));
+        }
         if (cf.pinned) coachCopyLines.push(L('长期原则：', 'Standing rules: ') + cf.pinned);
         const coachBlock = coachCopyLines.length ? '\n\n' + L('真实教练反馈：', 'Real Coach Feedback: ') + coachCopyLines.join('；') : '';
         if (!data || !data.hasSource) {
@@ -4185,6 +4212,28 @@
           if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
           $('coachReplyInput')?.focus();
         });
+        const quickCoachInput = panel.querySelector('#quickAppendCoachInput');
+        const submitQuickCoachAppend = () => {
+          const val = String(quickCoachInput?.value || '').trim();
+          if (!val) { quickCoachInput?.focus(); return; }
+          upsertCoachFeedback({ replyText: val, appendReply: true });
+          showToast(L('已补充到本节复盘与教练记忆', 'Added to session review & coach memory'));
+        };
+        panel.querySelector('#quickAppendCoachBtn')?.addEventListener('click', submitQuickCoachAppend);
+        quickCoachInput?.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            submitQuickCoachAppend();
+          }
+        });
+        panel.querySelectorAll('[data-coach-del-idx]').forEach(btn => btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.coachDelIdx);
+          const lines = splitCoachLines(activeCoachTarget()?.target?.coachReply);
+          if (idx < 0 || idx >= lines.length) return;
+          lines.splice(idx, 1);
+          upsertCoachFeedback({ replyText: lines.join('\n') });
+          showToast(L('已移除该条教练记录', 'Coach note removed'));
+        }));
         panel.querySelector('#openRecheckFromReview')?.addEventListener('click', openRecheckModal);
         panel.querySelectorAll('[data-insight-add]').forEach(btn => btn.addEventListener('click', () => {
           const id = btn.dataset.insightAdd;
@@ -4290,7 +4339,7 @@
         }
         return null;
       }
-      function upsertCoachFeedback({ sessionIdx = -1, replyText, pinnedText, appendToPinned = false }) {
+      function upsertCoachFeedback({ sessionIdx = -1, replyText, pinnedText, appendToPinned = false, appendReply = false }) {
         const mem = loadCoachMemory();
         let targetObj = null, dateStr = localDateStr(), focusStr = L('训练', 'Session');
         if (sessionIdx >= 0 && state.sessions[sessionIdx]) {
@@ -4305,28 +4354,43 @@
             focusStr = act.focus || focusStr;
           }
         }
-        const cleanReply = replyText !== undefined ? String(replyText || '').trim() : undefined;
-        if (targetObj && cleanReply !== undefined) {
-          if (cleanReply) targetObj.coachReply = cleanReply;
-          else delete targetObj.coachReply;
+        const id = dateStr + '__' + focusStr;
+        const rawReply = replyText !== undefined ? String(replyText || '').trim() : undefined;
+        let finalReply = rawReply;
+        if (rawReply !== undefined) {
+          if (appendReply && rawReply) {
+            const baseReply = targetObj ? (targetObj.coachReply || '') : (mem.replies.find(r => r.id === id)?.reply || '');
+            const merged = splitCoachLines(baseReply);
+            splitCoachLines(rawReply).forEach(line => { if (!merged.includes(line)) merged.push(line); });
+            finalReply = merged.join('\n').slice(0, 600);
+          } else {
+            finalReply = rawReply.slice(0, 600);
+          }
+          if (targetObj) {
+            if (finalReply) targetObj.coachReply = finalReply;
+            else delete targetObj.coachReply;
+          }
         }
         if (pinnedText !== undefined) {
           mem.pinned = String(pinnedText || '').trim().slice(0, 400);
         }
-        if (appendToPinned && cleanReply) {
-          const piece = cleanReply.slice(0, 140);
+        if (appendToPinned && finalReply) {
+          const piece = finalReply.slice(0, 140);
           if (!mem.pinned.includes(piece)) {
             mem.pinned = (mem.pinned ? mem.pinned + '；' : '') + piece;
             mem.pinned = mem.pinned.slice(0, 400);
           }
         }
-        if (cleanReply) {
-          const id = dateStr + '__' + focusStr;
-          const idx = mem.replies.findIndex(r => r.id === id || (r.date === dateStr && r.reply === cleanReply));
-          const entry = { id, date: dateStr, focus: focusStr, reply: cleanReply.slice(0, 400), updatedAt: localDateStr() };
-          if (idx >= 0) mem.replies.splice(idx, 1);
-          mem.replies.unshift(entry);
-          mem.replies = mem.replies.slice(0, 10);
+        if (finalReply !== undefined) {
+          if (finalReply) {
+            const idx = mem.replies.findIndex(r => r.id === id || (r.date === dateStr && r.reply === finalReply));
+            const entry = { id, date: dateStr, focus: focusStr, reply: finalReply, updatedAt: localDateStr() };
+            if (idx >= 0) mem.replies.splice(idx, 1);
+            mem.replies.unshift(entry);
+            mem.replies = mem.replies.slice(0, 10);
+          } else {
+            mem.replies = mem.replies.filter(r => r.id !== id && !(r.date === dateStr && r.focus === focusStr));
+          }
         }
         saveCoachMemory(mem);
         saveState();
@@ -4426,8 +4490,18 @@
           inlineCoach.hidden = !hasCf;
           if (hasCf) {
             const parts = [];
-            if (cf.sessionReply) parts.push('<div>' + escapeHtml(cf.sessionReply) + '</div>');
-            else if (cf.latestReply) parts.push('<div>' + escapeHtml((cf.latestReply.date ? cf.latestReply.date.slice(5) + ' · ' : '') + cf.latestReply.reply) + '</div>');
+            const sLines = splitCoachLines(cf.sessionReply);
+            const lLines = !sLines.length && cf.latestReply ? splitCoachLines(cf.latestReply.reply) : [];
+            if (sLines.length) {
+              parts.push(sLines.length > 1
+                ? '<ul class="review-coach-bullets is-readonly">' + sLines.map(l => '<li><span>' + escapeHtml(l) + '</span></li>').join('') + '</ul>'
+                : '<div>' + escapeHtml(sLines[0]) + '</div>');
+            } else if (lLines.length) {
+              const dStr = cf.latestReply.date ? cf.latestReply.date.slice(5) + ' · ' : '';
+              parts.push(lLines.length > 1
+                ? '<div><span>' + escapeHtml(dStr) + '</span><ul class="review-coach-bullets is-readonly">' + lLines.map(l => '<li><span>' + escapeHtml(l) + '</span></li>').join('') + '</ul></div>'
+                : '<div>' + escapeHtml(dStr + lLines[0]) + '</div>');
+            }
             if (cf.pinned) parts.push('<div style="color:#9eb8a4;"><span>' + L('长期原则：', 'Rules: ') + '</span>' + escapeHtml(cf.pinned) + '</div>');
             inlineCoach.innerHTML = '<div class="ai-coach-inline-head">' + icon('edit') + ' <span>' + L('真实教练反馈', 'Real Coach Feedback') + '</span></div>' + parts.join('');
           } else {
@@ -5741,7 +5815,7 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261218_v61"></script>
+    <script src="workout-extras.js?v=20261218_v62"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>
