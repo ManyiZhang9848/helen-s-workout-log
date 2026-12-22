@@ -388,8 +388,11 @@
   poster.addEventListener('close', () => posterZoom.classList.remove('show'));
   $('libraryCustom').onclick=()=>{const typed=$('librarySearch').value.trim();library.close();addCustomExercise(typed);};
   for(const id of ['librarySearch','libraryMuscle','libraryEquipment'])$(id).addEventListener('input',()=>{ libraryLimit = 20; renderLibrary(); });
-  // 用户在动作宝典里改过的中文名（按动作库 id），动作库里显示和加入训练时都用它
+  let editingLibraryId = '';
+  library.addEventListener('close', () => { editingLibraryId = ''; });
+  // 用户手动修正过或动作宝典里的中文名（按动作库 id，统一走 catalogNamesMap 优先级）
   function customZhNames() {
+    if (app().catalogNamesMap) return app().catalogNamesMap();
     const names = {};
     Object.values(app().loadVault ? app().loadVault() : {}).forEach(item => { if (item && item.catalogId && item.name) names[item.catalogId] = item.name; });
     return names;
@@ -672,6 +675,7 @@
     $('libraryCustom').textContent = typed ? L('＋ 用「'+typed+'」自己添加','＋ Add “'+typed+'” as my own') : L('＋ 自己填写动作','＋ Enter my own exercise');
     const rawQuery = $('librarySearch').value.trim(), muscle=$('libraryMuscle').value, gear=$('libraryEquipment').value;
     const names = customZhNames();
+    const userOverrides = app().loadCatalogZhOverrides ? app().loadCatalogZhOverrides() : {};
     let list = catalog.map(ex => {
       const muscleMatch = !muscle || ex.group === muscle || muscleGroups[ex.target] === muscle || (ex.primaryMuscles && ex.primaryMuscles.some(m => muscleGroups[m] === muscle));
       const equipMatch = !gear || ex.equipment === gear;
@@ -694,13 +698,25 @@
       const eqText = equipment[ex.equipment] || ex.equipment || I18N.term('其他','Other');
       // 纯英文模式下英文名做标题、中文名做小字；其余模式反过来
       const zh = zhNameOf(ex, names);
+      const hasCustom = Boolean(userOverrides[ex.id]);
+      const isEditing = editingLibraryId === ex.id;
       const [title, subtitle] = I18N.mode === 'en' ? [ex.name, zh] : [zh, ex.name];
+      const titleHtml = isEditing
+        ? '<div class="library-rename-box">' +
+            '<input type="text" class="library-rename-input" data-rename-input="' + ex.id + '" value="' + escapeHtml(zh) + '" maxlength="40" placeholder="' + L('输入准确的中文名', 'Enter Chinese name') + '" aria-label="' + L('修改中文名', 'Edit Chinese name') + '">' +
+            '<div class="library-rename-actions">' +
+              '<button type="button" class="library-rename-save" data-rename-save="' + ex.id + '">' + L('保存', 'Save') + '</button>' +
+              '<button type="button" class="library-rename-cancel" data-rename-cancel="' + ex.id + '">' + L('取消', 'Cancel') + '</button>' +
+            '</div>' +
+            (hasCustom ? '<button type="button" class="library-rename-reset" data-rename-reset="' + ex.id + '">' + L('恢复默认中文名', 'Reset to default') + '</button>' : '') +
+          '</div>'
+        : '<div class="library-title-row"><strong>' + escapeHtml(title) + '</strong><button type="button" class="library-rename-btn' + (hasCustom ? ' is-custom' : '') + '" data-library-rename="' + ex.id + '" title="' + L('修改该动作中文名', 'Edit Chinese name') + '" aria-label="' + L('修改该动作中文名', 'Edit Chinese name') + '">' + icon('edit') + '</button></div>';
       return '<article class="library-item">' +
         '<div class="library-media-wrap" data-gif="' + gif + '" data-thumb="' + thumb + '" title="' + L('点我播放/暂停动图','Tap to play/pause') + '">' +
           '<img src="' + thumb + '" alt="' + escapeHtml(title) + ' 3D" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
           (gif ? '<span class="gif-tag">' + L('▶ 动图','▶ GIF') + '</span>' : '') +
         '</div>' +
-        '<strong>' + escapeHtml(title) + '</strong>' +
+        titleHtml +
         '<span class="library-en">' + escapeHtml(subtitle) + '</span>' +
         '<span class="library-meta">' + escapeHtml(label) + ' · ' + escapeHtml(eqText) + '</span>' +
         '<div class="library-card-actions"><button type="button" class="extra-primary" data-library-add="' + ex.id + '">' + L('加入训练','Add') + '</button><button type="button" class="library-anatomy-btn" data-library-anatomy="' + ex.id + '">' + L('肌肉图','Muscles') + '</button></div>' +
@@ -722,6 +738,42 @@
       };
     });
     $('libraryList').querySelectorAll('img').forEach(img=>{img.onerror=()=>{img.style.opacity='0.25';};});
+    $('libraryList').querySelectorAll('[data-library-rename]').forEach(button=>button.onclick=()=>{
+      editingLibraryId = button.dataset.libraryRename;
+      renderLibrary();
+      const inp = $('libraryList').querySelector('[data-rename-input="' + editingLibraryId + '"]');
+      if (inp) { inp.focus(); inp.select?.(); }
+    });
+    const commitRename = id => {
+      const inp = $('libraryList').querySelector('[data-rename-input="' + id + '"]');
+      const val = String(inp?.value || '').trim();
+      if (!val) {
+        const fallback = app().resetCatalogZhOverride ? app().resetCatalogZhOverride(id) : '';
+        editingLibraryId = '';
+        renderLibrary();
+        if (fallback) showToast(L('已恢复默认中文名「' + fallback + '」', 'Reset to default: “' + fallback + '”'));
+        return;
+      }
+      const saved = app().setCatalogZhOverride ? app().setCatalogZhOverride(id, val) : val;
+      editingLibraryId = '';
+      renderLibrary();
+      showToast(L('已将中文名改为「' + saved + '」（动作库与推荐同步）', 'Chinese name saved: “' + saved + '”'));
+    };
+    $('libraryList').querySelectorAll('[data-rename-save]').forEach(button=>button.onclick=()=>commitRename(button.dataset.renameSave));
+    $('libraryList').querySelectorAll('[data-rename-cancel]').forEach(button=>button.onclick=()=>{ editingLibraryId = ''; renderLibrary(); });
+    $('libraryList').querySelectorAll('[data-rename-reset]').forEach(button=>button.onclick=()=>{
+      const id = button.dataset.renameReset;
+      const fallback = app().resetCatalogZhOverride ? app().resetCatalogZhOverride(id) : '';
+      editingLibraryId = '';
+      renderLibrary();
+      showToast(L('已恢复默认中文名「' + fallback + '」', 'Reset to default: “' + fallback + '”'));
+    });
+    $('libraryList').querySelectorAll('[data-rename-input]').forEach(inp=>{
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); commitRename(inp.dataset.renameInput); }
+        else if (e.key === 'Escape') { e.preventDefault(); editingLibraryId = ''; renderLibrary(); }
+      });
+    });
     $('libraryList').querySelectorAll('[data-library-add]').forEach(button=>button.onclick=()=>{
       const ex=catalog.find(item=>item.id===button.dataset.libraryAdd);if(!ex)return;
       library.close();
@@ -783,7 +835,9 @@
       };
       paint();card.appendChild(row);
       addMatchSuggestions(card, ex);
-      card.querySelector('[data-field="name"]').addEventListener('input',()=>{delete ex.catalogId;paint();});
+      card.querySelector('[data-field="name"]').addEventListener('input', () => {
+        paint();
+      });
     });
   }
   const originalExercises=renderExercises;

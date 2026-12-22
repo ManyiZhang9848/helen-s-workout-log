@@ -17,6 +17,21 @@
 .library-media-wrap img { width:100%; height:100%; object-fit:contain; border-radius:12px; display:block; transition:opacity .2s ease; }
 .gif-tag { position:absolute; right:8px; bottom:8px; padding:3px 8px; font-size:11px; font-weight:700; background:rgba(18,20,20,0.75); color:var(--green); border-radius:6px; backdrop-filter:blur(4px); pointer-events:none; border:1px solid rgba(88,189,112,0.3); transition:all .2s; }
 .gif-tag.playing { background:var(--green); color:#122017; border-color:var(--green); }
+.library-title-row { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; min-width:0; }
+.library-title-row strong { flex:1; min-width:0; }
+.extra-dialog .library-rename-btn { min-height:26px !important; width:26px; height:26px; padding:0; margin:0; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; border:1px solid #35473a; border-radius:7px; background:#18211b; color:#9eb8a4; cursor:pointer; }
+.extra-dialog .library-rename-btn .icon { width:13px; height:13px; }
+.extra-dialog .library-rename-btn.is-custom { border-color:var(--green); color:var(--green); background:var(--green-dark); }
+.library-rename-box { display:grid; gap:6px; min-width:0; }
+.library-rename-input { width:100%; min-width:0; padding:6px 8px; border:1px solid var(--green); border-radius:9px; background:#111613; color:var(--text); font:inherit; font-size:13px; font-weight:750; }
+.library-rename-input:focus { outline:none; }
+.library-rename-actions { display:flex; gap:5px; }
+.extra-dialog .library-rename-save { flex:1; min-height:30px !important; padding:4px 6px; margin:0; border:0; border-radius:8px; background:var(--green); color:#102015; font-size:12px; font-weight:850; cursor:pointer; }
+.extra-dialog .library-rename-cancel { flex:1; min-height:30px !important; padding:4px 6px; margin:0; border:1px solid var(--line); border-radius:8px; background:#1b1b20; color:#c5c5cc; font-size:12px; font-weight:750; cursor:pointer; }
+.extra-dialog .library-rename-reset { min-height:24px !important; padding:2px 0; margin:0; border:0; background:transparent; color:#95af9b; font-size:11px; text-align:left; text-decoration:underline; cursor:pointer; }
+.ex-sync-zh-btn { display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:3px 9px; border:1px solid #447652; border-radius:999px; background:#16261b; color:var(--green); font-size:11px; font-weight:800; cursor:pointer; }
+.ex-sync-zh-btn .icon { width:12px; height:12px; }
+.ex-sync-zh-btn[hidden] { display:none !important; }
 .library-item strong { font-size:16px; overflow-wrap:anywhere; }
 .library-en { color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .library-meta { color:var(--muted); font-size:13px; line-height:1.5; word-break:keep-all; }

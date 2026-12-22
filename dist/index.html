@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v64 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v65 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -720,7 +720,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261222_v64" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261222_v65" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -825,6 +825,73 @@
         const key = cleanName(name);
         if (vault[key] || !catalogId) return key;
         return Object.keys(vault).find(k => vault[k].catalogId === catalogId) || key;
+      }
+      // 用户手动修正的动作库中文名（按 catalogId 持久化，动作库 / 搜索 / 推荐 / 宝典 / 备份全局同步）
+      const CATALOG_ZH_OVERRIDES_KEY = 'workout-catalog-zh-overrides-v1';
+      function loadCatalogZhOverrides() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CATALOG_ZH_OVERRIDES_KEY) || '{}');
+          return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+      function saveCatalogZhOverrides(map) {
+        try { localStorage.setItem(CATALOG_ZH_OVERRIDES_KEY, JSON.stringify(map || {})); } catch (e) {}
+      }
+      function setCatalogZhOverride(catalogId, newName) {
+        const id = String(catalogId || '').trim();
+        if (!id) return '';
+        const clean = String(newName || '').trim().slice(0, 40);
+        if (!clean) return resetCatalogZhOverride(id);
+        const overrides = loadCatalogZhOverrides();
+        overrides[id] = clean;
+        saveCatalogZhOverrides(overrides);
+        const vault = loadVault();
+        let vaultChanged = false;
+        Object.keys(vault).forEach(k => {
+          if (vault[k] && vault[k].catalogId === id && vault[k].name !== clean) {
+            vault[k].name = clean;
+            vault[k].updatedAt = localDateStr();
+            vaultChanged = true;
+          }
+        });
+        if (vaultChanged) saveVault(vault);
+        (state.current?.exercises || []).forEach(ex => {
+          if (ex && ex.catalogId === id) ex.name = clean;
+        });
+        saveState();
+        render();
+        return clean;
+      }
+      function resetCatalogZhOverride(catalogId) {
+        const id = String(catalogId || '').trim();
+        if (!id) return '';
+        const overrides = loadCatalogZhOverrides();
+        const prevCustom = overrides[id] || '';
+        if (id in overrides) {
+          delete overrides[id];
+          saveCatalogZhOverrides(overrides);
+        }
+        const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === id);
+        const fallback = (typeof REC_NAME_OVERRIDES === 'object' && REC_NAME_OVERRIDES[id]) || catItem?.zh || '';
+        if (prevCustom && fallback) {
+          const vault = loadVault();
+          let vaultChanged = false;
+          Object.keys(vault).forEach(k => {
+            if (vault[k] && vault[k].catalogId === id && vault[k].name === prevCustom) {
+              vault[k].name = fallback;
+              vaultChanged = true;
+            }
+          });
+          if (vaultChanged) saveVault(vault);
+          (state.current?.exercises || []).forEach(ex => {
+            if (ex && ex.catalogId === id && ex.name === prevCustom) ex.name = fallback;
+          });
+        }
+        saveState();
+        render();
+        return fallback;
       }
       // 内置个人历史备份（首次或尚未写入时非破坏性合并，只执行一次）
       const BUILTIN_SEED_KEY = 'workout-builtin-seed-2026-12-01';
@@ -963,7 +1030,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { node.classList.remove('show', 'has-action'); }, (action && action.duration) || (action ? 4200 : 2600));
       }
-      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, getPostureCue, sameExercise, computeExerciseTarget, applyProgressiveTarget, assessExerciseExecution, evaluateSessionReadiness, render: () => render() };
+      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, loadCatalogZhOverrides, setCatalogZhOverride, resetCatalogZhOverride, catalogNamesMap: () => catalogNamesMap(), cleanName, findVaultKey, isTimedDefault, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, getPostureCue, sameExercise, computeExerciseTarget, applyProgressiveTarget, assessExerciseExecution, evaluateSessionReadiness, render: () => render() };
       // 已保存的训练按训练日期从新到旧排。补录前几天的训练时，它会落到正确的位置，
       // 日历、「第 N 次」编号和默认分享的"最新一次"都不会错。同一天的按保存先后（sort 是稳定排序）。
       function sortSessions(list) { return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
@@ -1133,7 +1200,7 @@
         const match = (exercise.catalogId && catalog.find(item => item.id === exercise.catalogId)) || catalogByName[cleanName(exercise.name)];
         return match ? match.name : '';
       }
-      function exerciseEnglishHint(exercise) { return I18N.mode === 'zh' ? '' : catalogEnglishName(exercise); }
+      function exerciseEnglishHint(exercise) { return catalogEnglishName(exercise); }
       const STRENGTH_MET = 5.0;
       function estimatedCalories() { const minutes = Number(state.current.duration) || 0; const weight = Number(state.profile && state.profile.weight) || 0; if (!minutes || !weight) return ''; return Math.max(1, Math.round(STRENGTH_MET * weight * (minutes / 60))); }
       function completedSets() { return state.current.exercises.reduce((sum, exercise) => sum + exercise.sets.filter(set => set.done).length, 0); }
@@ -2188,8 +2255,13 @@
         renderPrefsModalState();
       }
       function catalogNamesMap() {
-        const map = {};
+        const map = { ...REC_NAME_OVERRIDES };
         Object.values(loadVault()).forEach(item => { if (item && item.catalogId && item.name) map[item.catalogId] = item.name; });
+        const userOverrides = loadCatalogZhOverrides();
+        Object.keys(userOverrides).forEach(id => {
+          const val = String(userOverrides[id] || '').trim();
+          if (val) map[id] = val;
+        });
         return map;
       }
       function generateRecommendedWorkout(isShuffle, forcedPlanKey) {
@@ -2429,7 +2501,7 @@
           return '<article class="exercise' + (isFilteredOut ? ' is-filtered-out' : '') + '" data-exercise="' + exercise.id + '">' +
             '<div class="exercise-head">' +
               '<div class="exercise-index">' + String(exerciseIndex + 1).padStart(2,'0') + '</div>' +
-              '<div class="exercise-name-wrap"><input class="exercise-name" data-field="name" value="' + escapeHtml(exercise.name) + '" placeholder="' + L('动作名称', 'Exercise name') + '" aria-label="' + L('动作名称', 'Exercise name') + '" /><span class="exercise-en">' + escapeHtml(exerciseEnglishHint(exercise)) + '</span></div>' +
+              '<div class="exercise-name-wrap"><input class="exercise-name" data-field="name" value="' + escapeHtml(exercise.name) + '" placeholder="' + L('动作名称', 'Exercise name') + '" aria-label="' + L('动作名称', 'Exercise name') + '" /><span class="exercise-en">' + escapeHtml(exerciseEnglishHint(exercise)) + '</span><button type="button" class="ex-sync-zh-btn" data-action="sync-zh" hidden></button></div>' +
               '<div class="exercise-head-actions">' +
                 '<div class="exercise-order" role="group" aria-label="' + L('调整动作顺序', 'Reorder exercise') + '">' +
                   '<button type="button" class="order-btn" data-action="move-up" title="' + L('上移', 'Move up') + '" aria-label="' + L('上移该动作', 'Move exercise up') + '"' + (exerciseIndex === 0 ? ' disabled' : '') + '>↑</button>' +
@@ -2466,11 +2538,33 @@
           if (!exercise) return;
           const markEdited = () => { if (!exercise.userEdited) { exercise.userEdited = true; updateRecommendButtons(); } };
           const nameInput = card.querySelector('[data-field="name"]');
+          const syncZhBtn = card.querySelector('[data-action="sync-zh"]');
+          const refreshSyncZhBtn = () => {
+            if (!syncZhBtn) return;
+            const catId = String(exercise.catalogId || '').trim();
+            const cur = String(exercise.name || '').trim();
+            if (!catId || !cur) { syncZhBtn.hidden = true; return; }
+            const catItem = (window.WORKOUT_CATALOG || []).find(c => c.id === catId);
+            const known = catalogNamesMap()[catId] || catItem?.zh || '';
+            const diff = cur !== String(known || '').trim();
+            syncZhBtn.hidden = !diff;
+            if (diff) {
+              syncZhBtn.innerHTML = icon('edit') + ' <span>' + L('记住为动作库中文名', 'Save as catalog ZH name') + '</span>';
+            }
+          };
+          refreshSyncZhBtn();
+          syncZhBtn?.addEventListener('click', () => {
+            const cur = String(exercise.name || '').trim();
+            if (!exercise.catalogId || !cur) return;
+            const saved = setCatalogZhOverride(exercise.catalogId, cur);
+            showToast(L('已记住「' + saved + '」为该动作中文名', 'Saved “' + saved + '” for this exercise'));
+          });
           nameInput.addEventListener('input', event => {
             exercise.name = event.target.value;
             markEdited();
             const hint = card.querySelector('.exercise-en');
-            if (hint) hint.textContent = exerciseEnglishHint({ name: exercise.name });
+            if (hint) hint.textContent = exerciseEnglishHint(exercise);
+            refreshSyncZhBtn();
             const key = cleanName(exercise.name);
             if (key) {
               const vault = loadVault();
@@ -6076,7 +6170,7 @@
       async function exportBackup() {
         syncMeta();
         const name = 'workout-backup-' + localDateStr() + '.json';
-        const json = JSON.stringify({ app:'workout-log', version:1, exportedAt:new Date().toISOString(), state:{ profile:state.profile, current:state.current, sessions:state.sessions }, vault:loadVault() }, null, 2);
+        const json = JSON.stringify({ app:'workout-log', version:1, exportedAt:new Date().toISOString(), state:{ profile:state.profile, current:state.current, sessions:state.sessions }, vault:loadVault(), catalogZhOverrides:loadCatalogZhOverrides() }, null, 2);
         const blob = new Blob([json], { type:'application/json' });
         const isMobile = /mobile|android|iphone|ipad/i.test(navigator.userAgent);
         // 微信内置浏览器下载不了文件：把备份内容复制到剪贴板，粘贴到「文件传输助手」也能留底
@@ -6120,12 +6214,19 @@
         const vault = loadVault();
         const incomingVault = data.vault && typeof data.vault === 'object' ? data.vault : {};
         const vaultUpdates = Object.entries(incomingVault).filter(([key, item]) => item && typeof item === 'object' && item.name && (!vault[key] || (item.tips && (!vault[key].tips || String(item.updatedAt || '') > String(vault[key].updatedAt || '')))));
-        if (!added.length && !vaultUpdates.length) { showToast(L('备份里的记录本机都已经有了', 'Everything in that backup is already here')); return; }
-        if (!window.confirm(L('将从备份中合并 ' + added.length + ' 条新训练记录、' + vaultUpdates.length + ' 条动作要领。\n现有记录不会被删除或覆盖。继续吗？', 'Merge ' + added.length + ' new session(s) and ' + vaultUpdates.length + ' cue(s) from the backup?\nExisting records are never deleted or overwritten.'))) return;
+        const overrides = loadCatalogZhOverrides();
+        const incomingOverrides = data.catalogZhOverrides && typeof data.catalogZhOverrides === 'object' && !Array.isArray(data.catalogZhOverrides) ? data.catalogZhOverrides : {};
+        const overrideUpdates = Object.entries(incomingOverrides).filter(([id, val]) => id && String(val || '').trim() && overrides[id] !== String(val).trim());
+        if (!added.length && !vaultUpdates.length && !overrideUpdates.length) { showToast(L('备份里的记录本机都已经有了', 'Everything in that backup is already here')); return; }
+        if (!window.confirm(L('将从备份中合并 ' + added.length + ' 条新训练记录、' + vaultUpdates.length + ' 条动作要领' + (overrideUpdates.length ? '、' + overrideUpdates.length + ' 个中文名修正' : '') + '。\n现有记录不会被删除或覆盖。继续吗？', 'Merge ' + added.length + ' new session(s) and ' + vaultUpdates.length + ' cue(s)' + (overrideUpdates.length ? ' and ' + overrideUpdates.length + ' custom ZH name(s)' : '') + ' from the backup?\nExisting records are never deleted or overwritten.'))) return;
         state.sessions = sortSessions(state.sessions.concat(added));
         if (!state.profile.weight && data.state.profile?.weight) state.profile.weight = String(data.state.profile.weight);
         vaultUpdates.forEach(([key, item]) => { vault[key] = { name: String(item.name), tips: String(item.tips || ''), catalogId: String(item.catalogId || ''), muscleGroup: String(item.muscleGroup || ''), updatedAt: String(item.updatedAt || ''), ...(item.videoUrl ? { videoUrl: String(item.videoUrl) } : {}) }; });
         saveVault(vault);
+        if (overrideUpdates.length) {
+          overrideUpdates.forEach(([id, val]) => { overrides[id] = String(val).trim().slice(0, 40); });
+          saveCatalogZhOverrides(overrides);
+        }
         saveState();
         render();
         showToast(L('已导入 ' + added.length + ' 条训练记录', 'Imported ' + added.length + ' session(s)'));
@@ -6283,7 +6384,7 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261222_v64"></script>
+    <script src="workout-extras.js?v=20261222_v65c"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>
