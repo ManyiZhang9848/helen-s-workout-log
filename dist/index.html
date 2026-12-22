@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v63 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v64 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -560,6 +560,13 @@
           <span class="rec-prefs-summary" id="recPrefsSummary"></span>
           <button type="button" class="rec-prefs-edit" id="openPrefsFromRec" data-en="Edit prefs">修改偏好</button>
         </div>
+        <div class="rec-mode-row" id="recModeRow">
+          <div class="rec-mode-switch" role="group" aria-label="推荐模式">
+            <button type="button" data-rec-type="coach" data-en="Coach">教练课</button>
+            <button type="button" data-rec-type="self" data-en="Self">自主训练</button>
+          </div>
+          <span class="rec-mode-hint" id="recModeHint"></span>
+        </div>
         <p class="rec-context-note" id="recommendContextNote"></p>
         <button type="button" class="rec-recheck-entry" id="recRecheckBtn">
           <div class="rec-recheck-left">
@@ -713,7 +720,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261218_v63" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261222_v64" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -1505,6 +1512,33 @@
         goalStyle: 'burn_bilateral'
       };
       const LEG_MACHINE_IDS = new Set(['0739', '0585', '0599', '0744', '0598', '0597', '0593', '1425']);
+      const GOLDEN_EXERCISE_IDS = new Set([
+        '1760','0770','0413','0744','0043','0432','0085','0756','1409','0196','0410','0768','0381','3013','1757',
+        '0150','0673','0588','0180','0292','0203','0154','0237','0761',
+        '0576','0025','0289','0314','0748','0757','0596','0155','0201',
+        '0765','0405','0603','0334','0584','0178','0602','0383',
+        '2135','3665','0276','3544','0508','0735','0600'
+      ]);
+      const GOLDEN_NAME_RE = /深蹲|硬拉|臀推|臀桥|分腿蹲|箭步蹲|高位下拉|引体|划船|面拉|直臂下压|卧推|推胸|飞鸟|夹胸|推肩|侧平举|俯身反向飞鸟|平板支撑|死虫|仰卧起坐|抬腿|卷腹|臂屈伸|弯举/;
+      function isGoldenExercise(catalogId, name) {
+        return (Boolean(catalogId) && GOLDEN_EXERCISE_IDS.has(String(catalogId))) || GOLDEN_NAME_RE.test(String(name || ''));
+      }
+      function normRecAliases(name) {
+        const raw = String(name || '');
+        if (!raw.trim()) return [];
+        const parts = raw.split(/\s*[/／、]\s*/);
+        const out = new Set();
+        [raw, ...parts].forEach(p => {
+          const stripped = p
+            .replace(/[（(][^）)]*[）)]/g, '')
+            .replace(/[\s\u2000-\u200f\-_·•,，.。]/g, '')
+            .toLowerCase();
+          if (stripped) out.add(stripped);
+          const full = p.replace(/[\s\u2000-\u200f\-_·•,，.。]/g, '').toLowerCase();
+          if (full) out.add(full);
+        });
+        return [...out];
+      }
       const BILATERAL_COMPOUND_IDS = new Set(['1760', '0770', '0413', '0744', '0043', '0432', '0085', '0756', '1409', '0196', '0431', '0150', '0588', '0180', '0761', '0576', '0025', '0289', '0314', '0596', '0155', '0765', '0405', '0334', '0383', '0602', '0154', '3665', '0735', '0600']);
       const UNILATERAL_FUNCTIONAL_IDS = new Set(['0276', '3013', '3544', '1757', '0410', '0768', '0381', '0054', '1387', '0409', '3561', '0359', '0292']);
       const POSTURE_PRIORITY_IDS = new Set(['0276', '3013', '3544', '1757', '0410', '0768', '1387', '0409', '3561', '0383', '0359', '0292', '0154', '0334', '0576', '0596', '0155', '0432', '0756', '0196', '0588']);
@@ -1616,6 +1650,7 @@
       const REC_PLANS = [
         {
           key: 'stability', zh: '核心稳控 + 足踝肩背激活', en: 'Core, Ankle & Posture', descZh: '腹内压呼吸 + 单腿防崴 + 后束中背拉回体态', descEn: 'Core bracing, ankle stability & posture',
+          groups: ['core', 'glutes', 'shoulders', 'back'], fallbackGroups: ['legs'],
           slots: [
             ['0276', '3013', '3544'],
             ['1387', '0409', '1757'],
@@ -1625,6 +1660,7 @@
         },
         {
           key: 'legs_glutes', zh: '臀腿塑形', en: 'Glutes & Legs', descZh: '双侧高消耗为主 + 不足再补单腿稳控', descEn: 'High-burn bilateral lifts + targeted unilateral patch',
+          groups: ['legs', 'glutes'], fallbackGroups: ['core'],
           slots: [
             ['1760', '0770', '0413', '0744', '0043', '0276'],
             ['0432', '0085', '0756', '0196', '1757'],
@@ -1634,6 +1670,7 @@
         },
         {
           key: 'back', zh: '背部 + 手臂', en: 'Back & Biceps', descZh: '高位下拉/坐姿划船拉消耗 + 不平衡补单臂', descEn: 'Bilateral pulls for burn + unilateral patch if needed',
+          groups: ['back', 'biceps', 'arms'], fallbackGroups: ['shoulders', 'core'],
           slots: [
             ['0150', '0673', '0579', '0292'],
             ['0588', '1360', '1350', '0861'],
@@ -1643,6 +1680,7 @@
         },
         {
           key: 'chest', zh: '胸部 + 三头', en: 'Chest & Triceps', descZh: '护腕推胸 + 夹胸 + 三头高效消耗', descEn: 'Wrist-friendly presses, flyes & triceps',
+          groups: ['chest', 'triceps', 'arms'], fallbackGroups: ['shoulders', 'core'],
           slots: [
             ['0576', '0025', '0289', '0748'],
             ['0596', '0314', '0757', '1299'],
@@ -1652,6 +1690,7 @@
         },
         {
           key: 'shoulders', zh: '肩部 + 核心', en: 'Shoulders & Core', descZh: '推肩/侧平举/后束饱满消耗 + 核心收尾', descEn: 'Presses, laterals, rear delts & core',
+          groups: ['shoulders', 'core'], fallbackGroups: ['back'],
           slots: [
             ['0334', '0405', '0765', '0603'],
             ['0154', '0178', '0584'],
@@ -1661,6 +1700,7 @@
         },
         {
           key: 'glutes', zh: '专攻翘臀 + 髋部', en: 'Glutes Focus', descZh: '臀推/直腿硬拉主冲消耗 + 失衡再补单腿', descEn: 'Hip thrusts & RDL focus + single-leg patch if needed',
+          groups: ['glutes', 'legs'], fallbackGroups: ['core'],
           slots: [
             ['0756', '1409', '0196'],
             ['0432', '0085', '1757', '0410'],
@@ -1670,6 +1710,7 @@
         },
         {
           key: 'core', zh: '核心腹肌（含计时）', en: 'Core & Conditioning', descZh: '腹内压激活 + 支撑稳控', descEn: 'Core bracing, holds & control',
+          groups: ['core'], fallbackGroups: ['glutes', 'shoulders'],
           slots: [
             ['0276', '3665', '0495'],
             ['3544', '0735', '0212'],
@@ -1679,6 +1720,7 @@
         },
         {
           key: 'full', zh: '全身综合激活', en: 'Full Body Mix', descZh: '双侧大肌群高消耗 + 有短板再补单侧', descEn: 'High-burn compounds + patch unilateral if needed',
+          groups: ['legs', 'glutes', 'chest', 'back', 'shoulders', 'core'], fallbackGroups: [],
           slots: [
             ['1760', '0770', '0413', '0043', '0276'],
             ['0576', '0025', '0289', '0748'],
@@ -1763,6 +1805,211 @@
           return fallback;
         }).filter(Boolean);
       }
+      function collectTrainedExercisePool(catalog, prefs, dyn, namesById) {
+        const catById = new Map((catalog || []).map(c => [c.id, c]));
+        const catByAlias = new Map();
+        (catalog || []).forEach(c => {
+          const allNames = [c.zh, c.name, REC_NAME_OVERRIDES[c.id], namesById[c.id]].filter(Boolean);
+          allNames.forEach(nm => normRecAliases(nm).forEach(a => {
+            if (!catByAlias.has(a)) catByAlias.set(a, c);
+          }));
+        });
+        const trainedIds = new Set();
+        const trainedAliases = new Set();
+        const byKey = new Map();
+        (state.sessions || []).forEach((session, sIdx) => {
+          (session.exercises || []).forEach(ex => {
+            const rawName = String(ex?.name || '').trim();
+            if (!rawName) return;
+            let matched = ex.catalogId ? catById.get(ex.catalogId) : null;
+            const aliases = normRecAliases(rawName);
+            if (!matched) {
+              for (const a of aliases) {
+                if (catByAlias.has(a)) { matched = catByAlias.get(a); break; }
+              }
+            }
+            const catId = matched?.id || String(ex.catalogId || '').trim();
+            const allAliases = new Set(aliases);
+            if (matched) {
+              [matched.zh, REC_NAME_OVERRIDES[matched.id], namesById[matched.id]].filter(Boolean).forEach(nm => {
+                normRecAliases(nm).forEach(a => allAliases.add(a));
+              });
+            }
+            if (catId) trainedIds.add(catId);
+            allAliases.forEach(a => trainedAliases.add(a));
+            const canonKey = catId || aliases[0] || cleanName(rawName);
+            if (!canonKey) return;
+            if (byKey.has(canonKey)) {
+              const prev = byKey.get(canonKey);
+              prev.count += 1;
+              allAliases.forEach(a => prev.aliasesSet.add(a));
+              return;
+            }
+            const groupsSet = new Set();
+            fallbackExerciseGroups(ex).forEach(g => groupsSet.add(normalizeArchiveGroup(g)));
+            if (matched?.group) groupsSet.add(normalizeArchiveGroup(matched.group));
+            const displayName = matched ? resolvePlanExerciseName(matched, namesById) : rawName;
+            const golden = isGoldenExercise(catId, rawName) || isGoldenExercise(catId, displayName);
+            const hasBarbell = (prefs.equipment || []).includes('barbell');
+            let equipScore = 360;
+            if (matched) {
+              equipScore = scoreCatalogIdForPrefs(matched.id, prefs, catalog, dyn);
+            } else if (!hasBarbell && /杠铃|barbell/i.test(rawName)) {
+              equipScore = -50000;
+            }
+            const rankScore = equipScore + (golden ? 380 : 0) + Math.min(sIdx, 6) * 28;
+            byKey.set(canonKey, {
+              catalogId: catId,
+              catalogItem: matched || null,
+              name: displayName,
+              muscleGroup: matched?.group || ex.muscleGroup || [...groupsSet][0] || '',
+              groups: [...groupsSet],
+              aliasesSet: allAliases,
+              golden,
+              equipScore,
+              rankScore,
+              count: 1,
+              lastSessionIdx: sIdx
+            });
+          });
+        });
+        const items = [...byKey.values()].map(entry => ({
+          ...entry,
+          rankScore: entry.rankScore + (entry.count >= 2 ? 45 : 0),
+          aliases: [...entry.aliasesSet]
+        })).sort((a, b) => b.rankScore - a.rankScore);
+        return { items, trainedIds, trainedAliases };
+      }
+      function rotatePick(pool, count, batchOffset, usedIds, usedAliases) {
+        const picked = [];
+        if (!pool.length || count <= 0) return picked;
+        const len = pool.length;
+        const start = len > count ? ((Number(batchOffset) || 0) % len) : 0;
+        const stride = (len > 3 && (Number(batchOffset) || 0) % 2 === 1) ? 2 : 1;
+        const tryAdd = item => {
+          if (!item || picked.length >= count) return;
+          const id = item.catalogId || '';
+          const aliases = item.aliases || normRecAliases(item.name);
+          if (id && usedIds.has(id)) return;
+          if (aliases.some(a => usedAliases.has(a))) return;
+          if (id) usedIds.add(id);
+          aliases.forEach(a => usedAliases.add(a));
+          picked.push(item);
+        };
+        for (let i = 0; i < len && picked.length < count; i++) {
+          tryAdd(pool[(start + i * stride) % len]);
+        }
+        if (picked.length < count) {
+          for (let i = 0; i < len && picked.length < count; i++) {
+            tryAdd(pool[(start + i) % len]);
+          }
+        }
+        return picked;
+      }
+      function buildRecommendedItems(plan, batchOffset, prefs, forcedMode) {
+        const p = prefs || loadPrefs();
+        const mode = (forcedMode === 'self' || forcedMode === 'coach') ? forcedMode : currentType();
+        const dyn = typeof computeDynamicFeedbackProfile === 'function' ? computeDynamicFeedbackProfile() : null;
+        const catalog = window.WORKOUT_CATALOG || [];
+        const namesById = catalogNamesMap();
+        const trained = collectTrainedExercisePool(catalog, p, dyn, namesById);
+        const targetGroups = new Set((plan?.groups || []).map(normalizeArchiveGroup));
+        const fallbackGroups = new Set((plan?.fallbackGroups || []).map(normalizeArchiveGroup));
+        const matchesSet = (entry, gSet) => (entry.groups || []).some(g => gSet.has(normalizeArchiveGroup(g)));
+        const directRaw = trained.items.filter(e => matchesSet(e, targetGroups));
+        const directAllowed = directRaw.filter(e => e.equipScore > -10000);
+        const directOld = directAllowed.length ? directAllowed : directRaw;
+        const fbRaw = trained.items.filter(e => !directOld.includes(e) && matchesSet(e, fallbackGroups));
+        const fbAllowed = fbRaw.filter(e => e.equipScore > -10000);
+        const fallbackOld = fbAllowed.length ? fbAllowed : fbRaw;
+        // 构建"真正没练过"的候选新动作池（先用 plan.slots，再补充同部位黄金/常用动作）
+        const slotIds = [];
+        const seenCandidate = new Set();
+        (plan?.slots || []).forEach(arr => (arr || []).forEach(id => {
+          if (id && !seenCandidate.has(id)) { seenCandidate.add(id); slotIds.push(id); }
+        }));
+        const extraGroupIds = catalog
+          .filter(c => targetGroups.has(normalizeArchiveGroup(c.group)) && !seenCandidate.has(c.id))
+          .map(c => c.id);
+        const makeNewEntry = c => {
+          const disp = resolvePlanExerciseName(c, namesById);
+          const aliases = [...new Set([
+            ...normRecAliases(disp),
+            ...normRecAliases(c.zh),
+            ...normRecAliases(REC_NAME_OVERRIDES[c.id])
+          ])];
+          const baseScore = scoreCatalogIdForPrefs(c.id, p, catalog, dyn);
+          return {
+            catalogId: c.id,
+            catalogItem: c,
+            name: disp,
+            muscleGroup: c.group || '',
+            groups: [normalizeArchiveGroup(c.group)],
+            aliases,
+            golden: isGoldenExercise(c.id, disp) || isGoldenExercise(c.id, c.zh),
+            equipScore: baseScore,
+            rankScore: baseScore + (isGoldenExercise(c.id, disp) ? 340 : 0) + (seenCandidate.has(c.id) ? 180 : 0),
+            recRole: 'new'
+          };
+        };
+        const isUntrained = entry => {
+          if (entry.catalogId && trained.trainedIds.has(entry.catalogId)) return false;
+          if (entry.aliases.some(a => trained.trainedAliases.has(a))) return false;
+          return true;
+        };
+        const slotCandidates = slotIds
+          .map(id => catalog.find(c => c.id === id))
+          .filter(Boolean)
+          .map(makeNewEntry)
+          .filter(e => e.equipScore > -10000 && isUntrained(e))
+          .sort((a, b) => b.rankScore - a.rankScore);
+        const extraCandidates = slotCandidates.length >= 4 ? [] : extraGroupIds
+          .map(id => catalog.find(c => c.id === id))
+          .filter(Boolean)
+          .map(makeNewEntry)
+          .filter(e => e.equipScore > -10000 && isUntrained(e))
+          .sort((a, b) => b.rankScore - a.rankScore)
+          .slice(0, 12);
+        const newPool = [...slotCandidates, ...extraCandidates];
+        const usedIds = new Set();
+        const usedAliases = new Set();
+        let usedFallbackTrained = false;
+        if (mode === 'self') {
+          let oldPicked = [];
+          if (directOld.length > 0) {
+            oldPicked = rotatePick(directOld, 4, batchOffset, usedIds, usedAliases);
+            if (oldPicked.length < 4 && fallbackOld.length) {
+              oldPicked = oldPicked.concat(rotatePick(fallbackOld, 4 - oldPicked.length, batchOffset, usedIds, usedAliases));
+            }
+          } else if (trained.items.length > 0) {
+            const safeAll = trained.items.filter(e => e.equipScore > -10000);
+            oldPicked = rotatePick(safeAll.length ? safeAll : trained.items, 4, batchOffset, usedIds, usedAliases);
+            usedFallbackTrained = true;
+          } else {
+            const fallbackIds = selectPlanIds(plan, batchOffset, p);
+            const fbItems = fallbackIds.map(id => catalog.find(c => c.id === id)).filter(Boolean).map(c => ({ ...makeNewEntry(c), recRole: 'new' }));
+            return { items: fbItems, mode, newCount: fbItems.length, oldCount: 0, usedFallbackTrained: false };
+          }
+          const tagged = oldPicked.map(e => ({ ...e, recRole: 'old' }));
+          return { items: tagged, mode, newCount: 0, oldCount: tagged.length, usedFallbackTrained };
+        }
+        // 教练课模式：每次 3 个老动作重排 + 1 个真正没练过的黄金新动作
+        const newPicked = rotatePick(newPool, 1, batchOffset, usedIds, usedAliases).map(e => ({ ...e, recRole: 'new' }));
+        const oldTarget = newPicked.length ? 3 : 4;
+        let oldPicked = rotatePick(directOld, oldTarget, batchOffset, usedIds, usedAliases).map(e => ({ ...e, recRole: 'old' }));
+        if (oldPicked.length < oldTarget) {
+          const extraNew = rotatePick(newPool, 4 - oldPicked.length - newPicked.length, batchOffset + 1, usedIds, usedAliases).map(e => ({ ...e, recRole: 'new' }));
+          newPicked.push(...extraNew);
+        }
+        const items = [...oldPicked, ...newPicked];
+        return {
+          items,
+          mode,
+          newCount: items.filter(x => x.recRole === 'new').length,
+          oldCount: items.filter(x => x.recRole === 'old').length,
+          usedFallbackTrained: false
+        };
+      }
       function pickInitialPlanKey() {
         const last = state.sessions[0];
         if (!last || !Array.isArray(last.exercises)) return 'legs_glutes';
@@ -1784,8 +2031,29 @@
         const note = $('recommendContextNote');
         if (!dialog || !grid) { generateRecommendedWorkout(false); return; }
         const prefs = loadPrefs();
+        const mode = currentType();
         const prefSumEl = $('recPrefsSummary');
         if (prefSumEl) prefSumEl.textContent = prefsSummaryText(prefs);
+        const modeHintEl = $('recModeHint');
+        if (modeHintEl) {
+          modeHintEl.textContent = mode === 'coach'
+            ? L('3 个老动作重排 + 1 个新动作（黄金优先）', '3 familiar + 1 new golden move')
+            : L('仅推荐练过的黄金动作（0 新动作）', 'Familiar golden moves only (0 new)');
+        }
+        document.querySelectorAll('#recModeRow [data-rec-type]').forEach(btn => {
+          const isAct = btn.dataset.recType === mode;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+          btn.onclick = () => {
+            const next = btn.dataset.recType === 'self' ? 'self' : 'coach';
+            if (currentType() === next) return;
+            state.current.type = next;
+            try { localStorage.setItem(SESSION_TYPE_KEY, next); } catch (e) {}
+            saveState();
+            renderTypeSwitch();
+            openRecommendModal();
+          };
+        });
         const suggestedKey = pickInitialPlanKey();
         const last = state.sessions[0];
         const lastMuscles = last ? dayMuscleLabels([last]).fullText : '';
@@ -1807,8 +2075,6 @@
               : '';
           note.textContent = baseNote + styleHint + rNote;
         }
-        const catalog = window.WORKOUT_CATALOG || [];
-        const namesById = catalogNamesMap();
         const tracker = typeof computeDeficitTracker === 'function' ? computeDeficitTracker() : [];
         const dueOrPending = tracker.filter(d => d.status === 'due' || d.status === 'pending');
         const resolvedCount = tracker.filter(d => d.status === 'resolved').length;
@@ -1826,11 +2092,20 @@
         }
         grid.innerHTML = REC_PLANS.map(plan => {
           const isSug = plan.key === suggestedKey;
-          const preview = selectPlanIds(plan, 0, prefs).map(id => resolvePlanExerciseName(catalog.find(c => c.id === id), namesById)).filter(Boolean);
+          const res = buildRecommendedItems(plan, 0, prefs, mode);
+          const previewHtml = res.items.map(entry => {
+            const label = escapeHtml(entry.name);
+            return entry.recRole === 'new'
+              ? '<span class="rec-prev-item"><span class="rec-prev-new">' + L('新', 'New') + '</span>' + label + '</span>'
+              : '<span class="rec-prev-item">' + label + '</span>';
+          }).join('<span class="rec-prev-sep"> · </span>');
+          const fbNote = res.usedFallbackTrained
+            ? '<span class="rec-prev-note">' + L('该部位暂未练过，已改推练过的黄金动作', 'Untrained — using familiar golden moves') + '</span>'
+            : '';
           return '<button type="button" class="rec-option-card' + (isSug ? ' suggested' : '') + '" data-rec-plan="' + plan.key + '">' +
             '<div class="rec-option-head"><strong>' + escapeHtml(L(plan.zh, plan.en)) + '</strong>' + (isSug ? '<span class="rec-option-badge">' + L('推荐', 'Suggested') + '</span>' : '') + '</div>' +
             '<div class="rec-option-desc">' + escapeHtml(L(plan.descZh, plan.descEn)) + '</div>' +
-            '<div class="rec-option-preview">' + escapeHtml(preview.join(' · ')) + '</div>' +
+            '<div class="rec-option-preview">' + previewHtml + fbNote + '</div>' +
           '</button>';
         }).join('');
         grid.querySelectorAll('[data-rec-plan]').forEach(btn => {
@@ -1921,6 +2196,7 @@
         const catalog = window.WORKOUT_CATALOG || [];
         if (!catalog.length) { addCustomExercise(); return; }
         const prefs = loadPrefs();
+        const mode = currentType();
         const chosenKey = forcedPlanKey || (isShuffle && lastRecPlanKey ? lastRecPlanKey : pickInitialPlanKey());
         const plan = REC_PLANS.find(p => p.key === chosenKey) || REC_PLANS[0];
         if (isShuffle && lastRecPlanKey === plan.key) {
@@ -1929,31 +2205,35 @@
           recBatchIndex = 0;
         }
         lastRecPlanKey = plan.key;
-        const batchIds = selectPlanIds(plan, recBatchIndex, prefs);
+        const rec = buildRecommendedItems(plan, recBatchIndex, prefs, mode);
         const kept = state.current.exercises.filter(ex => !isUntouchedRecommended(ex));
         const usedIds = new Set(kept.map(ex => ex.catalogId).filter(Boolean));
-        const usedNames = new Set(kept.map(ex => cleanName(ex.name)).filter(Boolean));
+        const usedAliases = new Set();
+        kept.forEach(ex => normRecAliases(ex.name).forEach(a => usedAliases.add(a)));
         const vault = loadVault();
-        const namesById = catalogNamesMap();
         const dyn = computeDynamicFeedbackProfile();
         const generated = [];
-        batchIds.forEach(id => {
-          const item = catalog.find(entry => entry.id === id);
-          if (!item) return;
-          const displayName = resolvePlanExerciseName(item, namesById);
-          if (usedIds.has(item.id) || usedNames.has(cleanName(displayName))) return;
-          usedIds.add(item.id);
-          usedNames.add(cleanName(displayName));
-          const vKey = findVaultKey(vault, displayName, item.id);
-          const timed = isTimedDefault(displayName) || isTimedDefault(item.name);
+        rec.items.forEach(entry => {
+          const item = entry.catalogItem;
+          const displayName = entry.name || (item ? resolvePlanExerciseName(item, catalogNamesMap()) : '');
+          if (!displayName) return;
+          const id = entry.catalogId || item?.id || '';
+          const aliases = entry.aliases || normRecAliases(displayName);
+          if (id && usedIds.has(id)) return;
+          if (aliases.some(a => usedAliases.has(a))) return;
+          if (id) usedIds.add(id);
+          aliases.forEach(a => usedAliases.add(a));
+          const vKey = findVaultKey(vault, displayName, id);
+          const timed = isTimedDefault(displayName) || isTimedDefault(item?.name || '');
           const recEx = {
             id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
             name: displayName,
-            catalogId: item.id,
-            muscleGroup: item.group || '',
-            tips: vault[vKey]?.tips || getPostureCue(item.id, displayName),
+            catalogId: id,
+            muscleGroup: entry.muscleGroup || item?.group || '',
+            tips: vault[vKey]?.tips || getPostureCue(id, displayName),
             metricType: timed ? 'seconds' : 'reps',
             isRecommended: true,
+            recRole: entry.recRole || 'old',
             userEdited: false,
             sets: Array.from({ length: 4 }, () => ({ weight: '', reps: '', seconds: '', done: false }))
           };
@@ -1963,7 +2243,21 @@
         state.current.exercises = kept.concat(generated);
         saveState();
         render();
-        showToast(L('已生成「' + plan.zh + '」推荐（' + generated.length + ' 个动作），可直接修改、滑删组或换一批', 'Generated “' + plan.en + '” (' + generated.length + ' exercises) — edit, swipe sets, or shuffle'));
+        const oldCnt = generated.filter(e => e.recRole === 'old').length;
+        const newList = generated.filter(e => e.recRole === 'new');
+        let toastMsg = '';
+        if (mode === 'self') {
+          toastMsg = rec.usedFallbackTrained
+            ? L('该部位暂未练过 · 已生成 ' + oldCnt + ' 个练过的黄金动作', 'Untrained focus — queued ' + oldCnt + ' familiar golden move(s)')
+            : L('已生成「' + plan.zh + '」自主训练（' + generated.length + ' 个练过的黄金动作）', 'Self workout ready: ' + generated.length + ' familiar golden move(s)');
+        } else if (newList.length && oldCnt) {
+          toastMsg = L('已生成「' + plan.zh + '」教练课：' + oldCnt + ' 老重排 + ' + newList.length + ' 新（' + newList[0].name + '）', 'Coach “' + plan.en + '”: ' + oldCnt + ' familiar + ' + newList.length + ' new (' + newList[0].name + ')');
+        } else if (newList.length) {
+          toastMsg = L('已生成「' + plan.zh + '」教练课（' + newList.length + ' 个新动作，黄金优先）', 'Coach “' + plan.en + '”: ' + newList.length + ' new golden move(s)');
+        } else {
+          toastMsg = L('已生成「' + plan.zh + '」推荐（' + generated.length + ' 个动作）', 'Generated “' + plan.en + '” (' + generated.length + ' exercises)');
+        }
+        showToast(toastMsg);
         const listEl = $('exerciseList');
         if (listEl) listEl.scrollIntoView({ behavior: 'auto', block: 'nearest' });
       }
@@ -2150,6 +2444,9 @@
                 '<button type="button" class="metric-btn' + (timed ? '' : ' active') + '" data-action="metric" data-metric="reps">' + L('按次数', 'Reps') + '</button>' +
                 '<button type="button" class="metric-btn' + (timed ? ' active' : '') + '" data-action="metric" data-metric="seconds">' + L('按秒数 (s)', 'Seconds (s)') + '</button>' +
               '</div>' +
+              ((exercise.isRecommended && exercise.recRole)
+                ? '<span class="rec-role-badge ' + (exercise.recRole === 'new' ? 'is-new' : 'is-old') + '">' + (exercise.recRole === 'new' ? L('新动作', 'New move') : L('老动作重排', 'Familiar')) + '</span>'
+                : '') +
             '</div>' +
             setsHead + setsRows +
             '<div class="set-actions"><div class="set-actions-left"><button type="button" class="add-set" data-action="add-set">' + L('＋ 添加一组', '＋ Add set') + '</button>' + (canSwipeHint ? '<span class="swipe-hint">' + L('左右滑可删组', 'Swipe set to delete') + '</span>' : '') + '</div><span class="volume">' + exerciseMetricLabel(exercise) + '</span></div>' +
@@ -5986,7 +6283,7 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261218_v63"></script>
+    <script src="workout-extras.js?v=20261222_v64"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>

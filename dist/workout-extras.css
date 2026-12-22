@@ -224,7 +224,10 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 .exercise.just-moved { border-color:var(--green); box-shadow:0 0 0 2px rgba(74,222,128,.2); }
 
 /* 计量方式切换：按次数 / 按秒数 (s) */
-.exercise-mode-row { display:flex; justify-content:flex-start; margin:-4px 0 10px; }
+.exercise-mode-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:-4px 0 10px; flex-wrap:wrap; }
+.rec-role-badge { display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:800; line-height:1.4; white-space:nowrap; }
+.rec-role-badge.is-new { border:1px solid var(--green); background:var(--green-dark); color:var(--green); }
+.rec-role-badge.is-old { border:1px solid #3c3c44; background:#1c1c21; color:#a9b8ad; }
 .metric-toggle { display:inline-flex; padding:2px; border:1px solid var(--line); border-radius:999px; background:#17171a; }
 .metric-btn { border:0; border-radius:999px; padding:5px 11px; background:transparent; color:var(--muted); font-size:12px; font-weight:800; }
 .metric-btn.active { background:var(--green-dark); color:var(--green); }
@@ -395,6 +398,15 @@ html[lang="en"] .edition-swipe-wrap { width:76px; }
 .rec-prefs-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:12px; background:var(--panel); border:1px solid var(--line); }
 .rec-prefs-summary { font-size:12px; font-weight:700; color:var(--text); line-height:1.45; min-width:0; overflow-wrap:anywhere; }
 .extra-dialog .rec-prefs-edit { min-height:32px; padding:5px 10px; border-radius:999px; border:1px solid #447652; background:#18271d; color:var(--green); font-size:12px; font-weight:800; white-space:nowrap; flex-shrink:0; }
+.rec-mode-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:7px 10px; border-radius:12px; background:#171d19; border:1px solid #2f4335; }
+.rec-mode-switch { display:inline-flex; flex-shrink:0; padding:2px; border:1px solid #3a5241; border-radius:999px; background:#111512; }
+.extra-dialog .rec-mode-switch button { min-height:26px; padding:3px 10px; margin:0; border:0; border-radius:999px; background:transparent; color:#9eb3a3; font-size:11.5px; font-weight:800; white-space:nowrap; cursor:pointer; }
+.extra-dialog .rec-mode-switch button.active { background:var(--green); color:#102015; }
+.rec-mode-hint { font-size:11.5px; color:#b8cebd; font-weight:700; line-height:1.4; min-width:0; }
+.rec-prev-item { display:inline; }
+.rec-prev-new { display:inline-block; margin-right:3px; padding:0 5px; border-radius:5px; background:var(--green-dark); border:1px solid var(--green); color:var(--green); font-size:10px; font-weight:850; line-height:1.35; vertical-align:baseline; }
+.rec-prev-sep { color:#5d6660; }
+.rec-prev-note { display:block; margin-top:3px; color:#d8b86a; font-size:11px; font-weight:700; }
 .prefs-dialog { width:min(560px,calc(100% - 24px)); }
 .prefs-body { gap:14px; }
 .pref-section { display:grid; gap:8px; }
