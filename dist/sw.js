@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-cache-v67-coach-review-linkage';
+const CACHE_NAME = 'workout-cache-v68-fast-boot-idb-mirror';
 // Trigger Pages deploy retry after transient artifact metadata error (2026-12-22)
 // 动作库与固定器械图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';
@@ -69,7 +69,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     Promise.all([
-      caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)),
+      caches.open(CACHE_NAME).then(cache => Promise.allSettled(STATIC_ASSETS.map(url => cache.add(url)))),
       caches.open(MEDIA_CACHE).then(cache => Promise.allSettled(MACHINE_ASSETS.map(url => cache.add(url))))
     ]).then(() => self.skipWaiting())
   );
@@ -95,6 +95,13 @@ async function trimMediaCache(cache) {
   for (let i = 0; i < keys.length - MEDIA_LIMIT; i += 1) await cache.delete(keys[i]);
 }
 
+function fetchWithTimeout(req, ms) {
+  if (typeof AbortController === 'undefined') return fetch(req);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return fetch(req, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
+}
+
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
@@ -108,7 +115,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(cache => {
         return cache.match(event.request, { ignoreSearch: true }).then(cachedResponse => {
-          const fetchPromise = fetch(event.request).then(networkResponse => {
+          const fetchPromise = fetchWithTimeout(event.request, 8000).then(networkResponse => {
             if (networkResponse && networkResponse.status === 200) {
               cache.put(event.request, networkResponse.clone()).then(() => trimMediaCache(cache));
             }
@@ -122,23 +129,55 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 本站资源（HTML / JS / CSS / JSON）：网络优先。
-  // 这些文件都带 ETag，未改动时协商返回 304、传输 0 字节，所以"每次都问服务器"并不慢；
-  // 换来的是上线后用户第一次打开就是最新版，不需要手动刷新好几遍。断网时回退缓存。
-  // ignoreSearch：页面引用的是 workout-extras.js?v=xxx，预缓存的是不带参数的版本，离线时也要能命中。
   if (url.origin === self.location.origin) {
-    const fetchReq = event.request.mode === 'navigate'
-      ? new Request(url.href, { cache: 'no-cache' })
-      : event.request;
-    event.respondWith(
-      fetch(fetchReq).then(networkResponse => {
+    // 1) 页面导航（HTML）：优先 2.2s 内取最新，超时立刻回退本地缓存，避免弱网白屏/假空记录
+    if (event.request.mode === 'navigate') {
+      const fallbackKey = url.pathname.includes('/studio') ? 'studio/index.html' : 'index.html';
+      const netPromise = fetch(new Request(url.href, { cache: 'no-cache' })).then(networkResponse => {
         if (networkResponse && networkResponse.status === 200) {
           const copy = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         }
         return networkResponse;
-      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(cached => cached || (event.request.mode === 'navigate' ? caches.match(url.pathname.includes('/studio') ? 'studio/index.html' : 'index.html') : Response.error())))
-    );
+      });
+      event.waitUntil(netPromise.catch(() => {}));
+      event.respondWith((async () => {
+        const cached = await caches.match(event.request, { ignoreSearch: true }) || await caches.match(fallbackKey);
+        if (!cached) {
+          return netPromise.catch(() => Response.error());
+        }
+        let timer;
+        const timeoutFallback = new Promise(resolve => {
+          timer = setTimeout(() => resolve(cached), 2200);
+        });
+        try {
+          const res = await Promise.race([netPromise, timeoutFallback]);
+          clearTimeout(timer);
+          return res || cached;
+        } catch {
+          clearTimeout(timer);
+          return cached;
+        }
+      })());
+      return;
+    }
+
+    // 2) 本站静态资源（JS / CSS / PNG / SVG / JSON）：精准 URL Cache-First（带 ?v= 版本号，命中即秒开），未命中带 6s 超时回退
+    event.respondWith((async () => {
+      const exactCached = await caches.match(event.request);
+      if (exactCached) return exactCached;
+      try {
+        const networkResponse = await fetchWithTimeout(event.request, 6000);
+        if (networkResponse && networkResponse.status === 200) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        }
+        return networkResponse;
+      } catch {
+        const looseCached = await caches.match(event.request, { ignoreSearch: true });
+        return looseCached || Response.error();
+      }
+    })());
     return;
   }
 });
