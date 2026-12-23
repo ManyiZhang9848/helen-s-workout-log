@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-cache-v66-ux-polish-plank-preview';
+const CACHE_NAME = 'workout-cache-v67-coach-review-linkage';
 // Trigger Pages deploy retry after transient artifact metadata error (2026-12-22)
 // 动作库与固定器械图片单独一个缓存：页面升级时不清空（图片内容基本不变），也不会把页面缓存撑大
 const MEDIA_CACHE = 'workout-media-v1';

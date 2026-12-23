@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v66 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v67 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -720,7 +720,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261223_v66" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261223_v67" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script src="catalog-data.js?v=20261213_v48"></script>
     <script src="vault-presets.js?v=20261213_v46"></script>
     <script src="seed-data.js?v=20261202_v33"></script>
@@ -1036,7 +1036,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { node.classList.remove('show', 'has-action'); }, (action && action.duration) || (action ? 4200 : 2600));
       }
-      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, loadCatalogZhOverrides, setCatalogZhOverride, resetCatalogZhOverride, catalogNamesMap: () => catalogNamesMap(), cleanName, findVaultKey, isTimedDefault, isPlankExercise, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, getPostureCue, sameExercise, computeExerciseTarget, applyProgressiveTarget, assessExerciseExecution, evaluateSessionReadiness, render: () => render() };
+      window.workoutApp = { getState: () => state, blankExercise, loadVault, saveVault, updateVaultBadge, loadCatalogZhOverrides, setCatalogZhOverride, resetCatalogZhOverride, catalogNamesMap: () => catalogNamesMap(), cleanName, findVaultKey, isTimedDefault, isPlankExercise, metricOf, isTimedEx, exerciseSeconds, sessionSeconds, fallbackExerciseGroups, computeExerciseFrequency, getPostureCue, sameExercise, parseCoachDirectives, matchCoachDirectiveForExercise, computeExerciseTarget, applyProgressiveTarget, assessExerciseExecution, evaluateSessionReadiness, render: () => render() };
       // 已保存的训练按训练日期从新到旧排。补录前几天的训练时，它会落到正确的位置，
       // 日历、「第 N 次」编号和默认分享的"最新一次"都不会错。同一天的按保存先后（sort 是稳定排序）。
       function sortSessions(list) { return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
@@ -3218,6 +3218,164 @@
         if (v < 12) return 12;
         return 15;
       }
+      function zhNumToInt(ch) {
+        const map = { '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+        if (map[ch]) return map[ch];
+        const n = parseInt(ch, 10);
+        return Number.isFinite(n) ? n : 0;
+      }
+      const COACH_EX_PATTERNS = [
+        ['face_pull', /面拉|绳索面拉|face\s*pull/i],
+        ['side_delt', /侧平举|哑铃侧平举|lateral\s*raise/i],
+        ['shoulder_press', /推肩|肩推|哑铃推肩|坐姿推肩|shoulder\s*press|overhead\s*press/i],
+        ['rear_delt', /反向飞鸟|后束飞鸟|蝴蝶机反向|reverse\s*fly|rear\s*delt/i],
+        ['plank', /平板支撑|平板|plank/i],
+        ['chest_fly', /夹胸|蝴蝶机|飞鸟(?!反向)|chest\s*fly|pec\s*deck/i],
+        ['chest_press', /卧推|推胸|俯卧撑|bench\s*press|chest\s*press|push[- ]?up/i],
+        ['pulldown', /高位下拉|下拉|pulldown/i],
+        ['row', /划船|row/i],
+        ['hip_thrust', /臀推|臀桥|hip\s*thrust|glute\s*bridge/i],
+        ['rdl', /硬拉|罗马尼亚|deadlift|rdl/i],
+        ['split_squat', /分腿蹲|保加利亚|箭步蹲|split\s*squat|bulgarian|lunge/i],
+        ['squat', /深蹲|高脚杯|squat/i],
+        ['biceps', /弯举|二头|bicep|curl/i],
+        ['triceps', /三头|下压|臂屈伸|tricep|pushdown/i]
+      ];
+      function mergeCoachDirective(target, incoming) {
+        if (!incoming) return target;
+        const out = target ? { ...target } : {};
+        if (!out.capWeight && incoming.capWeight > 0) out.capWeight = incoming.capWeight;
+        if (!out.targetWeight && incoming.targetWeight > 0) out.targetWeight = incoming.targetWeight;
+        if (!out.targetSec && incoming.targetSec > 0) out.targetSec = incoming.targetSec;
+        if (!out.targetSets && incoming.targetSets > 0) out.targetSets = incoming.targetSets;
+        if (incoming.holdWeight) out.holdWeight = true;
+        if (!out.cue && incoming.cue) out.cue = incoming.cue;
+        return out;
+      }
+      function parseCoachDirectives(source) {
+        const mem = typeof loadCoachMemory === 'function' ? loadCoachMemory() : { pinned: '', replies: [] };
+        const sessionReply = String(source?.coachReply || '').trim();
+        const blocks = [];
+        if (sessionReply) blocks.push(sessionReply);
+        (mem.replies || []).slice(0, 6).forEach(r => {
+          const t = String(r?.reply || '').trim();
+          if (t && t !== sessionReply) blocks.push(t);
+        });
+        const pinned = String(mem.pinned || '').trim();
+        if (pinned) blocks.push(pinned);
+
+        const directives = {
+          byKey: {},
+          byName: {},
+          globalHoldLoad: false,
+          globalCues: [],
+          totalCount: typeof coachContextCount === 'function' ? coachContextCount(source) : blocks.length
+        };
+        const HOLD_RE = /不用再加|别再加|先别加|不用加|别加重|不加重|别加|不加|不要加|压住|就到这|停在|封顶|上限|先稳住|稳控|稳住|保持|固定|暂不加|别盲目加|就够|don't add|hold|cap|keep at/i;
+        const INC_RE = /太轻|轻了|可以加|下次上|下次加|加到|升到|提到|increase|go up/i;
+        const sourceNames = (source?.exercises || [])
+          .map(ex => ({ raw: String(ex?.name || '').trim(), key: cleanName(ex?.name) }))
+          .filter(x => x.raw.length >= 2 && x.key);
+
+        blocks.forEach(block => {
+          block.split(/[\r\n。！？；;]+/).forEach(rawSent => {
+            const sent = rawSent.trim();
+            if (!sent) return;
+            const isHoldOrCap = HOLD_RE.test(sent);
+            const isIncrease = INC_RE.test(sent);
+            const mentions = [];
+            const addMention = (pos, end, key, nameKey) => {
+              const overlapIdx = mentions.findIndex(m => !(end <= m.pos || pos >= m.end));
+              if (overlapIdx >= 0) {
+                const prev = mentions[overlapIdx];
+                if (key && !prev.key) {
+                  mentions[overlapIdx] = { pos, end, key, nameKey };
+                } else if (end - pos > prev.end - prev.pos) {
+                  mentions[overlapIdx] = { pos, end, key: key || prev.key, nameKey: nameKey || prev.nameKey };
+                }
+                return;
+              }
+              mentions.push({ pos, end, key, nameKey });
+            };
+            COACH_EX_PATTERNS.forEach(([key, re]) => {
+              const flags = re.flags.includes('g') ? re.flags : re.flags + 'g';
+              const gRe = new RegExp(re.source, flags);
+              let m;
+              while ((m = gRe.exec(sent)) !== null) {
+                addMention(m.index, m.index + m[0].length, key, '');
+                if (m.index === gRe.lastIndex) gRe.lastIndex += 1;
+              }
+            });
+            sourceNames.forEach(({ raw, key: nameKey }) => {
+              const idx = sent.indexOf(raw);
+              if (idx >= 0) addMention(idx, idx + raw.length, '', nameKey);
+            });
+
+            if (!mentions.length) {
+              if (isHoldOrCap && !isIncrease) {
+                directives.globalHoldLoad = true;
+                if (directives.globalCues.length < 4) directives.globalCues.push(sent.slice(0, 48));
+              }
+              return;
+            }
+            mentions.sort((a, b) => a.pos - b.pos);
+            mentions.forEach((m, idx) => {
+              const nextPos = mentions[idx + 1] ? mentions[idx + 1].pos : sent.length;
+              const span = sent.slice(m.pos, nextPos);
+              let w = 0;
+              const wMatch = span.match(/(\d+(?:\.\d+)?)\s*(?:kg|公斤|千克|k\b)/i);
+              if (wMatch) w = Number(wMatch[1]);
+              else if (isHoldOrCap && !isIncrease) {
+                const wFb = span.match(/(?:到|在|停在|稳在|压在|用|做)?\s*(\d+(?:\.\d+)?)\s*(?:就到这|就够|不用|先别|不加|固定)/);
+                if (wFb) w = Number(wFb[1]);
+              }
+              if (!(w >= 0.5 && w <= 200)) w = 0;
+
+              let sec = 0;
+              const secMatch = span.match(/(\d+)\s*(?:秒|s\b)/i);
+              if (secMatch) sec = Number(secMatch[1]);
+              else {
+                const minMatch = span.match(/(\d+(?:\.\d+)?)\s*分钟/);
+                if (minMatch) sec = Math.round(Number(minMatch[1]) * 60);
+              }
+              if (!(sec >= 10 && sec <= 300)) sec = 0;
+
+              let sets = 0;
+              const setMatch = span.match(/(?:固定|做|保持|共|练)?\s*([1-6一二两三四五六])\s*组/);
+              if (setMatch) sets = zhNumToInt(setMatch[1]);
+              if (!(sets >= 1 && sets <= 6)) sets = 0;
+
+              const entry = {
+                capWeight: (w > 0 && isHoldOrCap && !isIncrease) ? w : 0,
+                targetWeight: (w > 0 && !isHoldOrCap && !isIncrease) ? w : 0,
+                targetSec: sec,
+                targetSets: sets,
+                holdWeight: Boolean(isHoldOrCap && !isIncrease),
+                cue: sent.slice(0, 56)
+              };
+              if (m.key) directives.byKey[m.key] = mergeCoachDirective(directives.byKey[m.key], entry);
+              if (m.nameKey) directives.byName[m.nameKey] = mergeCoachDirective(directives.byName[m.nameKey], entry);
+            });
+          });
+        });
+        return directives;
+      }
+      function matchCoachDirectiveForExercise(ex, directives) {
+        if (!ex || !directives) return null;
+        let out = null;
+        const nameKey = cleanName(ex.name);
+        if (nameKey && directives.byName?.[nameKey]) {
+          out = mergeCoachDirective(out, directives.byName[nameKey]);
+        }
+        const cat = matchCatalogItem(ex);
+        const text = (String(ex.name || '') + ' ' + String(cat?.name || '') + ' ' + String(cat?.zh || '')).trim();
+        COACH_EX_PATTERNS.forEach(([key, re]) => {
+          if (directives.byKey?.[key] && re.test(text)) {
+            out = mergeCoachDirective(out, directives.byKey[key]);
+          }
+        });
+        return out;
+      }
       function computeExerciseTarget(ex, opts = {}) {
         if (!ex || !String(ex.name || '').trim()) return null;
         const profile = inferExProfile(ex);
@@ -3225,6 +3383,8 @@
         const sessions = (state.sessions || []).filter((s, idx) => !(opts.excludeEditingIdx >= 0 && idx === opts.excludeEditingIdx));
         const dyn = opts.dyn || (opts.skipDyn ? null : (typeof computeDynamicFeedbackProfile === 'function' ? computeDynamicFeedbackProfile() : null));
         const caution = getExCautionReason(profile, dyn);
+        const coachDirs = opts.coachDirectives || parseCoachDirectives(opts.source || state.current);
+        const coachDir = matchCoachDirectiveForExercise(ex, coachDirs);
         const past = [];
         sessions.forEach(s => {
           const hit = (s.exercises || []).find(item => sameExercise(item, ex));
@@ -3238,6 +3398,18 @@
           const st = last.stats;
           const prevDate = last.session.date ? String(last.session.date).slice(5).replace('-', '/') : '';
           if (isPlank) {
+            if (coachDir && (coachDir.targetSec > 0 || coachDir.targetSets > 0)) {
+              const cSec = coachDir.targetSec || Math.max(30, st.maxSec || st.workSec || 60);
+              const cSets = Math.min(4, Math.max(1, coachDir.targetSets || 1));
+              return {
+                isNew: false, timed: true, isBodyweight: true, setsCount: cSets,
+                weight: '', reps: '', seconds: String(cSec),
+                mode: 'coach_hold',
+                baselineText: (st.maxSec || st.workSec) + 's',
+                reasonZh: '按教练反馈定标：' + cSec + 's × ' + cSets + ' 组（不盲目加时或加组）',
+                reasonEn: 'Coach-calibrated plank: ' + cSec + 's × ' + cSets + ' sets'
+              };
+            }
             const prevSec = Math.max(20, st.maxSec || st.workSec || 45);
             const atLimit = Boolean(caution || dyn?.readiness === 'recover' || st.hasDropOff || prevSec >= 90);
             if (atLimit) {
@@ -3262,15 +3434,15 @@
             };
           }
           if (profile.timed) {
-            const hold = Boolean(caution || st.hasDropOff || st.completionRate < 0.75 || dyn?.readiness === 'recover');
-            const sec = hold ? Math.max(15, st.workSec) : Math.min(120, Math.max(20, st.workSec + 5));
+            const hold = Boolean(caution || st.hasDropOff || st.completionRate < 0.75 || dyn?.readiness === 'recover' || coachDir?.holdWeight);
+            const sec = coachDir?.targetSec > 0 ? coachDir.targetSec : (hold ? Math.max(15, st.workSec) : Math.min(120, Math.max(20, st.workSec + 5)));
             return {
-              isNew: false, timed: true, isBodyweight: true, setsCount: 4,
+              isNew: false, timed: true, isBodyweight: true, setsCount: coachDir?.targetSets || 4,
               weight: '', reps: '', seconds: String(sec),
-              mode: hold ? 'stabilize' : 'up_time',
+              mode: coachDir?.targetSec > 0 ? 'coach_hold' : (hold ? 'stabilize' : 'up_time'),
               baselineText: st.workSec + 's',
-              reasonZh: caution ? caution : hold ? ('上次保持/完成度有波动，先拿稳 ' + sec + 's×4组') : ('较上次（' + st.workSec + 's）稳步 +5 秒'),
-              reasonEn: caution ? caution : hold ? ('Consolidate ' + sec + 's × 4 before adding time') : ('+5s over last session (' + st.workSec + 's)')
+              reasonZh: coachDir?.targetSec > 0 ? ('按教练反馈定标：' + sec + 's × ' + (coachDir.targetSets || 4) + ' 组') : caution ? caution : hold ? ('上次保持/完成度有波动，先拿稳 ' + sec + 's×4组') : ('较上次（' + st.workSec + 's）稳步 +5 秒'),
+              reasonEn: coachDir?.targetSec > 0 ? ('Coach-calibrated: ' + sec + 's × ' + (coachDir.targetSets || 4)) : caution ? caution : hold ? ('Consolidate ' + sec + 's × 4 before adding time') : ('+5s over last session (' + st.workSec + 's)')
             };
           }
           if (profile.isBodyweight || st.workW === 0) {
@@ -3298,6 +3470,18 @@
             };
           }
           const isSmallDb = profile.eq === 'dumbbell' && st.workW < 5;
+          if (coachDir?.capWeight > 0) {
+            const capW = coachDir.capWeight;
+            const targetReps = st.workW <= capW && st.workReps < 15 ? nextLadderRep(st.workReps) : clampToRepLadder(Math.min(15, st.workReps || 12));
+            return {
+              isNew: false, timed: false, isBodyweight: false, setsCount: coachDir.targetSets || 4,
+              weight: String(capW), reps: String(targetReps), seconds: '',
+              mode: 'coach_hold',
+              baselineText: st.workW + 'kg×' + st.workReps,
+              reasonZh: '按教练要求稳控在 ' + capW + 'kg（暂不加重，把下放与控制做透）',
+              reasonEn: 'Coach cap at ' + capW + 'kg — prioritize tempo & control'
+            };
+          }
           if (caution || st.hasDropOff || st.completionRate < 0.75 || dyn?.readiness === 'recover') {
             const shouldStepDown = dyn?.readiness === 'recover' && st.completionRate < 0.7;
             const targetW = shouldStepDown ? stepWeightDown(st.workW, profile.eq) : st.workW;
@@ -3312,6 +3496,17 @@
             };
           }
           const readyWeightUp = (st.workReps >= 15) || (!isSmallDb && st.workReps >= 12 && st.completionRate >= 1 && profile.eq !== 'dumbbell');
+          if (readyWeightUp && (coachDir?.holdWeight || coachDirs?.globalHoldLoad)) {
+            const holdReps = clampToRepLadder(st.workReps);
+            return {
+              isNew: false, timed: false, isBodyweight: false, setsCount: 4,
+              weight: String(st.workW), reps: String(holdReps), seconds: '',
+              mode: 'coach_hold',
+              baselineText: st.workW + 'kg×' + st.workReps,
+              reasonZh: '按教练反馈先稳住 ' + st.workW + 'kg，练透控制与离心暂不加重',
+              reasonEn: 'Per coach notes, hold ' + st.workW + 'kg and master control before adding load'
+            };
+          }
           if (readyWeightUp) {
             const nextW = stepWeightUp(st.workW, profile.eq, profile.primaryMuscle);
             const nextReps = isSmallDb ? 12 : 10;
@@ -3336,6 +3531,16 @@
         }
         // 新动作：按历史相近动作力量水平推算保守起步目标
         if (isPlank) {
+          if (coachDir && (coachDir.targetSec > 0 || coachDir.targetSets > 0)) {
+            const cSec = coachDir.targetSec || 45;
+            const cSets = Math.min(4, Math.max(1, coachDir.targetSets || 1));
+            return {
+              isNew: true, timed: true, isBodyweight: true, setsCount: cSets,
+              weight: '', reps: '', seconds: String(cSec), mode: 'coach_hold',
+              reasonZh: '按教练反馈定标：' + cSec + 's × ' + cSets + ' 组（不盲目加时或加组）',
+              reasonEn: 'Coach-calibrated plank: ' + cSec + 's × ' + cSets + ' sets'
+            };
+          }
           return {
             isNew: true, timed: true, isBodyweight: true, setsCount: 1,
             weight: '', reps: '', seconds: '45', mode: 'starter',
@@ -3356,18 +3561,22 @@
         if (refMatch && !profile.timed && refMatch.estW > 0) {
           let w = refMatch.estW;
           if (caution || dyn?.readiness === 'recover') w = stepWeightDown(w, profile.eq) || w;
+          if (coachDir?.capWeight > 0 && w > coachDir.capWeight) w = coachDir.capWeight;
           const r = profile.subPattern === 'uni_leg' || profile.subPattern === 'hip_hinge' ? 10 : 12;
           const refLabel = refMatch.ref.item.name + ' ' + refMatch.ref.stats.workW + 'kg×' + refMatch.ref.stats.workReps;
           return {
             isNew: true, timed: false, isBodyweight: false, setsCount: 4,
             weight: String(w), reps: String(r), seconds: '',
-            mode: 'starter',
+            mode: coachDir?.capWeight > 0 ? 'coach_hold' : 'starter',
             refName: refMatch.ref.item.name,
-            reasonZh: '新动作 · 参考「' + refLabel + '」按适应负荷起步',
-            reasonEn: 'New lift — scaled safely from ' + refLabel
+            reasonZh: coachDir?.capWeight > 0 ? ('按教练要求稳控在 ' + w + 'kg（参考「' + refLabel + '」）') : ('新动作 · 参考「' + refLabel + '」按适应负荷起步'),
+            reasonEn: coachDir?.capWeight > 0 ? ('Coach cap at ' + w + 'kg (ref: ' + refLabel + ')') : ('New lift — scaled safely from ' + refLabel)
           };
         }
         const fb = defaultStarterTarget(profile);
+        if (coachDir?.capWeight > 0 && Number(fb.weight) > coachDir.capWeight) {
+          fb.weight = String(coachDir.capWeight);
+        }
         return {
           isNew: true, timed: profile.timed, isBodyweight: false, setsCount: 4,
           ...fb,
@@ -3383,7 +3592,11 @@
         ex.targetPlan = plan;
         const isBlankSets = (ex.sets || []).every(s => !String(s?.weight || '').trim() && !String(s?.reps || '').trim() && !String(s?.seconds || '').trim() && !s?.done);
         if ((!ex.prefillDone && isBlankSets) || opts.forceFill) {
-          const count = ex.isRecheck ? 2 : isPlankExercise(ex) ? Math.min(2, Math.max(1, Number(plan.setsCount) || 1)) : Math.max(4, (ex.sets || []).length || 0);
+          const count = ex.isRecheck
+            ? 2
+            : isPlankExercise(ex)
+              ? (plan.mode === 'coach_hold' ? Math.min(4, Math.max(1, Number(plan.setsCount) || 1)) : Math.min(2, Math.max(1, Number(plan.setsCount) || 1)))
+              : Math.max(4, (ex.sets || []).length || 0);
           ex.sets = Array.from({ length: count }, () => ({
             weight: plan.timed ? '' : String(plan.weight || ''),
             reps: plan.timed ? '' : String(plan.reps || ''),
@@ -3396,44 +3609,77 @@
         }
         return false;
       }
-      function assessExerciseExecution(ex) {
+      function assessExerciseExecution(ex, coachDirectives) {
         const plan = ex?.targetPlan || null;
         const timed = isTimedEx(ex);
         const sets = ex?.sets || [];
         const hasVal = s => timed ? String(s?.seconds || '').trim() !== '' : (String(s?.weight || '').trim() !== '' || String(s?.reps || '').trim() !== '');
         const doneSets = sets.filter(s => s?.done && hasVal(s));
         const profile = inferExProfile(ex);
-        const targetText = plan
-          ? (plan.timed ? (plan.seconds + 's×' + (plan.setsCount || 4)) : ((plan.weight ? plan.weight + 'kg×' : L('自重×', 'BW×')) + plan.reps))
-          : '';
-        if (!doneSets.length) {
+        const dirs = coachDirectives || (typeof summarySource === 'function' ? parseCoachDirectives(summarySource()) : null);
+        const cDir = matchCoachDirectiveForExercise(ex, dirs);
+        const rawTW = Number(plan?.weight) || 0;
+        const tR = Math.min(15, Number(plan?.reps) || 0);
+        const st = doneSets.length ? analyzeSetsStats(ex, timed) : null;
+        let effSec = Number(plan?.seconds) || 0;
+        let effSets = isPlankExercise(ex) ? (plan?.setsCount || 1) : (plan?.setsCount || 4);
+        let effTW = rawTW;
+        let targetText = '';
+        if (timed) {
+          if (cDir && (cDir.targetSec > 0 || cDir.targetSets > 0)) {
+            effSec = cDir.targetSec || effSec;
+            effSets = cDir.targetSets || effSets;
+            targetText = (effSec ? effSec + 's' : '') + '×' + effSets + L('（教练定标）', ' (coach)');
+          } else if (plan) {
+            targetText = plan.seconds + 's×' + effSets;
+          }
+        } else {
+          if (cDir?.capWeight > 0 && (rawTW === 0 || rawTW > cDir.capWeight)) {
+            effTW = cDir.capWeight;
+            targetText = effTW + 'kg×' + (tR || 12) + L('（教练控重）', ' (coach cap)');
+          } else if ((cDir?.holdWeight || dirs?.globalHoldLoad) && rawTW > 0 && st && st.workW > 0 && st.workW < rawTW * 0.9) {
+            effTW = st.workW;
+            targetText = effTW + 'kg×' + (tR || 12) + L('（教练控重）', ' (coach hold)');
+          } else if (plan) {
+            targetText = (plan.weight ? plan.weight + 'kg×' : L('自重×', 'BW×')) + tR;
+          }
+        }
+        if (!doneSets.length || !st) {
           return { status: 'pending', targetText, actualText: '', primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
         }
-        const st = analyzeSetsStats(ex, timed);
-        if (!st) return { status: 'pending', targetText, actualText: '', primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
         const actualText = timed
           ? (st.workSec + 's×' + doneSets.length)
           : ((st.workW ? st.workW + 'kg×' : L('自重×', 'BW×')) + st.workReps + '×' + doneSets.length);
         if (timed) {
-          const tSec = Number(plan?.seconds) || 0;
-          if (st.hasDropOff || (tSec > 0 && st.workSec < tSec * 0.8)) {
+          if (cDir && (cDir.targetSec > 0 || cDir.targetSets > 0 || cDir.holdWeight)) {
+            const secOk = !cDir.targetSec || st.workSec >= cDir.targetSec * 0.9;
+            const setsOk = !cDir.targetSets || doneSets.length >= cDir.targetSets;
+            if (!st.hasDropOff && secOk && setsOk) {
+              return { status: 'coach_aligned', tone: 'good', badgeZh: '按教练定标达标', badgeEn: 'On coach target', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+            }
+          }
+          if (st.hasDropOff || (effSec > 0 && st.workSec < effSec * 0.8)) {
             return { status: 'fatigue_drop', tone: 'warn', badgeZh: '耐力略降/未满组（偏累）', badgeEn: 'Fatigue / cut short', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
           }
-          if (tSec > 0 && st.workSec >= tSec + 5 && st.completionRate >= 0.9) {
+          if (effSec > 0 && st.workSec >= effSec + 5 && st.completionRate >= 0.9) {
             return { status: 'exceeded', tone: 'good', badgeZh: '超目标完成 · 核心耐力在线', badgeEn: 'Beat target — solid endurance', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
           }
           return { status: 'hit', tone: 'good', badgeZh: '达标完成', badgeEn: 'On target', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
         }
-        const tW = Number(plan?.weight) || 0;
-        const tR = Number(plan?.reps) || 0;
         if (st.hasDropOff) {
           return { status: 'fatigue_drop', tone: 'warn', badgeZh: '后段掉次/降重 · 局部有疲劳信号', badgeEn: 'Late-set drop-off (fatigue)', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
         }
-        if (plan && ((tW > 0 && st.workW > tW + 0.4 && st.workReps >= Math.max(8, tR - 2)) || (st.workW >= tW && tR > 0 && st.workReps >= tR + 2 && st.completionRate >= 0.75))) {
-          const delta = st.workW > tW ? ('+' + Number((st.workW - tW).toFixed(1)) + 'kg') : ('+' + (st.workReps - tR) + '次');
+        if (plan && ((effTW > 0 && st.workW > effTW + 0.4 && st.workReps >= Math.max(8, tR - 2)) || (st.workW >= effTW && tR > 0 && st.workReps >= tR + 2 && st.completionRate >= 0.75))) {
+          const delta = st.workW > effTW ? ('+' + Number((st.workW - effTW).toFixed(1)) + 'kg') : ('+' + (st.workReps - tR) + L('次', ' reps'));
           return { status: 'exceeded', tone: 'good', badgeZh: '状态充沛 · 超目标（' + delta + '）', badgeEn: 'Strong · beat target (' + delta + ')', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
         }
-        if (plan && ((tW > 0 && st.workW > 0 && st.workW < tW * 0.9) || (tR > 0 && st.workReps <= tR - 3))) {
+        if (cDir?.capWeight > 0 && st.workW >= cDir.capWeight * 0.92 && st.workW <= cDir.capWeight * 1.05 && (!tR || st.workReps >= Math.max(8, tR - 2))) {
+          return { status: 'coach_aligned', tone: 'good', badgeZh: '按教练控重达标', badgeEn: 'On coach cap', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        if (rawTW > 0 && st.workW > 0 && st.workW < rawTW * 0.9 && (cDir?.holdWeight || dirs?.globalHoldLoad)) {
+          return { status: 'coach_aligned', tone: 'good', badgeZh: '按教练控重执行 · 稳控达标', badgeEn: 'Held load per coach · On target', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
+        }
+        if (plan && ((effTW > 0 && st.workW > 0 && st.workW < effTW * 0.9) || (tR > 0 && st.workReps <= tR - 3))) {
           return { status: 'lighter', tone: 'warn', badgeZh: '主动减负执行 · 今日以稳控为主', badgeEn: 'Scaled down — prioritizing control', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
         }
         return { status: 'hit', tone: 'good', badgeZh: '按计划达标', badgeEn: 'Hit target', actualText, targetText, primaryMuscle: profile.primaryMuscle, group: profile.group, isUnilateral: profile.isUnilateral };
@@ -3441,18 +3687,20 @@
       function evaluateSessionReadiness(source) {
         const named = (source?.exercises || []).filter(ex => String(ex?.name || '').trim());
         const feel = normalizeFeel(source?.feel);
+        const coachDirs = parseCoachDirectives(source);
         const rows = [];
-        let exceeded = 0, hit = 0, dropCount = 0, lighterCount = 0, activeCount = 0, doneSets = 0, plannedSets = 0;
-        const dropExercises = [], peakExercises = [];
+        let exceeded = 0, hit = 0, coachAlignedCount = 0, dropCount = 0, lighterCount = 0, activeCount = 0, doneSets = 0, plannedSets = 0;
+        const dropExercises = [], peakExercises = [], coachAlignedNames = [];
         let uniDrop = false;
         named.forEach(ex => {
-          const res = assessExerciseExecution(ex);
+          const res = assessExerciseExecution(ex, coachDirs);
           plannedSets += (ex.sets || []).length || 0;
           doneSets += (ex.sets || []).filter(s => s?.done).length;
           if (res.status !== 'pending') {
             activeCount += 1;
             rows.push({ name: ex.name, ...res });
             if (res.status === 'exceeded') { exceeded += 1; peakExercises.push(ex.name); }
+            else if (res.status === 'coach_aligned') { coachAlignedCount += 1; coachAlignedNames.push(ex.name); }
             else if (res.status === 'hit') hit += 1;
             else if (res.status === 'fatigue_drop') {
               dropCount += 1;
@@ -3480,11 +3728,25 @@
           bullets.push(L('已完成 ' + doneSets + '/' + plannedSets + ' 组，负荷执行与目标节奏吻合，身体正稳步消化当前训练量。', 'Completed ' + doneSets + '/' + plannedSets + ' sets cleanly on target — steady adaptation.'));
           if (dropCount === 1) bullets.push(L('仅「' + dropExercises[0] + '」末段略有掉次，属正常力竭边界，下次先稳拿同重量满组再加。', 'Minor late fatigue on ' + dropExercises[0] + ' — lock in full sets at this load before stepping up.'));
         }
+        if (coachAlignedNames.length > 0) {
+          bullets.unshift(L('已联动教练反馈：「' + coachAlignedNames.slice(0, 3).join('、') + '」按教练控重/控组标准执行达标，不误判为疲劳掉量。', 'Synced with coach feedback: ' + coachAlignedNames.slice(0, 3).join(', ') + ' hit coach-calibrated load/sets cleanly.'));
+        }
+        const tone = (readiness === 'peak' || (readiness === 'steady' && coachAlignedCount > 0 && dropCount === 0)) ? 'good' : readiness === 'recover' ? 'warn' : 'info';
+        const titleZh = readiness === 'peak'
+          ? (coachAlignedCount > 0 ? '今日身体状态：充沛在线 · 按教练控重稳步达标' : '今日身体状态：充沛在线 · 建议继续进阶')
+          : readiness === 'recover'
+            ? '今日身体状态：恢复偏紧 / 易疲劳 · 建议稳控'
+            : (coachAlignedCount > 0 ? '今日身体状态：平稳达标 · 按教练控重消化' : '今日身体状态：平稳正常 · 按节奏消化');
+        const titleEn = readiness === 'peak'
+          ? (coachAlignedCount > 0 ? 'Readiness: Peak · On coach pace' : 'Readiness: Peak · Ready to progress')
+          : readiness === 'recover'
+            ? 'Readiness: Fatigued · Consolidate next'
+            : (coachAlignedCount > 0 ? 'Readiness: Steady · On coach targets' : 'Readiness: Steady · Solid pace');
         return {
           readiness,
-          tone: readiness === 'peak' ? 'good' : readiness === 'recover' ? 'warn' : 'info',
-          titleZh: readiness === 'peak' ? '今日身体状态：充沛在线 · 建议继续进阶' : readiness === 'recover' ? '今日身体状态：恢复偏紧 / 易疲劳 · 建议稳控' : '今日身体状态：平稳正常 · 按节奏消化',
-          titleEn: readiness === 'peak' ? 'Readiness: Peak · Ready to progress' : readiness === 'recover' ? 'Readiness: Fatigued · Consolidate next' : 'Readiness: Steady · Solid pace',
+          tone,
+          titleZh,
+          titleEn,
           bullets,
           rows
         };
@@ -4188,6 +4450,7 @@
             flagSet.add('area:' + k);
           });
           let sessDrops = 0, sessPeaks = 0;
+          const sessCoachDirs = parseCoachDirectives(sess);
           (sess?.exercises || []).forEach(ex => {
             const tags = Array.isArray(ex?.feelTags) ? ex.feelTags.filter(t => t !== 'hit') : [];
             tags.forEach(t => {
@@ -4200,7 +4463,7 @@
               flaggedMap.set(ex.name, tags);
             }
             if (sIdx <= 3 && String(ex?.name || '').trim()) {
-              const res = assessExerciseExecution(ex);
+              const res = assessExerciseExecution(ex, sessCoachDirs);
               if (res.status === 'fatigue_drop' || res.status === 'lighter') {
                 sessDrops += 1;
                 if (res.primaryMuscle) cautiousMuscles.add(res.primaryMuscle);
@@ -4656,7 +4919,7 @@
         const { sessionReply, latestReply, pinned, act } = getActiveCoachFeedback();
         const sessionLines = splitCoachLines(sessionReply);
         const latestLines = latestReply ? splitCoachLines(latestReply.reply) : [];
-        const totalNotes = sessionLines.length + latestLines.length + (pinned ? 1 : 0);
+        const totalNotes = coachContextCount(summarySource());
         const body = [];
         if (sessionLines.length) {
           const prefix = act ? escapeHtml(formatDate(act.date) + ' · ' + act.focus) : L('本节原话', 'This session');
@@ -5062,9 +5325,20 @@
         }
         saveCoachMemory(mem);
         saveState();
+        refreshDraftTargetsFromCoach();
         renderHistory();
         renderAi();
         return mem;
+      }
+      function refreshDraftTargetsFromCoach() {
+        if (!(state.current?.exercises || []).length) return;
+        const dirs = parseCoachDirectives(state.current);
+        state.current.exercises.forEach(ex => {
+          if (String(ex?.name || '').trim()) {
+            ex.targetPlan = computeExerciseTarget(ex, { excludeEditingIdx: state.current.editingIdx, source: state.current, coachDirectives: dirs });
+          }
+        });
+        renderExercises();
       }
       function coachContextCount(source) {
         const mem = loadCoachMemory();
@@ -5076,7 +5350,7 @@
         const mem = loadCoachMemory();
         const act = activeCoachTarget();
         const badge = $('coachMemBadge');
-        const total = mem.replies.length + (mem.pinned.trim() ? 1 : 0);
+        const total = coachContextCount(summarySource());
         if (badge) {
           badge.textContent = total ? L('已学 ' + total + ' 条', total + ' learned') : L('去填写', 'Add');
           badge.classList.toggle('is-active', total > 0);
@@ -5117,6 +5391,7 @@
               const cur = loadCoachMemory();
               cur.replies.splice(Number(btn.dataset.delCoachMem), 1);
               saveCoachMemory(cur);
+              refreshDraftTargetsFromCoach();
               renderAi();
               showToast(L('已移除该条教练记忆', 'Removed from coach memory'));
             }));
@@ -5480,6 +5755,7 @@
         }
         lines.push('\n【逐动作实做与历史对比】');
         const feelTagMap = Object.fromEntries(EX_FEEL_TAGS.map(([k, zh]) => [k, zh]));
+        const promptCoachDirs = parseCoachDirectives(source);
         named.forEach((ex, idx) => {
           const timed = isTimedEx(ex);
           const doneSets = (ex.sets || []).filter(s => s.done && (timed ? String(s.seconds || '').trim() : (String(s.weight || '').trim() || String(s.reps || '').trim())));
@@ -5488,7 +5764,7 @@
             : '已列动作（未打勾完成）';
           const mNames = anatomy?.exerciseMuscleBreakdown ? anatomy.exerciseMuscleBreakdown(ex).primary.map(k => anatomy.muscleName(k)).join('/') : '';
           const comp = review?.comparisons?.find(c => c.name === ex.name);
-          const exec = assessExerciseExecution(ex);
+          const exec = assessExerciseExecution(ex, promptCoachDirs);
           const exFeels = (ex.feelTags || []).map(k => feelTagMap[k]).filter(Boolean);
           let detail = (idx + 1) + '. ' + ex.name + (mNames ? '（主练：' + mNames + '）' : '') + '：实做 ' + doneSets.length + ' 组 [' + setsDesc + ']';
           if (comp) detail += '；历史对照：' + (comp.prevText ? '上次 ' + comp.prevText + ' → 此次 ' + comp.curText + '（' + comp.diffText + '）' : comp.diffText);
@@ -6564,7 +6840,7 @@
       });
     </script>
     <script src="female-body-data.js?v=20260915_dark"></script>
-    <script src="workout-extras.js?v=20261223_v66"></script>
+    <script src="workout-extras.js?v=20261223_v67"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>
