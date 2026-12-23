@@ -240,9 +240,28 @@ html[data-lang="en"] .muscle-area-name { padding-top:0; }
 
 /* 计量方式切换：按次数 / 按秒数 (s) */
 .exercise-mode-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:-4px 0 10px; flex-wrap:wrap; }
+.exercise-mode-right { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .rec-role-badge { display:inline-flex; align-items:center; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:800; line-height:1.4; white-space:nowrap; }
 .rec-role-badge.is-new { border:1px solid var(--green); background:var(--green-dark); color:var(--green); }
 .rec-role-badge.is-old { border:1px solid #3c3c44; background:#1c1c21; color:#a9b8ad; }
+.rec-role-badge.is-finisher { border:1px solid #6b5b2a; background:#231f12; color:#e6c86b; }
+.ex-preview-btn { display:inline-flex; align-items:center; gap:5px; padding:2px 8px 2px 3px; border:1px solid #36473b; border-radius:999px; background:#161c18; color:#c8d8cc; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.ex-preview-btn.active { border-color:var(--green); background:var(--green-dark); color:var(--green); }
+.ex-preview-mini { width:20px; height:20px; border-radius:999px; object-fit:cover; background:#fff; flex-shrink:0; }
+.ex-preview-panel { margin:0 0 10px; padding:10px; border:1px solid #34473a; border-radius:14px; background:#141816; }
+.ex-preview-stage { display:grid; justify-items:center; gap:7px; }
+.ex-preview-stage img { width:min(220px, 100%); max-height:220px; object-fit:contain; border-radius:12px; background:#fff; display:block; }
+.ex-preview-caption { font-size:11px; color:#9eb3a3; text-align:center; }
+.add-exercise-bottom-wrap { margin-top:14px; }
+.add-exercise-bottom-btn { width:100%; min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px dashed #4a7553; border-radius:16px; background:rgba(20,34,24,.7); color:var(--green); font-size:14px; font-weight:850; cursor:pointer; }
+.add-exercise-bottom-btn:active { background:rgba(88,189,112,.18); }
+.rec-prev-finisher { display:inline-block; margin-right:3px; padding:0 5px; border-radius:5px; background:#231f12; border:1px solid #6b5b2a; color:#e6c86b; font-size:10px; font-weight:850; line-height:1.35; vertical-align:baseline; }
+.feel-more-btn { border-style:dashed !important; color:#9eb8a4 !important; background:#161b18 !important; }
+.review-coach-details { padding:0; overflow:hidden; }
+.review-coach-summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 13px; cursor:pointer; user-select:none; }
+.review-coach-summary::-webkit-details-marker { display:none; }
+.review-coach-summary-badge { font-size:11px; font-weight:800; color:#b8d4be; background:#142318; border:1px solid #3f6649; border-radius:999px; padding:2px 9px; white-space:nowrap; }
+.review-coach-body { display:grid; gap:7px; padding:0 13px 12px; border-top:1px solid rgba(88,189,112,.16); padding-top:9px; }
 .metric-toggle { display:inline-flex; padding:2px; border:1px solid var(--line); border-radius:999px; background:#17171a; }
 .metric-btn { border:0; border-radius:999px; padding:5px 11px; background:transparent; color:var(--muted); font-size:12px; font-weight:800; }
 .metric-btn.active { background:var(--green-dark); color:var(--green); }
