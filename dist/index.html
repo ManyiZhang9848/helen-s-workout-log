@@ -314,7 +314,7 @@
           <span class="goal" data-en="Goal: 20" data-page-node-id="dqYl023YJagZECdKTZHDzM">目标 20 次</span>
         </div>
       </header>
-      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v70 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
+      <section class="intro" data-page-node-id="KvUiZvpwEkzEKBzMS3h3Fc"><div data-page-node-id="YPg6xGuHhAfzHCpuRMnIfb"><div class="intro-title"><h1 data-en="Workout Log" data-page-node-id="CCYjMJHDO4fKURCfrVpA3Z">训练记录</h1><div class="intro-controls"><div class="lang-switch" role="group" aria-label="显示语言 Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中</button></div><div class="edition-swipe-wrap" id="editionSwipeWrap" data-slide="0" title="左右滑动切换「海外版 / 积木版」，点击进入" data-en-title="Swipe left/right to switch Global UI / Blocks, tap to open"><div class="edition-swipe-track"><a class="edition-slide blue-edition-link" href="en.html" data-en="Global UI">海外版</a><a class="edition-slide studio-edition-link" href="studio/" data-en="Blocks">积木版</a></div><span class="edition-swipe-dots" aria-hidden="true"><i class="active"></i><i></i></span></div><button type="button" class="ver-refresh-btn" id="forceUpdateBtn" title="检查并拉取最新版本（不删任何训练记录）" data-en-title="Force refresh to latest version (keeps all logs)">v71 ↻</button></div></div><p data-en="Log only the exercises, weights and reps you actually did." data-page-node-id="5Mu6XvxV1FrU0BssTFkFG7">只记录你真实完成的动作、重量和次数。</p></div></section>
 
       <section class="goal-card" aria-live="polite" data-page-node-id="WH2AYAoETCXfXsdvwc5BST">
         <div class="goal-copy" data-page-node-id="bDPhSm7CIYCWF6gguiVRor"><strong data-en="Check-ins" data-page-node-id="Rc7cijFlLAfsWNsVNnwSv8">训练打卡</strong><span id="goalCaption" data-page-node-id="DsgrrIaGq6bI9jH9YtEaEH">完成一次真实训练后，再记为 1 次</span><div class="goal-meter" aria-hidden="true" data-page-node-id="smRZBehAGBfREhoICVdTvF"><i id="goalMeter" data-page-node-id="MCWpYZ7e5RlP5IhHEurHyR"></i></div></div>
@@ -720,7 +720,7 @@
       </div>
     </dialog>
 
-    <link rel="stylesheet" href="workout-extras.css?v=20261224_v70" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
+    <link rel="stylesheet" href="workout-extras.css?v=20261224_v71" data-page-node-id="xtV5QddAx3lujE2utp3aJu" />
     <script>
       const ICON_PATHS = {
         book: '<path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5Zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
@@ -5260,15 +5260,56 @@
           const prevEntry = pastList.find(s => (s.exercises || []).some(item => (ex.catalogId && item.catalogId === ex.catalogId) || cleanName(item.name) === key));
           const prevEx = prevEntry ? (prevEntry.exercises || []).find(item => (ex.catalogId && item.catalogId === ex.catalogId) || cleanName(item.name) === key) : null;
           if (timed) {
-            const curSec = Math.max(0, ...(ex.sets || []).map(s => Number(s.seconds) || 0));
-            const prevSec = prevEx ? Math.max(0, ...(prevEx.sets || []).map(s => Number(s.seconds) || 0)) : 0;
-            const diff = curSec - prevSec;
+            const timedMetrics = exObj => {
+              const sets = Array.isArray(exObj?.sets) ? exObj.sets : [];
+              const doneSecs = sets.filter(s => s?.done && Number(s.seconds) > 0).map(s => Number(s.seconds));
+              const active = doneSecs.length ? doneSecs : sets.map(s => Number(s.seconds) || 0).filter(v => v > 0);
+              const count = active.length;
+              const totalSec = Math.round(active.reduce((a, b) => a + b, 0));
+              const maxSec = count ? Math.round(Math.max(...active)) : 0;
+              return { count, maxSec, totalSec, avgSec: count ? Math.round(totalSec / count) : 0 };
+            };
+            const cur = timedMetrics(ex);
+            const prev = prevEx ? timedMetrics(prevEx) : { count: 0, maxSec: 0, totalSec: 0, avgSec: 0 };
+            const showSets = cur.count > 1 || prev.count > 1;
+            const fmtTimed = m => {
+              if (!m.totalSec) return '';
+              if (!showSets) return m.maxSec + 's';
+              if (m.count === 1) return m.maxSec + 's×1';
+              return m.avgSec + 's×' + m.count + L('（总', ' (') + m.totalSec + 's' + L('）', ')');
+            };
+            let diffText = L('首次记录', 'First log'), tone = 'new';
+            if (prevEx) {
+              if (!cur.totalSec || !prev.totalSec) {
+                diffText = L('对照已记录', 'Logged');
+                tone = 'flat';
+              } else if (cur.count === prev.count) {
+                const d = cur.count === 1 ? (cur.maxSec - prev.maxSec) : (cur.totalSec - prev.totalSec);
+                diffText = d > 0 ? '↑ +' + d + 's' : d < 0 ? '↓ ' + d + 's' : L('与上次持平', 'Matched');
+                tone = d > 0 ? 'up' : 'flat';
+              } else {
+                const dTot = cur.totalSec - prev.totalSec;
+                const dMax = cur.maxSec - prev.maxSec;
+                if (dTot > 0) {
+                  diffText = L('总时长 +', 'Total +') + dTot + 's';
+                  tone = 'up';
+                } else if (dTot === 0) {
+                  diffText = L('总时长持平（', 'Same total (') + cur.totalSec + 's' + L('）', ')');
+                  tone = 'flat';
+                } else if (dMax > 0) {
+                  diffText = L('单组新高 +', 'Single PR +') + dMax + L('s（总 ', 's (total ') + dTot + 's' + L('）', ')');
+                  tone = 'up';
+                } else {
+                  diffText = L('总时长 ', 'Total ') + dTot + 's';
+                  tone = 'flat';
+                }
+              }
+            }
             return {
               name: ex.name, timed: true, isNew: !prevEx,
-              curText: curSec ? curSec + 's' : L('未填秒数', 'no time'),
-              prevText: prevSec ? prevSec + 's' : '',
-              diffText: !prevEx ? L('首次记录', 'First log') : (!curSec || !prevSec ? L('对照已记录', 'Logged') : diff > 0 ? '↑ +' + diff + 's' : diff < 0 ? '↓ ' + diff + 's' : L('与上次持平', 'Matched')),
-              tone: !prevEx ? 'new' : diff > 0 ? 'up' : 'flat'
+              curText: cur.totalSec ? fmtTimed(cur) : L('未填秒数', 'no time'),
+              prevText: fmtTimed(prev),
+              diffText, tone
             };
           }
           const curMaxW = Math.max(0, ...(ex.sets || []).map(s => Number(s.weight) || 0));
@@ -7285,7 +7326,7 @@
     <script src="machines-data.js?v=20261202_v38"></script>
     <script src="female-body-data.js?v=20260915_dark"></script>
     <script>window.workoutApp?.onAssetsReady?.();</script>
-    <script src="workout-extras.js?v=20261224_v70"></script>
+    <script src="workout-extras.js?v=20261224_v71"></script>
     <script src="workout-videos.js?v=20261202_v33"></script>
     <script src="workout-history.js?v=20261213_v48"></script>
     <script>
