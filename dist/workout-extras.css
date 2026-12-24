@@ -795,6 +795,10 @@ html[lang="en"] .edition-swipe-wrap { width:76px; }
 .share-edit-notes-row input { flex:1; min-width:0; min-height:36px; padding:7px 10px; border:1px solid #35473a; border-radius:10px; background:#111813; color:var(--text); font:inherit; font-size:13px; }
 .share-edit-notes-row input:focus { outline:none; border-color:var(--green); }
 .share-quick-save-btn { flex-shrink:0; min-height:36px; padding:0 13px; border:1px solid var(--green); border-radius:10px; background:var(--green); color:#102015; font-size:12.5px; font-weight:850; white-space:nowrap; cursor:pointer; }
+.retro-feel-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px; padding:10px 12px; border-radius:12px; border:1px solid rgba(88,189,112,.34); background:rgba(88,189,112,.09); }
+.retro-feel-info { font-size:12px; line-height:1.45; color:#d4e9d8; flex:1 1 180px; min-width:0; }
+.retro-feel-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; border:none; background:#58bd70; color:#0b190f; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+.retro-feel-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; }
 @media (max-width:480px) {
   .archive-item { grid-template-columns:minmax(0,1fr); }
   .archive-item-actions { flex-direction:row; }
