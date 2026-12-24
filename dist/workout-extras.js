@@ -615,7 +615,10 @@
       const exHtml = (m.exercises || []).map((ex, idx) =>
         '<div class="machine-ex-row">' +
           '<div class="machine-ex-info"><strong>' + escapeHtml(L(ex.zh, ex.en)) + '</strong><span>' + escapeHtml(I18N.mode === 'en' ? ex.zh : ex.en) + ' · ' + escapeHtml(L(ex.noteZh, ex.noteEn)) + '</span></div>' +
-          '<button type="button" class="machine-add-btn" data-machine-id="' + escapeHtml(m.id) + '" data-ex-idx="' + idx + '">' + L('＋ 加入', '＋ Add') + '</button>' +
+          '<div class="machine-ex-actions">' +
+            '<button type="button" class="machine-alt-btn" data-machine-id="' + escapeHtml(m.id) + '" data-ex-idx="' + idx + '">' + L('平替', 'Alts') + '</button>' +
+            '<button type="button" class="machine-add-btn" data-machine-id="' + escapeHtml(m.id) + '" data-ex-idx="' + idx + '">' + L('＋ 加入', '＋ Add') + '</button>' +
+          '</div>' +
         '</div>'
       ).join('');
       return '<article class="machine-card">' +
@@ -658,6 +661,19 @@
         addExerciseFromCatalogOrMachine(catEx, I18N.mode === 'en' ? item.en : item.zh);
         btn.textContent = L('✓ 已加', '✓ Added');
         btn.classList.add('added');
+      };
+    });
+    listEl.querySelectorAll('.machine-alt-btn').forEach(btn => {
+      btn.onclick = () => {
+        const m = all.find(x => x.id === btn.dataset.machineId);
+        const item = m && m.exercises[Number(btn.dataset.exIdx)];
+        if (!item) return;
+        const catEx = item.catalogId ? catalog.find(c => c.id === item.catalogId) : null;
+        const exName = I18N.mode === 'en' ? item.en : item.zh;
+        openExerciseAnatomyModal(
+          { name: exName, catalogId: item.catalogId || '', muscleGroup: m.group || catEx?.group || '', tips: L(m.setupZh || '', m.setupEn || '') },
+          { onAdd: () => addExerciseFromCatalogOrMachine(catEx, exName) }
+        );
       };
     });
   }
@@ -1430,6 +1446,24 @@
     const primaryNames = breakdown.primary.map(muscleName);
     const secondaryNames = breakdown.secondary.map(muscleName);
     const tipsText = String(ex.tips || '').trim();
+    const subInfo = app().getExerciseSubstitutes?.(ex);
+    const altsHtml = (subInfo && subInfo.items && subInfo.items.length)
+      ? '<div class="anat-alts-box">' +
+          '<div class="anat-alts-head"><strong>' + icon('swap') + ' <span>' + L('同模式平替 & 新手做不坏版', 'Substitutes & Beginner-Safe') + '</span></strong><span class="ex-alt-pill">' + escapeHtml(L(subInfo.meta.zh, subInfo.meta.en)) + '</span></div>' +
+          '<div class="ex-alt-list">' + subInfo.items.map(item =>
+            '<div class="ex-alt-row">' +
+              '<div class="ex-alt-info">' +
+                '<div class="ex-alt-title"><strong>' + escapeHtml(item.displayName) + '</strong>' +
+                  '<span class="ex-alt-pill">' + escapeHtml(L(item.eqZh, item.eqEn)) + '</span>' +
+                  (item.beginnerSafe ? '<span class="ex-alt-pill is-safe">' + L('新手/做不坏', 'Beginner-safe') + '</span>' : '') +
+                '</div>' +
+                '<p>' + escapeHtml(L(item.whyZh, item.whyEn)) + '</p>' +
+              '</div>' +
+              '<button type="button" class="ex-alt-swap-btn" data-anat-add-alt="' + escapeHtml(item.id) + '" data-anat-alt-name="' + escapeHtml(item.displayName) + '">' + L('＋ 加入', '＋ Add') + '</button>' +
+            '</div>'
+          ).join('') + '</div>' +
+        '</div>'
+      : '';
     $('anatomyModalBody').innerHTML =
       renderAnatomyFigurePair(levels, 'breakdown') +
       '<div class="anat-legend">' +
@@ -1447,7 +1481,18 @@
         '</div>' +
       '</div>' +
       (tipsText ? '<div class="anat-tips-box"><span>' + L('动作要领 & 口诀', 'Form cues') + '</span><p>' + escapeHtml(tipsText) + '</p></div>' : '') +
+      altsHtml +
       (typeof opts.onAdd === 'function' ? '<button type="button" class="extra-primary anat-add-btn" id="anatomyModalAddBtn">' + L('＋ 加入今日训练', '＋ Add to today') + '</button>' : '');
+    $('anatomyModalBody').querySelectorAll('[data-anat-add-alt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.anatAddAlt || '';
+        const nm = btn.dataset.anatAltName || '';
+        const catEx = id ? catalog.find(c => c.id === id) : null;
+        addExerciseFromCatalogOrMachine(catEx, nm);
+        anatomyModal.close();
+        if (typeof showToast === 'function') showToast(L('已加入「' + nm + '」到今日训练', 'Added ' + nm + ' to today'));
+      });
+    });
     if (typeof opts.onAdd === 'function') {
       $('anatomyModalAddBtn')?.addEventListener('click', () => { anatomyModal.close(); opts.onAdd(); });
     }
